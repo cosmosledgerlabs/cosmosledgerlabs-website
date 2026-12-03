@@ -7,6 +7,11 @@
      POST { action: 'break-start' } / { action: 'break-end' }
                                — 2026-11-02: START BREAK / END BREAK (paid
                                  breaks; times from the server)
+                               — 2026-12-03: a break now ENDS BY ITSELF after
+                                 SETTINGS.breakMinutes (30 min); /team only
+                                 shows START BREAK and alerts the person when
+                                 the break is over. 'break-end' is kept for
+                                 older open pages.
    Admin (header x-passcode):
      GET  ?month=YYYY-MM       — every shift that month
      POST  { staffId, clockIn, clockOut, note }  — add a missed shift
@@ -22,6 +27,7 @@ import { SETTINGS } from '../../lib/settings'
 import { MONTH_RE } from '../../lib/payrollData'
 import { stretchStart } from '../../lib/rest'
 import { logAction } from '../../lib/managerAuth'
+import { closeFinishedBreaks } from '../../lib/restData'
 
 const OWNER = { role: 'owner', name: 'Owner' }
 
@@ -97,6 +103,7 @@ function torontoMonthNow() {
 export default async function handler(req, res) {
   try {
     await ensureTables()
+    await closeFinishedBreaks()   // 2026-12-03: a 30-min break ends by itself
     res.setHeader('Cache-Control', 'no-store')
 
     /* ---------- admin ---------- */
@@ -164,18 +171,21 @@ export default async function handler(req, res) {
       const nowMs = Date.now()
       if (!open) return { nowMs, onBreak: null, stretchStartMs: null, breaks: [], rules: restRules() }
       const { rows: sh } = await sql`SELECT (EXTRACT(EPOCH FROM clock_in) * 1000)::bigint AS in_ms FROM shifts WHERE id = ${open.id}`
+      const mins = Number(SETTINGS.breakMinutes) || 30
       const { rows: br } = await sql`SELECT id,
+          to_char((start_at + make_interval(mins => ${mins}::int)) AT TIME ZONE 'America/Toronto', 'HH24:MI') AS ends_t,
           (EXTRACT(EPOCH FROM start_at) * 1000)::bigint AS start_ms,
           (EXTRACT(EPOCH FROM end_at) * 1000)::bigint AS end_ms,
           to_char(start_at AT TIME ZONE 'America/Toronto', 'HH24:MI') AS start_t,
           to_char(end_at AT TIME ZONE 'America/Toronto', 'HH24:MI') AS end_t
         FROM breaks WHERE shift_id = ${open.id} ORDER BY start_at`
       const breaks = br.map((b) => ({ id: b.id, shiftId: open.id, startMs: Number(b.start_ms),
-        endMs: b.end_ms === null ? null : Number(b.end_ms), start: b.start_t, end: b.end_t }))
+        endMs: b.end_ms === null ? null : Number(b.end_ms), start: b.start_t, end: b.end_t, ends: b.ends_t }))
       const running = breaks.find((b) => b.endMs === null) || null
       return {
         nowMs,
-        onBreak: running ? { since: running.start, startMs: running.startMs } : null,
+        onBreak: running ? { since: running.start, startMs: running.startMs,
+          ends: running.ends, endsMs: running.startMs + mins * 60000 } : null,
         stretchStartMs: stretchStart({ id: open.id, inMs: Number(sh[0].in_ms) }, breaks, SETTINGS, nowMs),
         breaks: breaks.map((b) => ({ start: b.start, end: b.end, minutes: Math.round(((b.endMs || nowMs) - b.startMs) / 60000) })),
         rules: restRules(),

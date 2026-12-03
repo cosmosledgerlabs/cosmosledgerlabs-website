@@ -14,9 +14,22 @@
    • START BREAK / END BREAK during a shift (breaks are paid; the 30-minute
      break is due after no more than 5 hours of work in a row).
    • A reminder appears 30 minutes before the break is due, and a warning
-     when it is overdue or when a break runs over 30 minutes. */
+     when it is overdue or when a break runs over 30 minutes.
 
-import { useState, useEffect, useCallback } from 'react'
+   2026-12-03 — START BREAK is now shown next to CLOCK IN as well (greyed
+     out until the person clocks in), so the break option is always visible.
+
+   2026-12-03 — breaks END BY THEMSELVES after 30 minutes:
+   • No END BREAK button any more. After START BREAK the page shows a
+     countdown, and the server closes the break at exactly start + 30 min.
+   • When the break is over the person is alerted: a notification on the
+     device (if allowed), three beeps, vibration on phones, a banner on the
+     page and the tab title "🔔 Break over". Permission for notifications is
+     asked the first time START BREAK is pressed.
+   • The page must stay open (it can be in the background / another tab).
+     public/team-sw.js shows the notification on Android phones. */
+
+import { useState, useEffect, useCallback, useRef } from 'react'
 import Head from 'next/head'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
@@ -35,6 +48,44 @@ function torontoMonth() {
 }
 
 const fmt = (n) => '$' + Number(n || 0).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const BREAK_TITLE = 'Break over — back to work'
+
+// 754 s → "12:34"
+const mmss = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')
+
+// Three short beeps. Uses an AudioContext unlocked by the START BREAK tap.
+function beep(ctx) {
+  try {
+    if (!ctx) return
+    if (ctx.state === 'suspended') ctx.resume()
+    const t0 = ctx.currentTime + 0.05
+    ;[0, 0.45, 0.9].forEach((d) => {
+      const o = ctx.createOscillator()
+      const g = ctx.createGain()
+      o.type = 'sine'
+      o.frequency.value = 880
+      g.gain.setValueAtTime(0.0001, t0 + d)
+      g.gain.exponentialRampToValueAtTime(0.4, t0 + d + 0.02)
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.35)
+      o.connect(g); g.connect(ctx.destination)
+      o.start(t0 + d); o.stop(t0 + d + 0.4)
+    })
+  } catch (e) { /* no sound available */ }
+}
+
+// System notification: through the service worker when there is one
+// (needed on Android), otherwise directly.
+async function showBreakNotification(body) {
+  try {
+    if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return
+    const opts = { body, tag: 'cll-break-over', renotify: true, requireInteraction: true, vibrate: [400, 200, 400, 200, 400] }
+    let reg = null
+    try { reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration('/team') : null } catch (e) { reg = null }
+    if (reg && reg.showNotification) { await reg.showNotification(BREAK_TITLE, opts); return }
+    new Notification(BREAK_TITLE, opts) // eslint-disable-line no-new
+  } catch (e) { /* notifications not available */ }
+}
+
 const fmtH = (h) => (h === null || h === undefined ? '—' : Number(h).toFixed(2) + ' h')
 
 // "2026-11-01 09:02" (Toronto) → elapsed "3 h 14 min"
@@ -71,6 +122,10 @@ export default function Team() {
   const [now, setNow] = useState(Date.now())
   const [rest, setRest] = useState(null)       // break status from the server
   const [skew, setSkew] = useState(0)          // server clock − this device's clock
+  const [breakOver, setBreakOver] = useState(null) // { at: 'HH:MM' } after a break ends
+  const [notifPerm, setNotifPerm] = useState('default')
+  const audioRef = useRef(null)                // AudioContext unlocked by a tap
+  const notifiedRef = useRef(null)             // startMs of the break already announced
 
   // Staff names for the login list; restore a login from this browser tab.
   useEffect(() => {
@@ -82,15 +137,25 @@ export default function Team() {
       const t = window.sessionStorage.getItem(TOKEN_KEY)
       if (t) setToken(t)
     } catch (e) { /* ignore */ }
+    // 2026-12-03: notifications for "break over"
+    try { if ('Notification' in window) setNotifPerm(Notification.permission); else setNotifPerm('unsupported') } catch (e) { /* ignore */ }
+    try {
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('/team-sw.js', { scope: '/team' }).catch(() => {})
+    } catch (e) { /* ignore */ }
   }, [])
 
-  // Live timer while clocked in.
+  // The running break (if any) — its start and its automatic end, server time.
+  const runningBreak = open && rest && rest.onBreak ? rest.onBreak : null
+  const breakStartMs = runningBreak ? runningBreak.startMs : null
+  const breakEndsMs = runningBreak ? (runningBreak.endsMs || runningBreak.startMs + ((rest.rules && rest.rules.breakMinutes) || 30) * 60000) : null
+
+  // Live timer while clocked in (every second during a break, for the countdown).
   useEffect(() => {
     if (!open) return undefined
     setNow(Date.now())
-    const t = setInterval(() => setNow(Date.now()), 15000)
+    const t = setInterval(() => setNow(Date.now()), breakStartMs ? 1000 : 15000)
     return () => clearInterval(t)
-  }, [open])
+  }, [open, breakStartMs])
 
   const logout = useCallback((why) => {
     try { window.sessionStorage.removeItem(TOKEN_KEY) } catch (e) { /* ignore */ }
@@ -134,6 +199,28 @@ export default function Team() {
 
   useEffect(() => { load() }, [load])
 
+  /* 2026-12-03: announce the end of the break once — notification, beeps,
+     vibration and a banner — then reload (the server has closed the break). */
+  const announceBreakOver = useCallback((startMs, at) => {
+    if (notifiedRef.current === startMs) return
+    notifiedRef.current = startMs
+    setBreakOver({ at: at || '' })
+    beep(audioRef.current)
+    try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]) } catch (e) { /* ignore */ }
+    showBreakNotification('Your break ended' + (at ? ' at ' + at : '') + '. Welcome back!')
+    setTimeout(() => { load() }, 1500)
+    setTimeout(() => { load() }, 6000) // second try, in case the clocks differ by a few seconds
+  }, [load])
+
+  // Fire exactly when the break ends (the 1-second timer is the back-up).
+  useEffect(() => {
+    if (!breakStartMs || !breakEndsMs) return undefined
+    const wait = Math.max(0, breakEndsMs - (Date.now() + skew))
+    const at = runningBreak && runningBreak.ends
+    const t = setTimeout(() => announceBreakOver(breakStartMs, at), wait)
+    return () => clearTimeout(t)
+  }, [breakStartMs, breakEndsMs, skew, announceBreakOver]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const login = async () => {
     setMsg('')
     if (!staffId || !/^\d{4,8}$/.test(pin)) { setMsg('Choose your name and enter your 4–8 digit PIN.'); return }
@@ -162,7 +249,7 @@ export default function Team() {
       if (!r) return
       const j = await r.json().catch(() => ({}))
       if (!r.ok) setMsg(j.error || 'Not saved — try again.')
-      else setMsg({ in: 'CLOCKED IN ✓', out: 'CLOCKED OUT ✓', 'break-start': 'BREAK STARTED ☕ — enjoy your break', 'break-end': 'BREAK ENDED ✓ — welcome back' }[action] || 'Saved ✓')
+      else setMsg({ in: 'CLOCKED IN ✓', out: 'CLOCKED OUT ✓', 'break-start': 'BREAK STARTED ☕ — enjoy your 30 minutes. You will be notified when it ends.', 'break-end': 'BREAK ENDED ✓ — welcome back' }[action] || 'Saved ✓')
       await load()
     } catch (e) {
       setMsg('Network error — try again.')
@@ -171,25 +258,50 @@ export default function Team() {
     }
   }
 
+  /* START BREAK: this tap also unlocks the sound and asks (once) for
+     permission to show notifications — browsers only allow both after a tap. */
+  const startBreak = () => {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext
+      if (AC && !audioRef.current) audioRef.current = new AC()
+      if (audioRef.current && audioRef.current.state === 'suspended') audioRef.current.resume()
+    } catch (e) { /* ignore */ }
+    try {
+      if ('Notification' in window && Notification.permission === 'default') {
+        const r = Notification.requestPermission((x) => setNotifPerm(x))
+        if (r && r.then) r.then((x) => setNotifPerm(x)).catch(() => {})
+      }
+    } catch (e) { /* ignore */ }
+    setBreakOver(null)
+    clock('break-start')
+  }
+
   const p = pay && pay.pay
   const missing = shifts.filter((s) => s.open && !(open && s.id === open.id))
 
   /* ---------- rest time ---------- */
   const R = rest && rest.rules
   const nowServer = now + skew
-  const onBreak = open && rest && rest.onBreak
-  const breakMin = onBreak ? Math.max(0, Math.floor((nowServer - rest.onBreak.startMs) / 60000)) : 0
+  const onBreak = !!runningBreak
+  const breakLeftSec = onBreak ? Math.max(0, Math.ceil((breakEndsMs - nowServer) / 1000)) : 0
   const workedMin = open && rest && !onBreak && rest.stretchStartMs ? Math.max(0, Math.floor((nowServer - rest.stretchStartMs) / 60000)) : 0
   const dueMin = R ? R.eatingBreakAfterHours * 60 : 300
   const remindMin = R ? dueMin - R.breakReminderMinutes : 270
-  const breakLong = onBreak && R && breakMin > R.breakMinutes
   const breakDue = open && !onBreak && R && workedMin >= remindMin
   const breakOverdue = open && !onBreak && R && workedMin >= dueMin
+  // Back-up for the timer above (e.g. a phone that was asleep): the countdown reached 0.
+  const breakDone = onBreak && breakLeftSec === 0
+  useEffect(() => {
+    if (breakDone) announceBreakOver(breakStartMs, runningBreak && runningBreak.ends)
+  }, [breakDone]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const hm = (m) => Math.floor(m / 60) + ' h ' + (m % 60) + ' min'
 
   // The reminder also shows in the browser tab title.
-  const pageTitle = breakOverdue ? '⏰ Break overdue — Team' : breakDue ? '⏰ Break due soon — Team'
-    : breakLong ? '⏰ End your break — Team' : 'Team — COSMOS Ledger Labs'
+  const pageTitle = breakOver ? '🔔 Break over — Team'
+    : onBreak ? '☕ ' + mmss(breakLeftSec) + ' left — Team'
+    : breakOverdue ? '⏰ Break overdue — Team' : breakDue ? '⏰ Break due soon — Team'
+    : 'Team — COSMOS Ledger Labs'
 
   return (
     <>
@@ -241,8 +353,8 @@ export default function Team() {
                       <div className={styles.orderRow}><span className={styles.orderKey}>Shift so far</span><span>{elapsedSince(open.since, now)}</span></div>
                       {onBreak ? (
                         <div className={styles.orderRow}>
-                          <span className={styles.orderKey}>Break since {rest.onBreak.since}</span>
-                          <span style={{ color: breakLong ? '#ffb347' : '#3dffa8' }}>{breakMin} min of {R.breakMinutes}</span>
+                          <span className={styles.orderKey}>Break {runningBreak.since} – {runningBreak.ends || '…'}</span>
+                          <span style={{ color: '#3dffa8' }}>{mmss(breakLeftSec)} left</span>
                         </div>
                       ) : rest && rest.stretchStartMs ? (
                         <div className={styles.orderRow}>
@@ -260,6 +372,16 @@ export default function Team() {
                   ) : null}
                 </div>
 
+                {breakOver ? (
+                  <div className={styles.detailCard} style={{ marginTop: 14, borderColor: '#3dffa8' }}>
+                    <p className={styles.itemStrong} style={{ color: '#3dffa8', margin: 0 }}>
+                      🔔 Your break is over{breakOver.at ? ' (ended ' + breakOver.at + ')' : ''} — welcome back!
+                    </p>
+                    <div style={{ marginTop: 10 }}>
+                      <button type="button" className={styles.btnGhost} onClick={() => setBreakOver(null)}>OK</button>
+                    </div>
+                  </div>
+                ) : null}
                 {breakOverdue ? (
                   <div className={styles.detailCard} style={{ marginTop: 14, borderColor: '#ff6b6b' }}>
                     <p className={styles.itemStrong} style={{ color: '#ff6b6b', margin: 0 }}>
@@ -273,23 +395,17 @@ export default function Team() {
                     </p>
                   </div>
                 ) : null}
-                {breakLong ? (
-                  <div className={styles.detailCard} style={{ marginTop: 14, borderColor: '#ffb347' }}>
-                    <p className={styles.itemStrong} style={{ color: '#ffb347', margin: 0 }}>
-                      Your break is over {R.breakMinutes} minutes ({breakMin} min). Please press END BREAK when you are back.
-                    </p>
-                  </div>
-                ) : null}
 
                 <div className={styles.row} style={{ marginTop: 16 }}>
                   {open ? (
                     <>
                       {onBreak ? (
-                        <button type="button" className={styles.btnBig} disabled={busy} onClick={() => clock('break-end')}>
-                          {busy ? 'SAVING…' : 'END BREAK ▶'}
+                        <button type="button" className={styles.btnBig} disabled
+                                title="The break ends by itself — you will be notified">
+                          ON BREAK ☕ {mmss(breakLeftSec)} LEFT
                         </button>
                       ) : (
-                        <button type="button" className={styles.btnBig} disabled={busy} onClick={() => clock('break-start')}>
+                        <button type="button" className={styles.btnBig} disabled={busy} onClick={startBreak}>
                           {busy ? 'SAVING…' : 'START BREAK ☕'}
                         </button>
                       )}
@@ -299,14 +415,32 @@ export default function Team() {
                       </button>
                     </>
                   ) : (
-                    <button type="button" className={styles.btnBig} disabled={busy} onClick={() => clock('in')}>
-                      {busy ? 'SAVING…' : 'CLOCK IN ▶'}
-                    </button>
+                    <>
+                      <button type="button" className={styles.btnBig} disabled={busy} onClick={() => clock('in')}>
+                        {busy ? 'SAVING…' : 'CLOCK IN ▶'}
+                      </button>
+                      {/* 2026-12-03: the break button is always shown next to
+                          CLOCK IN; it unlocks once the person is clocked in. */}
+                      <button type="button" className={styles.btnBig} disabled
+                              title="Clock in first — then you can start your break">
+                        START BREAK ☕
+                      </button>
+                    </>
                   )}
                 </div>
+                {!open ? (
+                  <div className={styles.hint}>Clock in first — START BREAK unlocks once you are clocked in.</div>
+                ) : null}
                 {open && R ? (
                   <div className={styles.hint}>
-                    Breaks are {R.breaksPaid ? 'paid' : 'unpaid'}. Take your {R.breakMinutes}-minute break before you have worked {R.eatingBreakAfterHours} hours in a row — press START BREAK when you go and END BREAK when you are back.
+                    Breaks are {R.breaksPaid ? 'paid' : 'unpaid'} and last {R.breakMinutes} minutes. Take your break before you have worked {R.eatingBreakAfterHours} hours in a row — press START BREAK when you go. The break ends by itself and you will be notified; keep this page open (it can be in the background).
+                  </div>
+                ) : null}
+                {open && (notifPerm === 'denied' || notifPerm === 'unsupported') ? (
+                  <div className={styles.hint} style={{ color: '#ffb347' }}>
+                    {notifPerm === 'denied'
+                      ? 'Notifications are blocked for this site in your browser settings — you will only get the sound and the message on this page when your break ends.'
+                      : 'This browser cannot show notifications — you will get the sound and the message on this page when your break ends.'}
                   </div>
                 ) : null}
                 {msg ? <div className={styles.hint}>{msg}</div> : null}

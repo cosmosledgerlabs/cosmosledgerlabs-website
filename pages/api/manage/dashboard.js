@@ -5,12 +5,13 @@
      • this month: orders, paid orders and amounts, vouchers, complaints
      • who is clocked in right now, and who is on a break (2026-11-02)
      • rest-time problems this month (missed breaks, short rest)
-     • the latest orders */
+     • the latest orders
+   2026-12-03: breaks end by themselves after 30 min (closeFinishedBreaks). */
 
 import { ensureTables, sql } from '../../../lib/db'
 import { currentManager } from '../../../lib/managerAuth'
 import { loadDailyCheck } from '../../../lib/dailyCheckData'
-import { loadRest, monthRange } from '../../../lib/restData'
+import { loadRest, monthRange, closeFinishedBreaks } from '../../../lib/restData'
 import { SETTINGS } from '../../../lib/settings'
 
 const r2 = (n) => Math.round(Number(n || 0) * 100) / 100
@@ -26,6 +27,7 @@ export default async function handler(req, res) {
     await ensureTables()
     const who = await currentManager(req)
     if (!who) return res.status(401).json({ error: 'unauthorized' })
+    await closeFinishedBreaks()   // 2026-12-03: a 30-min break ends by itself
 
     const { rows: [now] } = await sql`SELECT
         to_char(NOW() AT TIME ZONE 'America/Toronto', 'YYYY-MM-DD') AS day,
