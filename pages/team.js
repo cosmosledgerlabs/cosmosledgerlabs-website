@@ -27,7 +27,15 @@
      page and the tab title "🔔 Break over". Permission for notifications is
      asked the first time START BREAK is pressed.
    • The page must stay open (it can be in the background / another tab).
-     public/team-sw.js shows the notification on Android phones. */
+     public/team-sw.js shows the notification on Android phones.
+
+   2026-12-04 — fixes:
+   • The beep now also works after the page was reloaded or reopened during
+     a break (the sound is unlocked by the first tap anywhere on the page).
+   • When the break ends, the old "BREAK STARTED" message is cleared.
+   • The "break is over" banner is cleared on clock in, clock out and log out.
+   • The automatic reloads after a break always use the current login (no
+     stray "Your login has ended" message after logging out). */
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import Head from 'next/head'
@@ -53,7 +61,17 @@ const BREAK_TITLE = 'Break over — back to work'
 // 754 s → "12:34"
 const mmss = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')
 
-// Three short beeps. Uses an AudioContext unlocked by the START BREAK tap.
+// One AudioContext for the page. Browsers only let it play sound after a tap,
+// so it is created / resumed on the first tap (see the effect in Team()).
+function unlockAudio(ref) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext
+    if (AC && !ref.current) ref.current = new AC()
+    if (ref.current && ref.current.state === 'suspended') ref.current.resume()
+  } catch (e) { /* no sound available */ }
+}
+
+// Three short beeps. Uses the AudioContext unlocked by a tap.
 function beep(ctx) {
   try {
     if (!ctx) return
@@ -126,6 +144,7 @@ export default function Team() {
   const [notifPerm, setNotifPerm] = useState('default')
   const audioRef = useRef(null)                // AudioContext unlocked by a tap
   const notifiedRef = useRef(null)             // startMs of the break already announced
+  const loadRef = useRef(null)                 // always the latest load() (for delayed reloads)
 
   // Staff names for the login list; restore a login from this browser tab.
   useEffect(() => {
@@ -142,6 +161,15 @@ export default function Team() {
     try {
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('/team-sw.js', { scope: '/team' }).catch(() => {})
     } catch (e) { /* ignore */ }
+    // 2026-12-04: unlock the beep on the first tap / key anywhere on the page,
+    // so it also works after the page was reloaded during a break.
+    const unlock = () => unlockAudio(audioRef)
+    window.addEventListener('pointerdown', unlock)
+    window.addEventListener('keydown', unlock)
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('keydown', unlock)
+    }
   }, [])
 
   // The running break (if any) — its start and its automatic end, server time.
@@ -160,6 +188,7 @@ export default function Team() {
   const logout = useCallback((why) => {
     try { window.sessionStorage.removeItem(TOKEN_KEY) } catch (e) { /* ignore */ }
     setToken(''); setName(''); setOpen(null); setShifts([]); setPay(null); setPin(''); setRest(null)
+    setBreakOver(null)
     setMsg(why || '')
   }, [])
 
@@ -198,19 +227,21 @@ export default function Team() {
   }, [token, month, authed])
 
   useEffect(() => { load() }, [load])
+  loadRef.current = load
 
   /* 2026-12-03: announce the end of the break once — notification, beeps,
      vibration and a banner — then reload (the server has closed the break). */
   const announceBreakOver = useCallback((startMs, at) => {
     if (notifiedRef.current === startMs) return
     notifiedRef.current = startMs
+    setMsg('')                       // clears "BREAK STARTED ☕ — enjoy your 30 minutes…"
     setBreakOver({ at: at || '' })
     beep(audioRef.current)
     try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]) } catch (e) { /* ignore */ }
     showBreakNotification('Your break ended' + (at ? ' at ' + at : '') + '. Welcome back!')
-    setTimeout(() => { load() }, 1500)
-    setTimeout(() => { load() }, 6000) // second try, in case the clocks differ by a few seconds
-  }, [load])
+    setTimeout(() => { if (loadRef.current) loadRef.current() }, 1500)
+    setTimeout(() => { if (loadRef.current) loadRef.current() }, 6000) // second try, in case the clocks differ by a few seconds
+  }, [])
 
   // Fire exactly when the break ends (the 1-second timer is the back-up).
   useEffect(() => {
@@ -244,6 +275,7 @@ export default function Team() {
 
   const clock = async (action) => {
     setMsg(''); setBusy(true)
+    if (action === 'in' || action === 'out') setBreakOver(null)
     try {
       const r = await authed('/api/attendance', { method: 'POST', body: JSON.stringify({ action }) })
       if (!r) return
@@ -261,11 +293,7 @@ export default function Team() {
   /* START BREAK: this tap also unlocks the sound and asks (once) for
      permission to show notifications — browsers only allow both after a tap. */
   const startBreak = () => {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext
-      if (AC && !audioRef.current) audioRef.current = new AC()
-      if (audioRef.current && audioRef.current.state === 'suspended') audioRef.current.resume()
-    } catch (e) { /* ignore */ }
+    unlockAudio(audioRef)
     try {
       if ('Notification' in window && Notification.permission === 'default') {
         const r = Notification.requestPermission((x) => setNotifPerm(x))
