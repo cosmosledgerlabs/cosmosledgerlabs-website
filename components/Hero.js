@@ -134,6 +134,7 @@ function DeliveryStack({ lang, label }) {
             <text
               x={LABEL_X} y={cy}
               dominantBaseline="middle"
+              fill="#9fe9f7"
               className={styles.stackLabel}
             >
               {L(LAYERS[i])}
