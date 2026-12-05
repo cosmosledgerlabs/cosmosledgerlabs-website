@@ -551,7 +551,7 @@ export default function Services() {
 
             <div className={styles.ledger}>
               {SERVICES.map((s) => (
-                <div key={s.n} className={styles.row}>
+                <div key={s.n} className={s.img ? `${styles.row} ${styles.rowWithImg}` : styles.row}>
                   <div className={styles.rowHead}>
                     <span className={styles.rowNum}>{s.n}</span>
                     <span className={styles.rowName}>{L(s.name)}</span>
