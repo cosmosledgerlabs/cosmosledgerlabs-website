@@ -42,12 +42,12 @@ const LAYERS = [
 ]
 
 /* Geometry for the isometric plates */
-const CX = 200        // stack centre x
-const HW = 160        // half width of a plate
-const HH = 46         // half height of a plate
-const TOP_Y = 70      // centre y of the top plate
-const GAP = 72        // vertical distance between plates
-const LABEL_X = 392   // where the label text starts
+const CX = 215        // stack centre x
+const HW = 200        // half width of a plate
+const HH = 62         // half height of a plate
+const TOP_Y = 80      // centre y of the top plate
+const GAP = 92        // vertical distance between plates
+const LABEL_X = 450   // where the label text starts
 
 const plate = (cy) =>
   `M ${CX} ${cy - HH} L ${CX + HW} ${cy} L ${CX} ${cy + HH} L ${CX - HW} ${cy} Z`
@@ -60,7 +60,7 @@ function DeliveryStack({ lang, label }) {
   return (
     <svg
       className={styles.stackSvg}
-      viewBox="0 0 640 350"
+      viewBox="0 0 700 440"
       role="img"
       aria-label={label}
       xmlns="http://www.w3.org/2000/svg"
