@@ -302,12 +302,12 @@ const SERVICES = [
     /* 2026-12-05: big two-line title + picture (hero-style layout) */
     title2: { en: 'CONTRACT\nFRONT-ENDS', zh: '合約\n前端介面' },
     img: {
-      src: '/services/service-contract-front-ends.webp',
+      src: '/services/service-contract-front-ends-v2.webp',
       w: 1280,
       h: 720,
       alt: {
-        en: 'Smart contract front-ends: a phone screen confirming a stake of 500 tokens with network, fee and contract details and a Sign button, connected to a smart contract with stake, withdraw and event functions',
-        zh: '智能合約前端介面：手機畫面確認質押 500 枚代幣，顯示網路、手續費與合約資訊及「簽署」按鈕，並連接到具有質押、提領與事件功能的智能合約',
+        en: 'Smart contract front-ends: glowing interface buttons showing a connected wallet, a stake of 500.00 and a Sign Transaction button, with the transaction confirmed',
+        zh: '智能合約前端介面：發光的介面按鈕，顯示已連接的錢包、質押 500.00 與「簽署交易」按鈕，並顯示交易已確認',
       },
     },
   },
@@ -330,12 +330,12 @@ const SERVICES = [
     /* 2026-12-05: big two-line title + picture (hero-style layout) */
     title2: { en: 'TECHNICAL\nADVISORY', zh: '技術\n顧問諮詢' },
     img: {
-      src: '/services/service-technical-advisory.webp',
+      src: '/services/service-technical-advisory-v2.webp',
       w: 1280,
       h: 720,
       alt: {
-        en: 'Technical advisory: a direct line between your question and our answer, billed hourly with a one-hour minimum, covering architecture, website and development',
-        zh: '技術顧問諮詢：您的問題與我們的解答之間的直接聯繫，按小時計費、最少一小時，涵蓋架構、網站與開發',
+        en: 'Technical advisory: a glowing circular radar-style dial for a direct advisory line, billed hourly with a one-hour minimum, covering architecture, web and development',
+        zh: '技術顧問諮詢：發光的圓形雷達式儀表，代表直接的顧問聯繫，按小時計費、最少一小時，涵蓋架構、網站與開發',
       },
     },
   },
