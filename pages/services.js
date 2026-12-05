@@ -273,6 +273,17 @@ const SERVICES = [
     ],
     price: 'US$8,000',
     time: { en: '4–6 WEEKS', zh: '4–6 週' },
+    /* 2026-12-05: big two-line title + picture (hero-style layout) */
+    title2: { en: 'DATA INTEGRATION\n& APIs', zh: '資料整合\n與 API' },
+    img: {
+      src: '/services/service-data-integration.webp',
+      w: 1280,
+      h: 720,
+      alt: {
+        en: 'Data integration and APIs: chain RPC, exchange, CRM / ERP and price feed sources connected through one API gateway out to dashboards, webhooks and alerts',
+        zh: '資料整合與 API：鏈上 RPC、交易所、CRM／ERP 與價格資料來源，經由單一 API 閘道連接到儀表板、Webhook 與警示',
+      },
+    },
   },
   {
     n: '06',
