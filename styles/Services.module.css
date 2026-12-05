@@ -1,680 +1,565 @@
-import Head from 'next/head'
-import { useEffect, useRef } from 'react'
-import Nav from '../components/Nav'
-import Footer from '../components/Footer'
-import { useLang, t, pick, ogLocale } from '../lib/i18n'
-import styles from '../styles/Services.module.css'
+/* Services page — follows the site design system:
+   Rajdhani for display type, Share Tech Mono for body,
+   steel cards with corner brackets, 8px spacing vars. */
 
-/* 2026-10-28: countries and regions where website-building services are
-   offered. To add or remove one, edit this list; the count shown on the
-   page updates automatically. */
-const SERVICE_AREAS = [
-  {
-    region: { en: 'NORTH AMERICA', zh: '北美洲' },
-    places: [
-      { en: 'United States', zh: '美國' },
-      { en: 'Canada', zh: '加拿大' },
-      { en: 'Mexico', zh: '墨西哥' },
-      { en: 'Puerto Rico', zh: '波多黎各' },
-      { en: 'Bahamas', zh: '巴哈馬' },
-      { en: 'Barbados', zh: '巴巴多斯' },
-      { en: 'Bermuda', zh: '百慕大' },
-      { en: 'Cayman Islands', zh: '開曼群島' },
-      { en: 'British Virgin Islands', zh: '英屬維爾京群島' },
-      { en: 'Turks and Caicos Islands', zh: '特克斯和凱科斯群島' },
-      { en: 'Antigua and Barbuda', zh: '安提瓜和巴布達' },
-      { en: 'Saint Kitts and Nevis', zh: '聖基茨和尼維斯' },
-      { en: 'Dominican Republic', zh: '多米尼加共和國' },
-      { en: 'Aruba', zh: '阿魯巴' },
-    ],
-  },
-  {
-    region: { en: 'SOUTH AMERICA', zh: '南美洲' },
-    places: [
-      { en: 'Brazil', zh: '巴西' },
-      { en: 'Argentina', zh: '阿根廷' },
-      { en: 'Chile', zh: '智利' },
-      { en: 'Uruguay', zh: '烏拉圭' },
-    ],
-  },
-  {
-    region: { en: 'CENTRAL AMERICA', zh: '中美洲' },
-    places: [
-      { en: 'Panama', zh: '巴拿馬' },
-      { en: 'Costa Rica', zh: '哥斯達黎加' },
-    ],
-  },
-  {
-    region: { en: 'WESTERN EUROPE', zh: '西歐' },
-    places: [
-      { en: 'United Kingdom', zh: '英國' },
-      { en: 'Ireland', zh: '愛爾蘭' },
-      { en: 'France', zh: '法國' },
-      { en: 'Germany', zh: '德國' },
-      { en: 'Netherlands', zh: '荷蘭' },
-      { en: 'Belgium', zh: '比利時' },
-      { en: 'Luxembourg', zh: '盧森堡' },
-      { en: 'Switzerland', zh: '瑞士' },
-      { en: 'Austria', zh: '奧地利' },
-      { en: 'Monaco', zh: '摩納哥' },
-      { en: 'Liechtenstein', zh: '列支敦士登' },
-      { en: 'Andorra', zh: '安道爾' },
-    ],
-  },
-  {
-    region: { en: 'SOUTHERN EUROPE', zh: '南歐' },
-    places: [
-      { en: 'Italy', zh: '意大利' },
-      { en: 'Spain', zh: '西班牙' },
-      { en: 'Portugal', zh: '葡萄牙' },
-      { en: 'Greece', zh: '希臘' },
-      { en: 'Malta', zh: '馬耳他' },
-      { en: 'Cyprus', zh: '塞浦路斯' },
-      { en: 'San Marino', zh: '聖馬力諾' },
-      { en: 'Gibraltar', zh: '直布羅陀' },
-    ],
-  },
-  {
-    region: { en: 'NORTHERN EUROPE', zh: '北歐' },
-    places: [
-      { en: 'Sweden', zh: '瑞典' },
-      { en: 'Denmark', zh: '丹麥' },
-      { en: 'Norway', zh: '挪威' },
-      { en: 'Finland', zh: '芬蘭' },
-      { en: 'Iceland', zh: '冰島' },
-    ],
-  },
-  {
-    region: { en: 'EASTERN EUROPE', zh: '東歐' },
-    places: [
-      { en: 'Poland', zh: '波蘭' },
-      { en: 'Czech Republic', zh: '捷克' },
-      { en: 'Slovakia', zh: '斯洛伐克' },
-      { en: 'Slovenia', zh: '斯洛文尼亞' },
-      { en: 'Croatia', zh: '克羅地亞' },
-      { en: 'Hungary', zh: '匈牙利' },
-      { en: 'Romania', zh: '羅馬尼亞' },
-      { en: 'Bulgaria', zh: '保加利亞' },
-      { en: 'Estonia', zh: '愛沙尼亞' },
-      { en: 'Latvia', zh: '拉脫維亞' },
-      { en: 'Lithuania', zh: '立陶宛' },
-    ],
-  },
-  {
-    region: { en: 'BRITISH CROWN DEPENDENCIES', zh: '英倫附屬' },
-    places: [
-      { en: 'Jersey', zh: '澤西島' },
-      { en: 'Isle of Man', zh: '馬恩島' },
-    ],
-  },
-  {
-    region: { en: 'EAST & SOUTHEAST ASIA', zh: '東亞／東南亞' },
-    places: [
-      { en: 'Japan', zh: '日本' },
-      { en: 'South Korea', zh: '韓國' },
-      { en: 'Hong Kong', zh: '香港' },
-      { en: 'Macau', zh: '澳門' },
-      { en: 'Taiwan', zh: '台灣' },
-      { en: 'Singapore', zh: '新加坡' },
-      { en: 'Malaysia', zh: '馬來西亞' },
-      { en: 'Brunei', zh: '文萊' },
-      { en: 'Thailand', zh: '泰國' },
-    ],
-  },
-  {
-    region: { en: 'OCEANIA', zh: '大洋洲' },
-    places: [
-      { en: 'Australia', zh: '澳大利亞' },
-      { en: 'New Zealand', zh: '新西蘭' },
-    ],
-  },
-  {
-    region: { en: 'MIDDLE EAST', zh: '中東' },
-    places: [
-      { en: 'United Arab Emirates', zh: '阿聯酋' },
-      { en: 'Saudi Arabia', zh: '沙特阿拉伯' },
-      { en: 'Qatar', zh: '卡塔爾' },
-      { en: 'Kuwait', zh: '科威特' },
-      { en: 'Bahrain', zh: '巴林' },
-      { en: 'Oman', zh: '阿曼' },
-      { en: 'Israel', zh: '以色列' },
-      { en: 'Mauritius', zh: '毛里求斯' },
-      { en: 'Seychelles', zh: '塞舌爾' },
-      { en: 'Maldives', zh: '馬爾代夫' },
-    ],
-  },
-]
-const AREA_COUNT = SERVICE_AREAS.reduce((n, r) => n + r.places.length, 0)
-
-const SERVICES = [
-  {
-    n: '01',
-    name: { en: 'DASHBOARDS & INTERFACES', zh: '儀表板與介面' },
-    lead: {
-      en: 'Custom dashboards that bring scattered on-chain and off-chain data into one view.',
-      zh: '客製化儀表板，將分散的鏈上與鏈下資料整合到單一畫面。',
-    },
-    items: [
-      { en: 'Holder counts and address distribution', zh: '持有人數量與地址分佈' },
-      { en: 'Vesting and unlock progress', zh: '歸屬與解鎖進度' },
-      { en: 'Treasury balances and transaction flow', zh: '金庫餘額與交易流向' },
-      { en: 'Activity logs and audit trails', zh: '活動紀錄與稽核軌跡' },
-      { en: 'Role-based permissions and approvals', zh: '角色權限與審批流程' },
-      { en: 'Exportable reports', zh: '可匯出報表' },
-    ],
-    price: 'US$8,000',
-    time: { en: '4–6 WEEKS', zh: '4–6 週' },
-    /* 2026-12-05: service illustration, shown full width under the row */
-    img: {
-      src: '/services/service-dashboards.webp',
-      w: 1280,
-      h: 720,
-      alt: {
-        en: 'Data dashboards: live operations view with holders, 24-hour volume, a streaming chart and API / RPC / index health status',
-        zh: '數據儀表板：即時營運畫面，顯示持有人數、24 小時交易量、串流圖表，以及 API／RPC／索引健康狀態',
-      },
-    },
-  },
-  {
-    n: '02',
-    name: { en: 'WEBSITES & LANDING PAGES', zh: '網站與登陸頁' },
-    lead: {
-      en: 'Marketing sites, documentation and landing pages, built to be handed over to your team.',
-      zh: '行銷網站、技術文件與登陸頁，建置後完整移交給您的團隊。',
-    },
-    items: [
-      { en: 'Design and front-end build', zh: '設計與前端建置' },
-      { en: 'Content structure and layout', zh: '內容架構與版面配置' },
-      { en: 'Documentation and whitepaper pages', zh: '技術文件與白皮書頁面' },
-      { en: 'Deployment and full source code handover', zh: '部署與完整原始碼移交' },
-    ],
-    price: 'US$3,800',
-    time: { en: '4–6 WEEKS', zh: '4–6 週' },
-  },
-  {
-    n: '03',
-    name: { en: 'TOKEN DEPLOYMENT', zh: '代幣部署' },
-    lead: {
-      en: 'Technical execution and configuration using established, audited tooling. We configure — we do not sell, distribute or market your token.',
-      zh: '使用成熟且已稽核的工具進行技術執行與設定。我們負責設定——不銷售、不分發、不行銷您的代幣。',
-    },
-    items: [
-      { en: 'Token deployment (SPL / ERC-20)', zh: '代幣部署（SPL / ERC-20）' },
-      { en: 'Metadata and on-chain identity', zh: '中繼資料與鏈上識別' },
-      { en: 'Vesting and lock configuration', zh: '歸屬與鎖倉設定' },
-      { en: 'Written parameter documentation', zh: '參數設定書面文件' },
-      { en: 'Testnet rehearsal, then mainnet execution', zh: '測試網演練後再執行主網' },
-    ],
-    price: 'US$3,800',
-    time: { en: '4–6 WEEKS', zh: '4–6 週' },
-  },
-  {
-    n: '04',
-    name: { en: 'CLAIM PORTALS', zh: '領取頁面' },
-    lead: {
-      en: 'A branded claim interface that you operate; recipients connect a wallet to claim their allocation.',
-      zh: '品牌化的領取介面，由您自行營運；領取者連接錢包即可領取其配額。',
-    },
-    items: [
-      { en: 'White-label UI under your own domain', zh: '白牌介面，架設於您自己的網域' },
-      { en: 'Wallet connection and claim flow', zh: '錢包連接與領取流程' },
-      { en: 'Recipient list handling', zh: '領取名單處理' },
-      { en: 'Testnet rehearsal before launch', zh: '上線前測試網演練' },
-    ],
-    price: 'US$3,000',
-    time: { en: '4–6 WEEKS', zh: '4–6 週' },
-  },
-  {
-    n: '05',
-    name: { en: 'DATA INTEGRATION & APIs', zh: '資料整合與 API' },
-    lead: {
-      en: 'Connect on-chain data to the systems your business already runs on.',
-      zh: '將鏈上資料串接到您現有的營運系統。',
-    },
-    items: [
-      { en: 'Indexing and data pipelines', zh: '索引與資料管線' },
-      { en: 'APIs and webhooks', zh: 'API 與 webhook' },
-      { en: 'Reporting and internal tooling', zh: '報表與內部工具' },
-      { en: 'Monitoring setup', zh: '監控設定' },
-    ],
-    price: 'US$8,000',
-    time: { en: '4–6 WEEKS', zh: '4–6 週' },
-  },
-  {
-    n: '06',
-    name: { en: 'CONTRACT FRONT-ENDS', zh: '合約前端介面' },
-    lead: {
-      en: 'Human-usable interfaces for the smart contracts you already have.',
-      zh: '為您既有的智能合約打造一般人也能操作的介面。',
-    },
-    items: [
-      { en: 'Interface design and build', zh: '介面設計與建置' },
-      { en: 'Contract interaction layer', zh: '合約互動層' },
-      { en: 'Transaction handling and error states', zh: '交易處理與錯誤狀態' },
-    ],
-    price: 'US$6,000',
-    time: { en: '4–6 WEEKS', zh: '4–6 週' },
-  },
-  {
-    n: '07',
-    name: { en: 'TECHNICAL ADVISORY', zh: '技術顧問諮詢' },
-    lead: {
-      en: 'Direct technical consultation on your digital asset project, including website and development questions. Billed hourly.',
-      zh: '針對您的數位資產專案提供直接技術諮詢，包括網站與開發相關問題。按小時計費。',
-    },
-    items: [
-      { en: 'Architecture and technology choices', zh: '架構與技術選型' },
-      { en: 'Website and development planning', zh: '網站與開發規劃' },
-      { en: 'Review of existing builds and vendor work', zh: '既有成果與外包工作審閱' },
-      { en: '2-hour minimum', zh: '最少 2 小時' },
-    ],
-    price: 'US$380',
-    fixed: true,
-    time: { en: 'PER HOUR', zh: '每小時' },
-  },
-  {
-    n: '08',
-    name: { en: 'UNLIMITED ADVISORY PACKAGE', zh: '無限諮詢套餐' },
-    lead: {
-      en: 'Unlimited technical consultation for one project, for 6 months from purchase, at a single fixed price.',
-      zh: '單一專案不限次數技術諮詢，自購買日起 6 個月內有效，一次固定價格。',
-    },
-    items: [
-      { en: 'No hourly limit for the covered project', zh: '所涵蓋專案不限時數' },
-      { en: 'Website and development questions included', zh: '包含網站與開發相關問題' },
-      { en: 'One project per package', zh: '每個套餐限一個專案' },
-    ],
-    price: 'US$2,000',
-    fixed: true,
-    time: { en: 'PER PROJECT', zh: '每個專案' },
-  },
-]
-
-const PROCESS = [
-  {
-    n: '01',
-    title: { en: 'SCOPE CALL', zh: '需求會議' },
-    d: {
-      en: 'Thirty minutes. We define exactly what is delivered and what is not.',
-      zh: '三十分鐘。明確界定交付範圍與不包含的項目。',
-    },
-  },
-  {
-    n: '02',
-    title: { en: 'FIXED QUOTE', zh: '固定報價' },
-    d: {
-      en: 'Written scope, fixed price, fixed timeline. Build work is never billed hourly, and scope does not creep.',
-      zh: '書面範圍、固定價格、固定時程。建置工作不按小時計費，不擴張範圍。',
-    },
-  },
-  {
-    n: '03',
-    title: { en: 'BUILD', zh: '建置' },
-    d: {
-      en: 'Weekly written updates. You see progress, not promises.',
-      zh: '每週書面進度更新。您看到的是實際進度，而不只是口頭承諾。',
-    },
-  },
-  {
-    n: '04',
-    title: { en: 'HANDOVER', zh: '交付' },
-    d: {
-      en: 'Source code in a repository you own. All credentials transferred. No vendor lock-in.',
-      zh: '原始碼存放於您擁有的程式碼庫。所有憑證移交。不綁定供應商。',
-    },
-  },
-]
-
-const EXCLUSIONS = [
-  { en: 'Sell, distribute or market digital assets on behalf of clients', zh: '代客戶銷售、分發或行銷數位資產' },
-  { en: 'Receive, hold or custody funds or digital assets for clients or investors (other than fees for our own services)', zh: '代客戶或投資人收取、持有或保管資金或數位資產（我們自身服務的費用除外）' },
-  { en: 'Raise capital for clients or introduce investors', zh: '為客戶募集資金或引介投資人' },
-  { en: 'Provide market making or liquidity services', zh: '提供造市或流動性服務' },
-  { en: 'Arrange, promise or facilitate exchange listings', zh: '安排、承諾或促成交易所上架' },
-  { en: 'Provide investment, legal, tax or accounting advice', zh: '提供投資、法律、稅務或會計建議' },
-]
-
-/* Straight right edge for the two short notes on this page (the fee box and
-   the multi-chain note), English on phones only. Each line keeps its whole
-   words; the leftover space at the end of a line is shared as a tiny amount
-   between the letters and the rest between the words, so no gap gets large.
-   Nothing else on the site is affected. */
-function fitLines(el) {
-  if (!el) return
-  // If React has replaced the text (e.g. after a language switch), the plain
-  // text is the new original; otherwise use the text saved before splitting.
-  const fitted = el.dataset.fitText !== undefined && el.querySelector('span')
-  const original = fitted ? el.dataset.fitText : el.textContent
-  el.textContent = original
-  delete el.dataset.fitText
-  if (window.innerWidth > 480) return
-  const cs = getComputedStyle(el)
-  const fs = parseFloat(cs.fontSize)
-  const words = original.replace(/\s+/g, ' ').trim().split(' ')
-  el.dataset.fitText = original
-  el.textContent = ''
-  const spans = words.map((w, i) => {
-    const s = document.createElement('span')
-    s.textContent = w
-    s.style.whiteSpace = 'nowrap' // keep words like "EVM-compatible" whole
-    el.appendChild(s)
-    if (i < words.length - 1) el.appendChild(document.createTextNode(' '))
-    return s
-  })
-  const lines = []
-  let cur = []
-  let top = null
-  spans.forEach((s) => {
-    const t = s.offsetTop
-    if (top === null || Math.abs(t - top) < 3) cur.push(s.textContent)
-    else { lines.push(cur); cur = [s.textContent] }
-    top = t
-  })
-  lines.push(cur)
-  const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
-  const baseLs = cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing) || 0
-  el.textContent = ''
-  lines.forEach((ln, i) => {
-    const line = document.createElement('span')
-    line.textContent = ln.join(' ')
-    line.style.display = 'block'
-    el.appendChild(line)
-    if (i === lines.length - 1 || ln.length < 2) return
-    line.style.display = 'inline-block'
-    line.style.whiteSpace = 'nowrap'
-    const natural = line.getBoundingClientRect().width
-    const chars = line.textContent.length
-    const ls = Math.max(0, Math.min(((avail - natural) * 0.65) / chars, 0.07 * fs))
-    line.style.display = 'block'
-    line.style.letterSpacing = (baseLs + ls).toFixed(3) + 'px'
-    line.style.textAlign = 'justify'
-    line.style.textAlignLast = 'justify'
-  })
+.page {
+  position: relative;
+  padding-top: 84px;
 }
 
-/* 2026-09-24: multi-chain note — English, phones only.
-   Shown on exactly TWO lines with both edges straight: the note is split at
-   the word boundary that gives the two most even lines, the text size is set
-   so the longer line exactly fills the width, and the shorter line is spread
-   to the same width (a little between the letters, the rest between the
-   words). Words are never split. If the text would have to go below 9px,
-   the note is simply shown as normal left-aligned text instead. */
-function fitTwoLines(el) {
-  if (!el) return
-  if (el.dataset.fitText === undefined) el.dataset.fitText = el.textContent
-  const original = el.dataset.fitText
-  el.textContent = original
-  el.style.fontSize = ''
-  el.style.letterSpacing = ''
-  el.style.wordSpacing = ''
-  if (window.innerWidth > 480) return
-  const words = original.replace(/\s+/g, ' ').trim().split(' ')
-  if (words.length < 4) return
-  const avail = el.clientWidth
-  const probe = document.createElement('span')
-  probe.style.whiteSpace = 'nowrap'
-  el.textContent = ''
-  el.appendChild(probe)
-  const width = (str) => { probe.textContent = str; return probe.getBoundingClientRect().width }
-  let best = null
-  for (let k = 1; k < words.length; k++) {
-    const a = words.slice(0, k).join(' ')
-    const b = words.slice(k).join(' ')
-    const m = Math.max(width(a), width(b))
-    if (!best || m < best.m) best = { a, b, m }
+@media (max-width: 767px) {
+  .page { padding-top: 136px; }
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+  padding: 24px var(--side) 12px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: rgba(0, 150, 255, .08);
+  border: 1px solid rgba(0, 220, 255, .38);
+  border-radius: 4px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--cyan);
+  margin-bottom: var(--sp3);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 26px; /* fallback: old WeChat X5, no clamp() */
+  font-size: clamp(26px, 5.4vw, 54px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: .05em;
+  margin: 0 0 var(--sp2);
+  color: var(--text);
+}
+
+.tw { display: block; }
+.tc { color: var(--cyan); }
+
+.subline {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px; /* fallback: old WeChat X5, no clamp() */
+  font-size: clamp(10px, 1.6vw, 13px);
+  letter-spacing: .16em;
+  color: var(--text-muted);
+  margin-bottom: var(--sp3);
+}
+
+.gl {
+  width: 120px;
+  height: 2px;
+  margin: 0 auto var(--sp3);
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+}
+
+.lede {
+  max-width: 760px;
+  margin: 0 auto var(--sp4);
+  font-family: 'Saira Condensed', 'Share Tech', sans-serif;
+  font-weight: 600;
+  font-size: 14px; /* fallback: old WeChat X5, no clamp() */
+  font-size: clamp(14px, 1.6vw, 16px);
+  line-height: 1.75;
+  color: var(--text);
+  text-justify: var(--para-justify, inter-word);
+  text-align: var(--para-align, justify);
+  text-justify: var(--para-justify, inter-word);
+  text-wrap: pretty;
+}
+
+.btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bp, .bs {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 4px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-decoration: none;
+  transition: all .2s ease;
+}
+
+.bp {
+  background: rgba(0, 150, 255, .12);
+  border: 1.5px solid var(--cyan);
+  color: var(--cyan);
+}
+
+.bp:hover {
+  background: var(--cyan);
+  color: var(--bg-deep);
+}
+
+.bs {
+  background: transparent;
+  border: 1.5px solid rgba(0, 220, 255, .34);
+  color: var(--text-muted);
+}
+
+.bs:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* ===== SECTIONS ===== */
+
+.section {
+  padding: 24px var(--side) var(--sp6);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.secTitle {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px; /* fallback: old WeChat X5, no clamp() */
+  font-size: clamp(22px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: .06em;
+  margin-bottom: 16px;
+  color: var(--text);
+  text-align: left;
+}
+
+.secBody {
+  font-family: 'Saira Condensed', 'Share Tech', sans-serif;
+  font-weight: 600;
+  font-size: 15px; /* fallback: old WeChat X5, no clamp() */
+  font-size: clamp(15px, 1.5vw, 16px);
+  color: var(--text);
+  line-height: 1.6;
+  text-justify: var(--para-justify, inter-word);
+  text-align: var(--para-align, justify);
+  text-justify: var(--para-justify, inter-word);
+  text-wrap: pretty;
+}
+
+.steelCard {
+  background: rgba(0, 10, 28, .88);
+  border: 1px solid rgba(0, 190, 230, .3);
+  border-radius: 6px;
+  padding: 16px 20px;
+  position: relative;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.steelCard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 14px; height: 14px;
+  border-top: 2px solid rgba(0, 220, 255, .65);
+  border-left: 2px solid rgba(0, 220, 255, .65);
+}
+
+.steelCard::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 14px; height: 14px;
+  border-bottom: 2px solid rgba(0, 220, 255, .65);
+  border-right: 2px solid rgba(0, 220, 255, .65);
+}
+
+.plainText {
+  font-family: 'Saira Condensed', 'Share Tech', sans-serif;
+  font-weight: 700;
+  font-size: 15px; /* fallback: old WeChat X5, no clamp() */
+  font-size: clamp(15px, 1.6vw, 17px);
+  line-height: 1.7;
+  color: var(--text);
+  margin: 0;
+  text-justify: var(--para-justify, inter-word);
+  text-align: var(--para-align, justify);
+  text-justify: var(--para-justify, inter-word);
+  text-wrap: pretty;
+}
+
+.plainStrong {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px; /* fallback: old WeChat X5, no clamp() */
+  font-size: clamp(15px, 1.6vw, 18px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.6;
+  color: var(--cyan);
+  margin: 0;
+}
+
+/* ===== SERVICE CARDS ===== */
+
+/* min() guard: a bare minmax(320px, 1fr) is a hard floor, so on a narrow
+   phone the column stays 320px wide even when the content area is smaller,
+   pushing the page into horizontal scroll. min(320px, 100%) lets the column
+   shrink below 320px when — and only when — it has to. */
+.ledger {
+  border-top: 1px solid rgba(0, 190, 230, .25);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 170px 1fr 170px;
+  gap: 18px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(0, 190, 230, .25);
+}
+
+.rowHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rowNum {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--cyan);
+}
+
+.rowName {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .04em;
+  color: var(--text);
+}
+
+.rowText {
+  font-family: 'Saira Condensed', 'Share Tech', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+  text-align: var(--para-align, justify);
+  text-justify: var(--para-justify, inter-word);
+  -webkit-hyphens: none;
+  hyphens: none;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.rowMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+/* 2026-12-05: service illustration under a ledger row (spans all columns) */
+.rowFig {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 1000px;   /* never wider than the 1280px source, keeps it sharp */
+  margin: 10px 0 6px;
+  border: 1px solid rgba(0, 200, 255, .35);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #02060d;
+  box-shadow: 0 0 28px rgba(0, 160, 240, .18);
+}
+.rowFig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 0;
   }
-  const fs0 = parseFloat(getComputedStyle(el).fontSize)
-  const fs = Math.floor(fs0 * Math.min(1, (avail / best.m) * 0.985) * 10) / 10
-  if (fs < 9) { el.textContent = original; return }
-  el.style.fontSize = fs + 'px'
-  el.textContent = ''
-  ;[best.a, best.b].forEach((txt) => {
-    const line = document.createElement('span')
-    line.textContent = txt
-    line.style.display = 'inline-block'
-    line.style.whiteSpace = 'nowrap'
-    el.appendChild(line)
-    const natural = line.getBoundingClientRect().width
-    const ls = Math.max(0, ((avail - natural) * 0.6) / txt.length)
-    line.style.display = 'block'
-    line.style.letterSpacing = ls.toFixed(3) + 'px'
-    line.style.textAlign = 'justify'
-    line.style.textAlignLast = 'justify'
-  })
+  .rowHead {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .rowMeta {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    width: 100%;
+  }
 }
 
-export default function Services() {
-  const { lang, isZh } = useLang()
-  const noteRef = useRef(null)
-  const feeRef = useRef(null)
 
-  useEffect(() => {
-    const fit = () => {
-      /* 2026-09-24: the multi-chain note (noteRef) is no longer stretched to
-         the right edge on phones — it keeps normal word spacing. Only the
-         fee note is still fitted. */
-      /* 2026-10-28: line fitting is tuned for English only; every other
-         language is shown with normal spacing, as Chinese already was. */
-      if (lang === 'en') { try { fitTwoLines(noteRef.current) } catch (e) {} }
-      ;[feeRef.current].forEach((el) => {
-        if (!el) return
-        if (lang !== 'en') {
-          if (el.dataset.fitText !== undefined && el.querySelector('span')) el.textContent = el.dataset.fitText
-          delete el.dataset.fitText
-          return
-        }
-        try { fitLines(el) } catch (e) {}
-      })
-    }
-    fit()
-    let timer
-    const onResize = () => { clearTimeout(timer); timer = setTimeout(fit, 150) }
-    window.addEventListener('resize', onResize)
-    /* Phones and in-app browsers (WeChat, Huawei) often draw the page first
-       with a stand-in font and swap in the real one a moment later. Re-fit
-       once the note's own font has actually loaded, and again whenever any
-       font finishes loading, so the lines always match the font on screen. */
-    const fonts = document.fonts
-    if (fonts) {
-      if (fonts.ready) fonts.ready.then(fit)
-      if (fonts.load) fonts.load("400 12.5px 'Share Tech Mono'").then(fit).catch(() => {})
-      if (fonts.addEventListener) fonts.addEventListener('loadingdone', onResize)
-    }
-    return () => {
-      window.removeEventListener('resize', onResize)
-      clearTimeout(timer)
-      if (fonts && fonts.removeEventListener) fonts.removeEventListener('loadingdone', onResize)
-    }
-  }, [lang, isZh])
-  const L = (obj) => { const v = pick(obj, lang); return v == null ? '' : v }
+.price {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  color: var(--cyan);
+}
 
-  return (
-    <>
-      <Head>
-        <title>{t('services', 'metaTitle', lang)}</title>
-        <meta name="description" content={L({ en: 'Software development for digital asset projects: dashboards, websites, deployment execution and data integration. Fixed timelines, fixed prices, full IP handover. Toronto, Canada.', zh: '數位資產專案軟體開發：儀表板、網站、部署執行與資料整合。固定時程、固定價格、完整智慧財產權移交。加拿大多倫多。' })} />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="robots" content="index, follow" />
-        <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/services" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+.time {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--cyan-soft);
+  white-space: nowrap;
+}
 
-        <meta property="og:title" content={L({ en: 'Digital Asset Technology Services — COSMOS Ledger Labs', zh: '數位資產技術服務 — COSMOS Ledger Labs' })} />
-        <meta property="og:description" content={L({ en: 'Dashboards, websites, deployment execution and data integration for digital asset projects. Fixed timelines, fixed prices, full IP handover.', zh: '為數位資產專案提供儀表板、網站、部署執行與資料整合。固定時程、固定價格、完整智慧財產權移交。' })} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cosmosledgerlabs.com/services" />
-        <meta property="og:site_name" content="COSMOS Ledger Labs" />
-        <meta property="og:locale" content={ogLocale(lang)} />
-        <meta property="og:image" content="https://cosmosledgerlabs.com/og-image.png" />
-      </Head>
+.note {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: var(--sp3) 0 0;
+  text-justify: var(--para-justify, inter-word);
+}
 
-      <Nav />
+/* ===== PROCESS ===== */
 
-      <main className={styles.page}>
-        <div className={styles.wrap}>
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+  margin-top: var(--sp3);
+}
 
-          <header className={styles.hero}>
-            <div className={styles.badge}>
-              <span className={styles.dot}></span>
-              {t('services', 'badge', lang)}
-            </div>
-            <h1 className={styles.title}>
-              {isZh ? (
-                <>
-                  <span className={styles.tw}>為<span className={styles.tc}>數位資產</span>專案提供</span>
-                  <span className={styles.tw}>基礎設施與技術交付</span>
-                </>
-              ) : (
-                <>
-                  <span className={styles.tw}>{t('services', 'title0', lang)}</span>
-                  <span className={styles.tw}>{t('services', 'title1', lang)}</span>
-                  <span className={styles.tw}>
-                    <span className={styles.tc}>{t('services', 'title2a', lang)}</span>
-                    {' '}
-                    {t('services', 'title2b', lang)}
-                  </span>
-                </>
-              )}
-            </h1>
-            <div className={styles.subline}>{t('services', 'subline', lang)}</div>
-            <div className={styles.gl}></div>
-            <p className={styles.lede}>{t('services', 'lede', lang)}</p>
-          </header>
+.processCard {
+  border-top: 2px solid rgba(0, 220, 255, .45);
+  padding: 14px 2px 0;
+}
 
-          <hr className="divider" />
+.processNum {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: rgba(0, 232, 255, .35);
+  margin-bottom: 10px;
+}
 
-          <section className={styles.section} id="services">
-            <div className="sec-tag">{t('services', 'tagServices', lang)} <div className="sec-tag-line" /></div>
-            <h2 className={styles.secTitle}>{t('services', 'headServices', lang)}</h2>
+.processTitle {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--cyan);
+  margin-bottom: 9px;
+}
 
-            <div className={styles.ledger}>
-              {SERVICES.map((s) => (
-                <div key={s.n} className={styles.row}>
-                  <div className={styles.rowHead}>
-                    <span className={styles.rowNum}>{s.n}</span>
-                    <span className={styles.rowName}>{L(s.name)}</span>
-                  </div>
-                  <div className={styles.rowText}>
-                    {L(s.lead)} {s.items.map((it) => L(it)).join(' // ')}
-                  </div>
-                  <div className={styles.rowMeta}>
-                    <span className={styles.price}>
-                      {s.fixed ? '' : t('services', 'priceFrom', lang) + ' '}{s.price}
-                    </span>
-                    <span className={styles.time}>{L(s.time)}</span>
-                  </div>
-                  {s.img && (
-                    <figure className={styles.rowFig}>
-                      <img
-                        src={s.img.src}
-                        width={s.img.w}
-                        height={s.img.h}
-                        alt={L(s.img.alt)}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </figure>
-                  )}
-                </div>
-              ))}
-            </div>
+.processText {
+  font-family: 'Saira Condensed', 'Share Tech', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+  text-align: var(--para-align, justify);
+  text-justify: var(--para-justify, inter-word);
+  -webkit-hyphens: none;
+  hyphens: none;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
 
-            <p key={lang} ref={noteRef} className={styles.note} style={isZh ? undefined : { textAlign: 'start', textAlignLast: 'start' }}>{t('services', 'note', lang)}</p>
-          </section>
+/* ===== EXCLUSIONS ===== */
 
-          <hr className="divider" />
+.exclusionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+  margin-top: var(--sp3);
+}
 
-          <section className={styles.section} id="process">
-            <div className="sec-tag">{t('services', 'tagProcess', lang)} <div className="sec-tag-line" /></div>
-            <h2 className={styles.secTitle}>{t('services', 'headProcess', lang)}</h2>
-            <div className={styles.processGrid}>
-              {PROCESS.map((p) => (
-                <div key={p.n} className={styles.processCard}>
-                  <div className={styles.processNum}>{p.n}</div>
-                  <div className={styles.processTitle}>{L(p.title)}</div>
-                  <div className={styles.processText}>{L(p.d)}</div>
-                </div>
-              ))}
-            </div>
-            <div className={styles.steelCard}>
-              <p className={styles.plainText}>{t('services', 'partnerNote', lang)}</p>
-            </div>
-          </section>
+.exclusion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(0, 10, 28, .6);
+  border: 1px solid rgba(180, 60, 80, .28);
+  border-radius: 4px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+  min-width: 0;
+}
 
-          <hr className="divider" />
+.exclusion span:last-child {
+  font-family: 'Saira Condensed', 'Share Tech', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+  word-spacing: 2px;
+  color: var(--text);
+  text-align: var(--para-align, justify);
+  text-justify: var(--para-justify, inter-word);
+  -webkit-hyphens: none;
+  hyphens: none;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  flex: 1 1 auto;
+  min-width: 0;
+}
 
-          <section className={styles.section} id="scope">
-            <div className="sec-tag">{t('services', 'tagScope', lang)} <div className="sec-tag-line" /></div>
-            <h2 className={styles.secTitle}>{t('services', 'headScope', lang)}</h2>
-            <p className={styles.secBody}>{t('services', 'scopeIntro', lang)}</p>
-            <div className={styles.exclusionGrid}>
-              {EXCLUSIONS.map((e) => (
-                <div key={e.en} className={styles.exclusion}>
-                  <span className={styles.ex}>×</span>
-                  <span>{L(e)}</span>
-                </div>
-              ))}
-            </div>
-            <div className={styles.steelCard}>
-              <p ref={feeRef} className={styles.plainStrong}>{t('services', 'feeNote', lang)}</p>
-            </div>
-          </section>
+.ex {
+  flex: 0 0 auto;
+  color: #ff5f6d;
+  font-size: 15px;
+  line-height: 1.3;
+}
 
-          <hr className="divider" />
+/* ===== SERVICE AREAS (2026-10-28) ===== */
 
-          <section className={styles.section} id="security">
-            <div className="sec-tag">{t('services', 'tagSecurity', lang)} <div className="sec-tag-line" /></div>
-            <h2 className={styles.secTitle}>{t('services', 'headSecurity', lang)}</h2>
-            <div className={styles.steelCard}>
-              <p className={styles.plainText}>{t('services', 'securityText', lang)}</p>
-            </div>
-          </section>
+.areaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+  margin-top: var(--sp3);
+  align-items: start;
+}
 
-          <hr className="divider" />
+.areaCard {
+  background: rgba(0, 10, 28, .6);
+  border: 1px solid rgba(0, 190, 230, .25);
+  border-radius: 4px;
+  padding: 14px 18px;
+  min-width: 0;
+}
 
-          <section className={styles.section} id="areas">
-            <div className="sec-tag">{t('services', 'tagAreas', lang)} <div className="sec-tag-line" /></div>
-            <h2 className={styles.secTitle}>{t('services', 'headAreas', lang)}</h2>
-            <p className={styles.secBody}>{t('services', 'areasIntro', lang).replace('{n}', AREA_COUNT)}</p>
-            <div className={styles.areaGrid}>
-              {SERVICE_AREAS.map((r) => (
-                <div key={r.region.en} className={styles.areaCard}>
-                  <div className={styles.areaHead}>
-                    <span>{L(r.region)}</span>
-                    <span className={styles.areaCount}>{r.places.length}</span>
-                  </div>
-                  <ul className={styles.areaList}>
-                    {r.places.map((p) => (
-                      <li key={p.en}>{L(p)}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
+.areaHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--cyan);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0, 190, 230, .2);
+}
 
-          <hr className="divider" />
+.areaCount {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
 
-          <section className={styles.section} id="enquiry">
-            <div className="sec-tag">{t('services', 'tagContact', lang)} <div className="sec-tag-line" /></div>
-            <h2 className={styles.secTitle}>{t('services', 'headContact', lang)}</h2>
-            <div className={styles.steelCard}>
-              <p className={styles.plainText}>{t('services', 'contactText', lang)}</p>
-              <div className={styles.contactEmail}>
-                <a href={isZh ? 'mailto:info@cosmosledgerlabs.com?subject=%E6%9C%8D%E5%8B%99%E6%B4%BD%E8%A9%A2' : 'mailto:info@cosmosledgerlabs.com?subject=Service%20Enquiry'} style={{ color: 'inherit', textDecoration: 'none' }}>
-                  ✉ info@cosmosledgerlabs.com
-                </a>
-              </div>
-              <div className={styles.contactLocation}>{t('services', 'contactLocation', lang)}</div>
-            </div>
-          </section>
+.areaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: 'Saira Condensed', 'Share Tech', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
 
-        </div>
-      </main>
+/* ===== CONTACT ===== */
 
-      <Footer />
-    </>
-  )
+.contactEmail {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px; /* fallback: old WeChat X5, no clamp() */
+  font-size: clamp(17px, 2.4vw, 24px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--cyan);
+  margin-top: var(--sp3);
+  overflow-wrap: break-word;
+}
+
+.contactLocation {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 640px) {
+  .hero { padding: 20px var(--side) 8px; }
+  .btns { flex-direction: column; }
+  .bp, .bs { width: 100%; text-align: center; }
+  .steelCard { padding: 22px 18px; }
+}
+
+/* ===== PHONES: flush edges, whole words, no hyphenation (2026-09-12 addendum 35 FINAL — right edge aligned, medium weight) =====
+   Justified text on a phone-width column needs hyphenation to keep word gaps
+   small: the browser splits a long word at the line end with a hyphen, so both
+   edges stay flush. Requires the html lang attribute — already set to en-CA
+   in pages/_document.js. word-spacing pulls the base gap in slightly and the
+   hyphenate limits allow more break points, so stretched lines are rarer and
+   tighter. Old in-app browsers that cannot hyphenate fall back to justified
+   text with larger gaps. */
+@media (max-width: 767px) {
+  .lede,
+  .secBody,
+  .plainText,
+  .rowText {
+    text-align: var(--para-align, justify);
+    text-justify: var(--para-justify, inter-word);
+    -webkit-hyphens: none;
+    hyphens: none;
+    overflow-wrap: break-word;
+    word-spacing: -0.04em;
+  }
+}
+
+
+/* Chinese, tablet and desktop: remove the narrow width cap so short
+   intro text runs on one line instead of leaving a few characters on a
+   second line. (The cap was sized for English; Chinese characters are
+   twice as wide as the "ch" unit, so it cut Chinese lines too early.) */
+@media (min-width: 768px) {
+  :global(html[lang^="zh"]) .lede {
+    max-width: none;
+    text-align: center;
+    text-align-last: center;
+  }
+}
+
+
+/* Intro paragraph, both languages, every screen size: full lines run
+   edge to edge, and the short last line is centred under them instead of
+   starting at the left, matching the centred title and buttons. */
+.lede {
+  text-align-last: center;
 }
