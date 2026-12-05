@@ -191,6 +191,17 @@ const SERVICES = [
     ],
     price: 'US$3,800',
     time: { en: '4–6 WEEKS', zh: '4–6 週' },
+    /* 2026-12-05: big two-line title + picture (hero-style layout) */
+    title2: { en: 'WEBSITES &\nLANDING PAGES', zh: '網站與\n登陸頁' },
+    img: {
+      src: '/services/service-websites.webp',
+      w: 1280,
+      h: 720,
+      alt: {
+        en: 'Corporate websites: a website shown on desktop, tablet and phone screens, labelled all screens and 98 / 100 page speed',
+        zh: '企業網站：同一網站呈現在桌機、平板與手機畫面上，標示「全螢幕適用」與網頁速度 98／100',
+      },
+    },
   },
   {
     n: '03',
