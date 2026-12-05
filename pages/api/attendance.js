@@ -18,6 +18,8 @@
      PATCH { id, clockIn, clockOut, note }       — correct a shift
      DELETE { id }                                — remove a shift
    Admin times are entered in Toronto time as 'YYYY-MM-DDTHH:MM'.
+   2026-12-05: a LATE clock-in (lib/late.js) sends an email alert to the
+   managers and is written to the activity log.
    Each shift now lists its breaks. Breaks are corrected by managers on
    /manage → REST. */
 
@@ -28,6 +30,7 @@ import { MONTH_RE } from '../../lib/payrollData'
 import { stretchStart } from '../../lib/rest'
 import { logAction } from '../../lib/managerAuth'
 import { closeFinishedBreaks } from '../../lib/restData'
+import { checkLateOnClockIn } from '../../lib/late'
 
 const OWNER = { role: 'owner', name: 'Owner' }
 
@@ -203,13 +206,24 @@ export default async function handler(req, res) {
       const open = await openShift()
       if (action === 'in') {
         if (open) return res.status(409).json({ error: 'You are already clocked in since ' + open.since + '.', open })
+        let newId
         try {
-          await sql`INSERT INTO shifts (staff_id, clock_in) VALUES (${me.id}, NOW())`
+          const ins = await sql`INSERT INTO shifts (staff_id, clock_in) VALUES (${me.id}, NOW()) RETURNING id`
+          newId = ins.rows[0].id
         } catch (err) {
           // Two taps at once: the database allows only one open shift.
           const again = await openShift()
           if (again) return res.status(200).json({ ok: true, open: again })
           throw err
+        }
+        /* 2026-12-05: LATE ARRIVAL — first clock-in of a work day more than
+           SETTINGS.lateGraceMinutes after SETTINGS.workStartTime: email the
+           managers and write it to the activity log. Never blocks clock-in. */
+        const late = await checkLateOnClockIn(me, newId)
+        if (late) {
+          await logAction({ role: 'staff', name: me.name }, 'late arrival',
+            me.name + ' clocked in ' + late.clockIn + ' — ' + late.minutes + ' min late (start ' + late.start + ')' +
+            (late.emailed ? ' — email sent to ' + late.to.join(', ') : ' — email NOT sent: ' + late.emailError))
         }
         return res.status(200).json({ ok: true, open: await openShift() })
       }

@@ -15,6 +15,9 @@
                for the month (30-min break after 5 h, breaks over 30 min,
                8 h between shifts, 11 h daily rest, 24 h weekly rest); add or
                correct breaks
+   LATE        (2026-12-05) late arrivals: first clock-in of a work day more
+               than the grace minutes after the start time (lib/late.js);
+               an email alert goes to the managers when it happens
    DAILY CHECK are the day's order count and amounts correct?
    ACTIVITY    who did what and when
 
@@ -41,7 +44,7 @@ const KIND_LABELS = {
 }
 const TABS = [
   ['today', 'TODAY'], ['orders', 'ORDERS'], ['complaints', 'COMPLAINTS'], ['vouchers', 'VOUCHERS'],
-  ['staff', 'STAFF'], ['rest', 'REST'], ['check', 'DAILY CHECK'], ['activity', 'ACTIVITY'],
+  ['staff', 'STAFF'], ['rest', 'REST'], ['late', 'LATE'], ['check', 'DAILY CHECK'], ['activity', 'ACTIVITY'],
 ]
 const thisMonth = () => todayToronto().slice(0, 7)
 
@@ -88,6 +91,8 @@ export default function Manage() {
   const [restData, setRestData] = useState(null)
   const [brEdit, setBrEdit] = useState({})      // break id → { start, end, note }
   const [newBr, setNewBr] = useState({ staffId: '', start: '', end: '', note: '' })
+  const [lateMonth, setLateMonth] = useState(thisMonth())
+  const [lateData, setLateData] = useState(null)
   const [log, setLog] = useState([])
   const [logQ, setLogQ] = useState('')
 
@@ -150,6 +155,7 @@ export default function Manage() {
     const j = await api('/api/manage/rest?month=' + (m || restMonth)); if (j) setRestData(j)
     if (!activeStaff.length) { const st = await api('/api/manage/staff?month=' + thisMonth()); if (st) setActiveStaff(st.activeStaff || []) }
   }
+  const loadLate = async (m) => { const j = await api('/api/manage/late?month=' + (m || lateMonth)); if (j) setLateData(j) }
   const loadLog = async (q) => { const j = await api('/api/manage/activity?q=' + encodeURIComponent(q === undefined ? logQ : q)); if (j) setLog(j.log || []) }
 
   const loadTab = async (t) => {
@@ -162,6 +168,7 @@ export default function Manage() {
       if (t === 'staff') await loadStaff()
       if (t === 'activity') await loadLog()
       if (t === 'rest') await loadRest()
+      if (t === 'late') await loadLate()
       if (t === 'check') setVersion((v) => v + 1)
     } catch (e) {
       setMsg('Network error — try again.')
@@ -230,6 +237,11 @@ export default function Manage() {
   const addBreak = () => run(async () => {
     const j = await api('/api/manage/rest', { method: 'POST', body: JSON.stringify({ ...newBr, staffId: Number(newBr.staffId) }) })
     if (j) { setNewBr({ staffId: '', start: '', end: '', note: '' }); setMsg('Break added ✓'); await loadRest() }
+  })
+
+  const testLateEmail = () => run(async () => {
+    const j = await api('/api/manage/late', { method: 'POST', body: JSON.stringify({ action: 'test-email' }) })
+    if (j) setMsg('Test email sent to ' + j.to.join(', ') + ' ✓ — check the inbox (and spam folder).')
   })
 
   const copy = async (key, text) => { const ok = await copyText(text); setCopied(ok ? key : ''); if (ok) setTimeout(() => setCopied(''), 1800) }
@@ -323,6 +335,18 @@ export default function Manage() {
           <p className={styles.item}>This month: {dash.restIssuesMonth} rest problem{dash.restIssuesMonth === 1 ? '' : 's'}.{' '}
             <button type="button" className={styles.btnCopyMini} onClick={() => setTab('rest')}>SEE REST →</button></p>
         </div>
+
+        {dash.lateToday ? (
+          <div className={styles.detailCard} style={{ marginTop: 12, borderColor: dash.lateToday.length ? WARN : undefined }}>
+            <p className={styles.itemStrong}>LATE TODAY ({dash.lateToday.length})</p>
+            {dash.lateToday.map((l, i) => (
+              <p key={i} className={styles.item} style={{ color: WARN }}>⏰ {l.name} — clocked in {l.clockIn}, {l.minutes} min late</p>
+            ))}
+            {dash.lateToday.length === 0 ? <p className={styles.item}>✅ Nobody late today (start {dash.lateRules.start}, {dash.lateRules.grace} min grace).</p> : null}
+            <p className={styles.item}>This month: {dash.lateMonthCount} late arrival{dash.lateMonthCount === 1 ? '' : 's'}.{' '}
+              <button type="button" className={styles.btnCopyMini} onClick={() => setTab('late')}>SEE LATE →</button></p>
+          </div>
+        ) : null}
 
         <div className={styles.detailCard} style={{ marginTop: 12 }}>
           <p className={styles.itemStrong}>LATEST ORDERS</p>
@@ -733,6 +757,62 @@ export default function Manage() {
     </>
   )
 
+  const DAYS = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  const lateView = () => (
+    <>
+      <div className={styles.row}>
+        <div className={styles.field}>
+          <label className={styles.label}>Month</label>
+          <input className={styles.input} type="month" value={lateMonth} onChange={(e) => setLateMonth(e.target.value)} />
+        </div>
+        <div className={styles.field} style={{ alignSelf: 'flex-end' }}>
+          <button type="button" className={styles.btnBig} disabled={busy} onClick={() => run(() => loadLate())}>{busy ? 'LOADING…' : 'CHECK LATE →'}</button>
+        </div>
+      </div>
+      {lateData ? (
+        <>
+          <div className={styles.orderCard} style={{ marginTop: 12, borderColor: lateData.late.length ? WARN : OK }}>
+            <div className={styles.orderHead} style={{ color: lateData.late.length ? WARN : OK }}>
+              {lateData.month} — {lateData.late.length ? '⏰ ' + lateData.late.length + ' LATE ARRIVAL' + (lateData.late.length === 1 ? '' : 'S') : '✅ NOBODY LATE'}
+            </div>
+            <p className={styles.item}>
+              Rules: start time {lateData.rules.start} (Toronto) on {lateData.rules.days.map((d) => DAYS[d]).join(', ')} ·
+              late = first clock-in of the day more than {lateData.rules.grace} min after the start time ·
+              minutes late are counted from {lateData.rules.start}.
+            </p>
+            <p className={styles.item}>
+              Email alerts go to: {lateData.alertEmails.length ? lateData.alertEmails.join(', ') : <span style={{ color: WARN }}>nobody — no address set</span>}{' '}
+              <button type="button" className={styles.btnCopyMini} disabled={busy} onClick={testLateEmail}>SEND TEST EMAIL</button>
+            </p>
+          </div>
+
+          {lateData.byStaff.length ? (
+            <div className={styles.detailCard} style={{ marginTop: 10 }}>
+              <p className={styles.itemStrong}>BY STAFF MEMBER</p>
+              {lateData.byStaff.map((p) => (
+                <p key={p.staffId} className={styles.item}>
+                  {p.name} — {p.count} time{p.count === 1 ? '' : 's'} late · {p.minutes} min in total · longest {p.worst} min
+                </p>
+              ))}
+            </div>
+          ) : null}
+
+          <p className={styles.itemStrong} style={{ marginTop: 16 }}>ALL LATE ARRIVALS — {lateData.month}</p>
+          {lateData.late.map((l, i) => (
+            <div key={i} className={styles.detailCard} style={{ marginTop: 8 }}>
+              <p className={styles.item} style={{ color: WARN }}>
+                ⏰ <b>{l.name}</b> — {l.weekday} {l.date} — clocked in {l.clockIn} (start {l.start}) — <b>{l.minutes} min late</b>
+              </p>
+            </div>
+          ))}
+          {lateData.late.length === 0 ? <div className={styles.hint}>No late arrivals this month.</div> : null}
+          <p className={styles.hint}>A wrong clock-in time can be corrected by the owner on /admin; this list updates by itself.
+            Each alert email is also recorded in ACTIVITY (search “late”).</p>
+        </>
+      ) : null}
+    </>
+  )
+
   const activityView = () => (
     <>
       <div className={styles.row}>
@@ -796,6 +876,7 @@ export default function Manage() {
                   {tab === 'vouchers' ? vouchersView() : null}
                   {tab === 'staff' ? staffView() : null}
                   {tab === 'rest' ? restView() : null}
+                  {tab === 'late' ? lateView() : null}
                   {tab === 'activity' ? activityView() : null}
                 </section>
               )}

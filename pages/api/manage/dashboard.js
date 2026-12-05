@@ -6,13 +6,15 @@
      • who is clocked in right now, and who is on a break (2026-11-02)
      • rest-time problems this month (missed breaks, short rest)
      • the latest orders
-   2026-12-03: breaks end by themselves after 30 min (closeFinishedBreaks). */
+   2026-12-03: breaks end by themselves after 30 min (closeFinishedBreaks).
+   2026-12-05: late arrivals today and this month (lib/late.js). */
 
 import { ensureTables, sql } from '../../../lib/db'
 import { currentManager } from '../../../lib/managerAuth'
 import { loadDailyCheck } from '../../../lib/dailyCheckData'
 import { loadRest, monthRange, closeFinishedBreaks } from '../../../lib/restData'
 import { SETTINGS } from '../../../lib/settings'
+import { loadLate } from '../../../lib/late'
 
 const r2 = (n) => Math.round(Number(n || 0) * 100) / 100
 const byCur = (rows, field) => {
@@ -72,6 +74,10 @@ export default async function handler(req, res) {
       shortGaps: s.shortGaps.filter((x) => x.date === day).length }))
       .filter((s) => s.missedEating + s.longBreaks + s.shortGaps > 0)
 
+    const lateMonth = await loadLate(month)
+    const lateToday = lateMonth.late.filter((l) => l.date === day)
+      .map((l) => ({ name: l.name, clockIn: l.clockIn, minutes: l.minutes }))
+
     const { rows: latest } = await sql`SELECT id, amount, currency, method, rep, status, voucher_code,
         to_char(created_at AT TIME ZONE 'America/Toronto', 'YYYY-MM-DD HH24:MI') AS created
       FROM orders ORDER BY created_at DESC LIMIT 10`
@@ -99,6 +105,9 @@ export default async function handler(req, res) {
       breakMinutes: SETTINGS.breakMinutes,
       restIssuesMonth: rest.issues,
       restToday,
+      lateToday,
+      lateMonthCount: lateMonth.late.length,
+      lateRules: lateMonth.rules,
       latest: latest.map((o) => ({ ...o, amount: Number(o.amount) })),
     })
   } catch (e) {

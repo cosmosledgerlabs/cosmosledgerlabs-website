@@ -327,6 +327,17 @@ const SERVICES = [
     price: 'US$380',
     fixed: true,
     time: { en: 'PER HOUR', zh: '每小時' },
+    /* 2026-12-05: big two-line title + picture (hero-style layout) */
+    title2: { en: 'TECHNICAL\nADVISORY', zh: '技術\n顧問諮詢' },
+    img: {
+      src: '/services/service-technical-advisory.webp',
+      w: 1280,
+      h: 720,
+      alt: {
+        en: 'Technical advisory: a direct line between your question and our answer, billed hourly with a one-hour minimum, covering architecture, website and development',
+        zh: '技術顧問諮詢：您的問題與我們的解答之間的直接聯繫，按小時計費、最少一小時，涵蓋架構、網站與開發',
+      },
+    },
   },
   {
     n: '08',
@@ -343,6 +354,17 @@ const SERVICES = [
     price: 'US$2,000',
     fixed: true,
     time: { en: 'PER PROJECT', zh: '每個專案' },
+    /* 2026-12-05: big two-line title + picture (hero-style layout) */
+    title2: { en: 'UNLIMITED\nADVISORY', zh: '無限\n諮詢套餐' },
+    img: {
+      src: '/services/service-unlimited-advisory.webp',
+      w: 1280,
+      h: 720,
+      alt: {
+        en: 'Unlimited advisory: one project, no hourly limits, a single fixed price, shown with an infinity symbol and a six-month timeline',
+        zh: '無限諮詢：單一專案、不限時數、一次固定價格，以無限符號與六個月時間軸呈現',
+      },
+    },
   },
 ]
 
