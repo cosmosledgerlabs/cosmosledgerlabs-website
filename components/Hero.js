@@ -60,7 +60,7 @@ function DeliveryStack({ lang, label }) {
   return (
     <svg
       className={styles.stackSvg}
-      viewBox="0 0 700 440"
+      viewBox="0 8 700 420"
       role="img"
       aria-label={label}
       xmlns="http://www.w3.org/2000/svg"
