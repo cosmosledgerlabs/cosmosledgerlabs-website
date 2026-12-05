@@ -171,8 +171,8 @@ const SERVICES = [
       w: 1280,
       h: 720,
       alt: {
-        en: 'Data dashboards: live operations view with holders, 24-hour volume, a streaming chart and API / RPC / index health status',
-        zh: '數據儀表板：即時營運畫面，顯示持有人數、24 小時交易量、串流圖表，以及 API／RPC／索引健康狀態',
+        en: 'Data dashboards: a 3D block chart of live data with callouts for 12,480 holders, US$1.92M 24-hour volume and 318 transactions per minute',
+        zh: '數據儀表板：以立體方塊圖呈現即時資料，標示持有人數 12,480、24 小時交易量 US$1.92M、每分鐘 318 筆交易',
       },
     },
   },
@@ -266,6 +266,17 @@ const SERVICES = [
     ],
     price: 'US$6,000',
     time: { en: '4–6 WEEKS', zh: '4–6 週' },
+    /* 2026-12-05: big two-line title + picture (hero-style layout) */
+    title2: { en: 'CONTRACT\nFRONT-ENDS', zh: '合約\n前端介面' },
+    img: {
+      src: '/services/service-contract-front-ends.webp',
+      w: 1280,
+      h: 720,
+      alt: {
+        en: 'Smart contract front-ends: a phone screen confirming a stake of 500 tokens with network, fee and contract details and a Sign button, connected to a smart contract with stake, withdraw and event functions',
+        zh: '智能合約前端介面：手機畫面確認質押 500 枚代幣，顯示網路、手續費與合約資訊及「簽署」按鈕，並連接到具有質押、提領與事件功能的智能合約',
+      },
+    },
   },
   {
     n: '07',
