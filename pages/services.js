@@ -219,6 +219,17 @@ const SERVICES = [
     ],
     price: 'US$3,800',
     time: { en: '4–6 WEEKS', zh: '4–6 週' },
+    /* 2026-12-05: big two-line title + picture (hero-style layout) */
+    title2: { en: 'TOKEN\nDEPLOYMENT', zh: '代幣\n部署' },
+    img: {
+      src: '/services/service-token-deployment.webp',
+      w: 1280,
+      h: 720,
+      alt: {
+        en: 'Token deployment: hexagonal deploy diagram for SPL and ERC-20 tokens across multiple chains, with deployment status confirmed',
+        zh: '代幣部署：以六角形圖示呈現 SPL 與 ERC-20 代幣的多鏈部署流程，並顯示部署完成狀態',
+      },
+    },
   },
   {
     n: '04',
