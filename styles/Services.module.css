@@ -283,18 +283,31 @@
   text-align: right;
 }
 
-/* 2026-12-05: service illustration under a ledger row (spans all columns) */
+/* 2026-12-05: service illustration. Desktop: a fourth column between the
+   description and the price, so the picture sits beside the text and the
+   ledger keeps its compact rows. Tablet / phone: full width under the row. */
 .rowFig {
   grid-column: 1 / -1;
-  justify-self: center;
   width: 100%;
-  max-width: 1000px;   /* never wider than the 1280px source, keeps it sharp */
-  margin: 10px 0 6px;
-  border: 1px solid rgba(0, 200, 255, .35);
-  border-radius: 6px;
+  margin: 2px 0 6px;
+  border: 1px solid rgba(0, 200, 255, .3);
+  border-radius: 4px;
   overflow: hidden;
   background: #02060d;
-  box-shadow: 0 0 28px rgba(0, 160, 240, .18);
+}
+@media (min-width: 1024px) {
+  .rowWithImg {
+    grid-template-columns: 170px 1fr minmax(300px, 34%) 170px;
+  }
+  .rowWithImg .rowFig {
+    grid-column: 3;
+    grid-row: 1;
+    margin: 4px 0;
+  }
+  .rowWithImg .rowMeta {
+    grid-column: 4;
+    grid-row: 1;
+  }
 }
 .rowFig img {
   display: block;
@@ -318,8 +331,7 @@
     align-items: baseline;
     justify-content: space-between;
     width: 100%;
-  }
-}
+  }}
 
 
 .price {
