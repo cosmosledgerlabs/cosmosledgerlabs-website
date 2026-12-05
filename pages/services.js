@@ -164,6 +164,16 @@ const SERVICES = [
     ],
     price: 'US$8,000',
     time: { en: '4–6 WEEKS', zh: '4–6 週' },
+    /* 2026-12-05: service illustration, shown full width under the row */
+    img: {
+      src: '/services/service-dashboards.webp',
+      w: 1280,
+      h: 720,
+      alt: {
+        en: 'Data dashboards: live operations view with holders, 24-hour volume, a streaming chart and API / RPC / index health status',
+        zh: '數據儀表板：即時營運畫面，顯示持有人數、24 小時交易量、串流圖表，以及 API／RPC／索引健康狀態',
+      },
+    },
   },
   {
     n: '02',
@@ -555,6 +565,18 @@ export default function Services() {
                     </span>
                     <span className={styles.time}>{L(s.time)}</span>
                   </div>
+                  {s.img && (
+                    <figure className={styles.rowFig}>
+                      <img
+                        src={s.img.src}
+                        width={s.img.w}
+                        height={s.img.h}
+                        alt={L(s.img.alt)}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                  )}
                 </div>
               ))}
             </div>
