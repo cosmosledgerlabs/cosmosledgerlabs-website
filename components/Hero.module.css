@@ -226,31 +226,56 @@
   .stackTop, .stackDot { animation: none; }
 }
 
-/* Desktop: text left, stack right (matches the design mock) */
+/* Desktop: text left, stack right (matches the design mock).
+   2026-12-05 (rev 2): bigger graphic; headline, tagline, divider and
+   paragraph all run the full width of the text column so the block has
+   an even left AND right edge. Title / tagline sizes use container units
+   (cqi = % of the text column width), so each headline line exactly fills
+   the column at any screen width. */
 @media (min-width: 1024px) {
   .inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     align-items: center;
-    gap: 40px;
+    gap: 56px;
+    max-width: 1440px;
+    padding: 0 4%;
   }
   .content {
     max-width: none;
     text-align: left;
-    align-items: flex-start;
+    align-items: stretch;
+    container-type: inline-size;
   }
+  .badge { align-self: flex-start; }
   .title {
     text-align: left;
-    font-size: clamp(26px, 2.75vw, 44px);
+    font-size: 38px;              /* fallback for very old browsers */
+    font-size: 6.15cqi;           /* "TECHNICAL DELIVERY FOR" = full column width */
+    line-height: 1.14;
+  }
+  .tw { white-space: nowrap; }
+  :global(html[lang^="zh"]) .title { font-size: 10cqi; }
+  .subline {
+    font-size: 14px;
+    font-size: 2.35cqi;           /* tagline on one line, same width as the title */
+    white-space: nowrap;
   }
   .gl {
-    margin: 12px 0;
-    background: linear-gradient(90deg, rgba(0,220,255,.75), transparent);
+    max-width: none;
+    margin: 14px 0;
+    background: linear-gradient(90deg, rgba(0,220,255,.75), rgba(0,220,255,.08));
   }
-  .bodyTxt { text-align: left; }
+  .bodyTxt {
+    max-width: none;
+    text-align: justify;
+    text-align-last: left;
+    font-size: clamp(13px, 2.15cqi, 15px);
+  }
   .btns { justify-content: flex-start; }
   .visual {
     margin: 0;
     max-width: none;
   }
+  .stackLabel { font-size: 17px; }
 }
