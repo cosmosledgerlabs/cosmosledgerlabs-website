@@ -224,6 +224,17 @@ const SERVICES = [
     ],
     price: 'US$3,000',
     time: { en: '4–6 WEEKS', zh: '4–6 週' },
+    /* 2026-12-05: big two-line title + picture (hero-style layout) */
+    title2: { en: 'CLAIM\nPORTALS', zh: '領取\n頁面' },
+    img: {
+      src: '/services/service-claim-portals.webp',
+      w: 1280,
+      h: 720,
+      alt: {
+        en: 'Claim portals: a connected wallet linked to a claim dial showing 1,250.00 of 2,500.00 tokens claimable on a vesting schedule, with an eligibility check and a Claim Tokens button',
+        zh: '領取頁面：已連接的錢包連到領取儀表，依歸屬時程顯示 2,500.00 中可領取 1,250.00 枚代幣，並附資格驗證與「領取代幣」按鈕',
+      },
+    },
   },
   {
     n: '05',
