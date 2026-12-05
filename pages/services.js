@@ -276,12 +276,12 @@ const SERVICES = [
     /* 2026-12-05: big two-line title + picture (hero-style layout) */
     title2: { en: 'DATA INTEGRATION\n& APIs', zh: '資料整合\n與 API' },
     img: {
-      src: '/services/service-data-integration.webp',
+      src: '/services/service-data-integration-v2.webp',
       w: 1280,
       h: 720,
       alt: {
-        en: 'Data integration and APIs: chain RPC, exchange, CRM / ERP and price feed sources connected through one API gateway out to dashboards, webhooks and alerts',
-        zh: '資料整合與 API：鏈上 RPC、交易所、CRM／ERP 與價格資料來源，經由單一 API 閘道連接到儀表板、Webhook 與警示',
+        en: 'Data integration and APIs: a live data-stream screen with flowing wave lines and on-chain addresses, two bar-chart panels below, connected over REST and webhooks',
+        zh: '資料整合與 API：即時資料串流畫面，呈現流動的波形線與鏈上地址，下方兩個長條圖面板，透過 REST 與 Webhook 連接',
       },
     },
   },
