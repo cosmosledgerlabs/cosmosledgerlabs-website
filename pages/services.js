@@ -164,7 +164,8 @@ const SERVICES = [
     ],
     price: 'US$8,000',
     time: { en: '4–6 WEEKS', zh: '4–6 週' },
-    /* 2026-12-05: service illustration, shown full width under the row */
+    /* 2026-12-05: big two-line title + picture (hero-style layout) */
+    title2: { en: 'DASHBOARDS &\nINTERFACES', zh: '儀表板\n與介面' },
     img: {
       src: '/services/service-dashboards.webp',
       w: 1280,
@@ -550,44 +551,59 @@ export default function Services() {
             <h2 className={styles.secTitle}>{t('services', 'headServices', lang)}</h2>
 
             <div className={styles.ledger}>
-              {SERVICES.map((s) => (
-                <div key={s.n} className={s.img ? `${styles.row} ${styles.rowWithImg}` : styles.row}>
+              {SERVICES.map((s) => s.img ? (
+                /* 2026-12-05: service with a picture — laid out like the home
+                   page hero: big two-tone title, divider, text and price on
+                   the left; the picture on the right. */
+                <div key={s.n} className={styles.feature}>
+                  <div className={styles.featText}>
+                    <div className={styles.featTag}>
+                      <span className={styles.dot}></span>
+                      {'// ' + (isZh ? '服務 ' : 'SERVICE ') + s.n}
+                    </div>
+                    <h3 className={styles.featTitle}>
+                      {L(s.title2 || s.name).split('\n').map((line, i) => (
+                        <span key={i} className={i === 1 ? styles.tc : undefined}>{line}</span>
+                      ))}
+                    </h3>
+                    <div className={styles.featLine}></div>
+                    <p className={styles.featLead}>{L(s.lead)}</p>
+                    <ul className={styles.featList}>
+                      {s.items.map((it) => <li key={it.en}>{L(it)}</li>)}
+                    </ul>
+                    <div className={styles.featMeta}>
+                      <span className={styles.featPrice}>
+                        {s.fixed ? '' : t('services', 'priceFrom', lang) + ' '}{s.price}
+                      </span>
+                      <span className={styles.featTime}>{L(s.time)}</span>
+                    </div>
+                  </div>
+                  <figure className={styles.featFig}>
+                    <img
+                      src={s.img.src}
+                      width={s.img.w}
+                      height={s.img.h}
+                      alt={L(s.img.alt)}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                </div>
+              ) : (
+                <div key={s.n} className={styles.row}>
                   <div className={styles.rowHead}>
                     <span className={styles.rowNum}>{s.n}</span>
                     <span className={styles.rowName}>{L(s.name)}</span>
                   </div>
-                  {s.img ? (
-                    /* rows with a picture: lead line + feature list, sized to
-                       sit level with the picture beside it */
-                    <div className={`${styles.rowText} ${styles.rowTextImg}`}>
-                      <p className={styles.rowLead}>{L(s.lead)}</p>
-                      <ul className={styles.rowList}>
-                        {s.items.map((it) => <li key={it.en}>{L(it)}</li>)}
-                      </ul>
-                    </div>
-                  ) : (
-                    <div className={styles.rowText}>
-                      {L(s.lead)} {s.items.map((it) => L(it)).join(' // ')}
-                    </div>
-                  )}
+                  <div className={styles.rowText}>
+                    {L(s.lead)} {s.items.map((it) => L(it)).join(' // ')}
+                  </div>
                   <div className={styles.rowMeta}>
                     <span className={styles.price}>
                       {s.fixed ? '' : t('services', 'priceFrom', lang) + ' '}{s.price}
                     </span>
                     <span className={styles.time}>{L(s.time)}</span>
                   </div>
-                  {s.img && (
-                    <figure className={styles.rowFig}>
-                      <img
-                        src={s.img.src}
-                        width={s.img.w}
-                        height={s.img.h}
-                        alt={L(s.img.alt)}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </figure>
-                  )}
                 </div>
               ))}
             </div>
