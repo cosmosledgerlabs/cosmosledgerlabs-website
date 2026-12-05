@@ -134,6 +134,9 @@
   color: var(--cyan);
 }
 
+/* 2026-12-05: intro sentence under the header artwork */
+.heroUnderArt { padding-top: 8px; }
+
 /* ===== SECTIONS ===== */
 
 .section {

@@ -15,7 +15,10 @@ import styles from './Hero.module.css'
      • invisible links sit exactly over "TRY THE LIVE DEMO" and
        "LAUNCH DEMO" (→ /flow) and over the service list (→ /services);
      • on phones, real LAUNCH DEMO / VIEW SERVICES buttons are shown under
-       the picture, because the buttons inside it are too small to tap. */
+       the picture, because the buttons inside it are too small to tap.
+   2026-12-05: also used at the top of /services. <Hero inPage /> drops the
+   hero's own top spacing there, because that page already leaves room for
+   the navigation bar. */
 
 const T = {
   title: {
@@ -32,12 +35,12 @@ const T = {
   servicesLink: { en: 'Services: website, dashboard, token, claim, API', zh: '服務：網站、儀表板、代幣、領取、API' },
 }
 
-export default function Hero() {
+export default function Hero({ inPage = false }) {
   const { lang } = useLang()
   const L = (obj) => { const v = pick(obj, lang); return v == null ? '' : v }
 
   return (
-    <section className={styles.hero} id="top">
+    <section className={inPage ? `${styles.hero} ${styles.inPage}` : styles.hero} id="top">
       <h1 className={styles.srOnly}>{L(T.title)}</h1>
       <p className={styles.srOnly}>{L(T.body)}</p>
 

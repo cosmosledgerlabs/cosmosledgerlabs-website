@@ -101,3 +101,7 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Used inside a page that already leaves room for the navigation bar
+   (/services): no extra space above the picture. */
+.hero.inPage { padding-top: 0; }

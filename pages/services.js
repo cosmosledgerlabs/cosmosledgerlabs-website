@@ -2,6 +2,7 @@ import Head from 'next/head'
 import { useEffect, useRef } from 'react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
+import Hero from '../components/Hero'
 import { useLang, t, pick, ogLocale } from '../lib/i18n'
 import styles from '../styles/Services.module.css'
 
@@ -593,31 +594,10 @@ export default function Services() {
       <main className={styles.page}>
         <div className={styles.wrap}>
 
-          <header className={styles.hero}>
-            <div className={styles.badge}>
-              <span className={styles.dot}></span>
-              {t('services', 'badge', lang)}
-            </div>
-            <h1 className={styles.title}>
-              {isZh ? (
-                <>
-                  <span className={styles.tw}>為<span className={styles.tc}>數位資產</span>專案提供</span>
-                  <span className={styles.tw}>基礎設施與技術交付</span>
-                </>
-              ) : (
-                <>
-                  <span className={styles.tw}>{t('services', 'title0', lang)}</span>
-                  <span className={styles.tw}>{t('services', 'title1', lang)}</span>
-                  <span className={styles.tw}>
-                    <span className={styles.tc}>{t('services', 'title2a', lang)}</span>
-                    {' '}
-                    {t('services', 'title2b', lang)}
-                  </span>
-                </>
-              )}
-            </h1>
-            <div className={styles.subline}>{t('services', 'subline', lang)}</div>
-            <div className={styles.gl}></div>
+          {/* 2026-12-05: same header artwork as the home page (components/Hero.js);
+              this page's own intro sentence stays under it */}
+          <Hero inPage />
+          <header className={`${styles.hero} ${styles.heroUnderArt}`}>
             <p className={styles.lede}>{t('services', 'lede', lang)}</p>
           </header>
 
