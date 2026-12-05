@@ -9,20 +9,10 @@
   overflow: hidden;
 }
 
-.inner {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  max-width: 1320px;
-  padding: 0 5%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
 .content {
   position: relative;
   z-index: 10;
+  padding: 0 5%;
   max-width: 960px;
   width: 100%;
   text-align: center;
@@ -183,102 +173,4 @@
   :global(html[lang^="zh"]) .bodyTxt {
     max-width: none;
   }
-}
-
-
-/* ── 2026-12-05: delivery stack graphic ─────────────────────────── */
-.visual {
-  width: 100%;
-  max-width: 560px;
-  margin: 40px auto 0;
-}
-.stackSvg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.stackLabel {
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 15px;
-  letter-spacing: .14em;
-  fill: #9fe9f7;
-}
-:global(html[lang^="zh"]) .stackLabel {
-  letter-spacing: .08em;
-  font-size: 17px;
-}
-.stackTop {
-  animation: stackPulse 3.6s ease-in-out infinite;
-}
-@keyframes stackPulse {
-  0%,100% { opacity: 1; }
-  50% { opacity: .82; }
-}
-@media (max-width: 767px) {
-  .stackLabel { font-size: 18px; letter-spacing: .08em; }
-  :global(html[lang^="zh"]) .stackLabel { font-size: 21px; letter-spacing: .04em; }
-}
-.stackDot {
-  animation: bk 2.2s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .stackTop, .stackDot { animation: none; }
-}
-
-/* Desktop: text left, stack right (matches the design mock).
-   2026-12-05 (rev 2): bigger graphic; headline, tagline, divider and
-   paragraph all run the full width of the text column so the block has
-   an even left AND right edge. Title / tagline sizes use container units
-   (cqi = % of the text column width), so each headline line exactly fills
-   the column at any screen width. */
-@media (min-width: 1024px) {
-  .inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 56px;
-    max-width: 1440px;
-    padding: 0 4%;
-  }
-  .content {
-    max-width: none;
-    text-align: left;
-    align-items: stretch;
-    container-type: inline-size;
-  }
-  .badge { align-self: flex-start; }
-  .title {
-    text-align: left;
-    font-size: 38px;              /* fallback for very old browsers */
-    font-size: 6.15cqi;           /* "TECHNICAL DELIVERY FOR" = full column width */
-    line-height: 1.14;
-  }
-  .tw { white-space: nowrap; }
-  :global(html[lang^="zh"]) .title { font-size: 10cqi; }
-  .subline {
-    font-size: 14px;
-    font-size: 2.35cqi;           /* tagline on one line, same width as the title */
-    white-space: nowrap;
-  }
-  .gl {
-    max-width: none;
-    margin: 14px 0;
-    background: linear-gradient(90deg, rgba(0,220,255,.75), rgba(0,220,255,.08));
-  }
-  .bodyTxt {
-    max-width: none;
-    text-align: justify;
-    text-align-last: left;
-    font-size: clamp(13px, 2.15cqi, 15px);
-  }
-  .btns { justify-content: flex-start; }
-  /* 2026-12-05: graphic starts level with the headline (not the small
-     demo tag above it): 30px tag + 20px gap = 50px */
-  .inner { align-items: start; }
-  .visual {
-    margin: 50px 0 0;
-    max-width: none;
-  }
-  .stackLabel { font-size: 17px; }
 }
