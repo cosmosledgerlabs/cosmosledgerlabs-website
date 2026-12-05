@@ -556,9 +556,20 @@ export default function Services() {
                     <span className={styles.rowNum}>{s.n}</span>
                     <span className={styles.rowName}>{L(s.name)}</span>
                   </div>
-                  <div className={styles.rowText}>
-                    {L(s.lead)} {s.items.map((it) => L(it)).join(' // ')}
-                  </div>
+                  {s.img ? (
+                    /* rows with a picture: lead line + feature list, sized to
+                       sit level with the picture beside it */
+                    <div className={`${styles.rowText} ${styles.rowTextImg}`}>
+                      <p className={styles.rowLead}>{L(s.lead)}</p>
+                      <ul className={styles.rowList}>
+                        {s.items.map((it) => <li key={it.en}>{L(it)}</li>)}
+                      </ul>
+                    </div>
+                  ) : (
+                    <div className={styles.rowText}>
+                      {L(s.lead)} {s.items.map((it) => L(it)).join(' // ')}
+                    </div>
+                  )}
                   <div className={styles.rowMeta}>
                     <span className={styles.price}>
                       {s.fixed ? '' : t('services', 'priceFrom', lang) + ' '}{s.price}
