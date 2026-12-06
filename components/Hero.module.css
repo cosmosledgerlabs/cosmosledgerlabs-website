@@ -13,6 +13,10 @@
   position: relative;
   width: 100%;
   max-width: 1600px;
+  /* 2026-12-06: never taller than the screen — the whole picture, including
+     LAUNCH DEMO at the bottom, fits in the first view on laptops.
+     (110px = navigation bar + notice banner; 16:9 = the picture's shape) */
+  max-width: min(1600px, calc((100vh - 110px) * 16 / 9));
   margin: 0 auto;
 }
 
@@ -20,14 +24,14 @@
   display: block;
   width: 100%;
   height: auto;
-  /* soft top, right and bottom edges, so the picture melts into the page on wide
+  /* soft edges on all four sides, so the picture melts into the page on wide
      screens and into the next section */
   -webkit-mask-image:
-    linear-gradient(to right, #000 0, #000 95%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 4%, #000 95%, transparent 100%),
     linear-gradient(to bottom, transparent 0, #000 6%, #000 92%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, #000 0, #000 95%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 4%, #000 95%, transparent 100%),
     linear-gradient(to bottom, transparent 0, #000 6%, #000 92%, transparent 100%);
   mask-composite: intersect;
 }
@@ -51,8 +55,44 @@
 .hotLaunch   { left: 7.7%;  top: 85.9%; width: 17.1%; height: 7.1%; }   /* LAUNCH DEMO → */
 .hotServices { left: 26%;   top: 87.6%; width: 29.6%; height: 3.8%; border-radius: 4px; }  /* WEBSITE · … · API */
 
-/* Real buttons — phones only */
-.mobileBtns { display: none; }
+/* Home page: the original write-up under the picture (2026-12-06) */
+.intro {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 6px 5% 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.subline {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(11px, 1.8vw, 15px);
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: .18em;
+}
+.gl {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,220,255,.75), transparent);
+  width: 100%;
+  max-width: 520px;
+  margin: 16px auto;
+}
+.bodyTxt {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(12px, 1.5vw, 14px);
+  color: var(--text);
+  line-height: 1.9;
+  max-width: 640px;
+  margin: 0 0 24px;
+}
+.btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.phoneOnly { display: none; }
+
+/* Buttons (same pill shape as LAUNCH DEMO in the picture) */
 .bp, .bs {
   font-family: 'Rajdhani', sans-serif;
   font-size: 14px;
@@ -60,8 +100,9 @@
   letter-spacing: .15em;
   text-decoration: none;
   text-align: center;
-  padding: 13px 24px;
+  padding: 13px 28px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 .bp {
   background: rgba(0, 80, 190, .55);
@@ -75,8 +116,19 @@
   color: var(--text-muted);
 }
 
+/* /services: phone-only buttons under the picture */
+.mobileBtns { display: none; }
+
+.hero { padding-bottom: 56px; }
+
 @media (max-width: 767px) {
-  .hero { padding-top: 140px; padding-bottom: 28px; }
+  .hero { padding-top: 140px; padding-bottom: 36px; }
+  /* the buttons drawn in the picture are too small to tap on a phone */
+  .hotLaunch, .hotServices, .hotBadge { display: none; }
+  .intro { padding-top: 14px; }
+  .phoneOnly { display: inline-block; }
+  .btns { flex-direction: column; align-items: center; width: 100%; }
+  .btns .bp, .btns .bs { width: 100%; max-width: 280px; }
   .mobileBtns {
     display: flex;
     gap: 12px;
@@ -84,9 +136,13 @@
     flex-wrap: wrap;
     padding: 18px 5% 0;
   }
-  .bp, .bs { flex: 1 1 140px; max-width: 220px; font-size: 13px; letter-spacing: .12em; padding: 12px 14px; white-space: nowrap; }
-  /* the buttons drawn in the picture are too small to tap on a phone */
-  .hotLaunch, .hotServices, .hotBadge { display: none; }
+  .mobileBtns .bp, .mobileBtns .bs { flex: 1 1 140px; max-width: 220px; font-size: 13px; letter-spacing: .12em; padding: 12px 14px; }
+}
+
+/* Chinese, tablet and desktop: Chinese characters are wider, so let the
+   intro run a little wider instead of breaking early */
+@media (min-width: 768px) {
+  :global(html[lang^="zh"]) .bodyTxt { max-width: 720px; }
 }
 
 /* Visually hidden, still read by search engines and screen readers */
