@@ -22,7 +22,9 @@ import styles from './Hero.module.css'
    VIEW SERVICES / REQUEST A QUOTE buttons (same wording as before, so the
    existing translations apply). On phones a LAUNCH DEMO button is added
    there too, because the one inside the picture is too small to tap.
-   /services keeps its own intro sentence instead (<Hero inPage />). */
+   /services keeps its own intro sentence instead (<Hero inPage />).
+   2026-12-06: the COSMOS LEDGER LABS | … | TORONTO line moved to the top of
+   the page, above the picture. */
 
 const T = {
   title: {
@@ -51,6 +53,9 @@ export default function Hero({ inPage = false }) {
   return (
     <section className={inPage ? `${styles.hero} ${styles.inPage}` : styles.hero} id="top">
       <h1 className={styles.srOnly}>{L(T.title)}</h1>
+
+      {/* Home page: the COSMOS LEDGER LABS | … | TORONTO line sits at the top */}
+      {!inPage ? <div className={`${styles.subline} ${styles.sublineTop}`}>{L(T.subline)}</div> : null}
 
       <div className={styles.frame}>
         <picture>
@@ -81,7 +86,6 @@ export default function Hero({ inPage = false }) {
       ) : (
         /* Home page — the original write-up, under the picture */
         <div className={styles.intro}>
-          <div className={styles.subline}>{L(T.subline)}</div>
           <div className={styles.gl}></div>
           <p className={styles.bodyTxt}>{L(T.body)}</p>
           <div className={styles.btns}>

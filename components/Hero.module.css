@@ -15,8 +15,9 @@
   max-width: 1600px;
   /* 2026-12-06: never taller than the screen — the whole picture, including
      LAUNCH DEMO at the bottom, fits in the first view on laptops.
-     (110px = navigation bar + notice banner; 16:9 = the picture's shape) */
-  max-width: min(1600px, calc((100vh - 110px) * 16 / 9));
+     (150px = navigation bar + notice banner + the line above the picture;
+     16:9 = the picture's shape) */
+  max-width: min(1600px, calc((100vh - 150px) * 16 / 9));
   margin: 0 auto;
 }
 
@@ -74,6 +75,16 @@
   color: var(--text-muted);
   letter-spacing: .18em;
 }
+.sublineTop {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 14px 4% 6px;
+  white-space: nowrap;                    /* one line on laptops and tablets */
+  font-size: clamp(9px, 1.55vw, 15px);
+}
+.inPage .frame { max-width: min(1600px, calc((100vh - 110px) * 16 / 9)); }
+
 .gl {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(0,220,255,.75), transparent);
@@ -126,6 +137,8 @@
   /* the buttons drawn in the picture are too small to tap on a phone */
   .hotLaunch, .hotServices, .hotBadge { display: none; }
   .intro { padding-top: 14px; }
+  /* phones: allow two even lines instead of one tiny one */
+  .sublineTop { white-space: normal; font-size: 12px; letter-spacing: .14em; text-wrap: balance; padding: 6px 6% 10px; }
   .phoneOnly { display: inline-block; }
   .btns { flex-direction: column; align-items: center; width: 100%; }
   .btns .bp, .btns .bs { width: 100%; max-width: 280px; }
