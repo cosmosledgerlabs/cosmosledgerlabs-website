@@ -24,7 +24,10 @@ import styles from './Hero.module.css'
    there too, because the one inside the picture is too small to tap.
    /services keeps its own intro sentence instead (<Hero inPage />).
    2026-12-06: the COSMOS LEDGER LABS | … | TORONTO line moved to the top of
-   the page, above the picture. */
+   the page, above the picture.
+   2026-12-06: picture v2 (public/hero/hero-home-v2.*) — "TECHNICAL DELIVERY"
+   filled solid white and the "// TRY THE LIVE DEMO" badge redrawn in the
+   original cyan style (cyan text, thin cyan border, glowing cyan dot). */
 
 const T = {
   title: {
@@ -59,10 +62,10 @@ export default function Hero({ inPage = false }) {
 
       <div className={styles.frame}>
         <picture>
-          <source srcSet="/hero/hero-home.webp" type="image/webp" />
+          <source srcSet="/hero/hero-home-v2.webp" type="image/webp" />
           <img
             className={styles.art}
-            src="/hero/hero-home.jpg"
+            src="/hero/hero-home-v2.jpg"
             width={1280}
             height={720}
             alt=""
