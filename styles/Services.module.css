@@ -572,54 +572,81 @@
   line-height: 1.3;
 }
 
-/* ===== SERVICE AREAS (2026-10-28) ===== */
+/* ===== SERVICE AREAS ===== */
 
-.areaGrid {
+/* 2026-12-11: SERVICE AREAS link block — the full list moved to its own
+   page (/service-areas). Text and button on the left, small spinning globe
+   on the right (components/CoverageGlobe.js, variant "mini"). */
+.areaLink {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 12px;
-  margin-top: var(--sp3);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  align-items: center;
+  gap: 30px;
+  padding: 34px 40px;
+  border: 1px solid rgba(0, 232, 255, .5);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 80% 50%, rgba(0, 140, 200, .25), transparent 55%),
+    linear-gradient(160deg, #04182c, #020814 60%);
+  box-shadow: 0 9px 0 -2px #02222e, 0 9px 0 -1px rgba(0, 232, 255, .4), 0 30px 50px rgba(0, 0, 0, .6), 0 0 50px rgba(0, 200, 255, .15);
+  overflow: hidden;
 }
-
-.areaCard {
-  background: rgba(0, 10, 28, .6);
-  border: 1px solid rgba(0, 190, 230, .25);
-  border-radius: 4px;
-  padding: 14px 18px;
+.areaLink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(0, 190, 230, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 190, 230, .06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+.areaText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
 }
-
-.areaHead {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  color: var(--cyan);
-  margin-bottom: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(0, 190, 230, .2);
-}
-
-.areaCount {
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.areaList {
-  list-style: none;
+.areaTitle {
+  font-family: 'Orbitron', 'Rajdhani', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  font-size: clamp(26px, 3.2vw, 44px);
+  line-height: 1.1;
+  letter-spacing: .02em;
   margin: 0;
-  padding: 0;
-  font-family: 'Saira Condensed', 'Share Tech', sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 1.7;
   color: var(--text);
+}
+.areaBody {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text);
+  margin: 16px 0 22px;
+  max-width: 540px;
+}
+.areaBtn {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .18em;
+  color: #00121a;
+  background: var(--cyan);
+  padding: 13px 24px;
+  border-radius: 3px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #007d96, 0 0 24px rgba(0, 232, 255, .45);
+  transition: transform .15s, box-shadow .15s;
+}
+.areaBtn:hover { transform: translateY(2px); box-shadow: 0 3px 0 #007d96, 0 0 30px rgba(0, 232, 255, .6); }
+.areaGlobe { position: relative; display: block; }
+.areaCanvas { display: block; width: 100%; aspect-ratio: 1 / 1; }
+
+@media (max-width: 767px) {
+  .areaLink { grid-template-columns: minmax(0, 1fr); padding: 22px 18px 26px; gap: 4px; }
+  .areaGlobe { order: -1; width: 100%; max-width: 300px; margin: 0 auto; }
 }
 
 /* ===== CONTACT ===== */
