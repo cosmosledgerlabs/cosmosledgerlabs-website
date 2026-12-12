@@ -15,7 +15,6 @@
    motion" turned on get no tour and no animation. */
 
 import Head from 'next/head'
-import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
@@ -58,7 +57,6 @@ const TX = {
   search: { en: 'Search a country…', zh: '搜尋國家或地區…' },
   searchLabel: { en: 'Search countries and regions', zh: '搜尋國家及地區' },
   none: { en: 'No country or region matches your search.', zh: '沒有符合搜尋的國家或地區。' },
-  back: { en: '← BACK TO SERVICES', zh: '← 返回服務' },
   globe: { en: 'Globe showing the countries and regions COSMOS serves', zh: '顯示 COSMOS 服務國家及地區的地球' },
 }
 
@@ -173,8 +171,6 @@ export default function ServiceAreas() {
       <main className={styles.page}>
         <div className={styles.wrap}>
 
-          <Link href="/services" className={styles.back}>{L(TX.back)}</Link>
-
           <header className={styles.hd}>
             <div>
               <div className={styles.tag}><span className={styles.dot} />{L(TX.tag)}</div>
@@ -276,7 +272,7 @@ export default function ServiceAreas() {
             <div className={styles.cfoot}>
               <span className={styles.ft}>{L(TX.network)}</span>
               <div className={styles.tick} aria-hidden="true"><div className={styles.tk}>{tickerCopy('a')}{tickerCopy('b')}</div></div>
-              <span className={styles.ft}>{L(TX.kHq)}</span>
+              <span className={styles.ft}>2026-12</span>
             </div>
           </section>
 
