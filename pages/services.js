@@ -1,13 +1,14 @@
 import Head from 'next/head'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import Hero from '../components/Hero'
 import CoverageGlobe from '../components/CoverageGlobe'
+import ServiceFigure from '../components/ServiceFigure'
 import Link from 'next/link'
 import { useLang, t, pick, ogLocale } from '../lib/i18n'
 import styles from '../styles/Services.module.css'
-import { SERVICE_AREAS, AREA_COUNT } from '../lib/serviceAreas'
+import { SERVICE_AREAS, AREA_COUNT, regionSlug } from '../lib/serviceAreas'
 
 /* 2026-12-11: the list of countries and regions moved to lib/serviceAreas.js;
    the full list is now on its own page (pages/service-areas.js) and this
@@ -388,10 +389,71 @@ function fitTwoLines(el) {
   })
 }
 
+/* 2026-12-11: price counts up from zero the first time it scrolls into
+   view ("US$8,000" → US$0 … US$8,000). The real price is in the page from
+   the start (search engines and screen readers read it); with "reduce
+   motion" turned on it just shows the price. */
+function CountPrice({ value, className }) {
+  const ref = useRef(null)
+  const m = String(value).match(/^(\D*)([\d,]+)(.*)$/)
+  const target = m ? Number(m[2].replace(/,/g, '')) : 0
+  const [shown, setShown] = useState(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !m || typeof IntersectionObserver === 'undefined') return undefined
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined } catch (e) {}
+    let raf = 0
+    const io = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return
+      io.disconnect()
+      const t0 = performance.now()
+      const step = (now) => {
+        const u = Math.min(1, (now - t0) / 1300)
+        setShown(Math.round(target * (1 - Math.pow(1 - u, 3))))
+        if (u < 1) raf = requestAnimationFrame(step)
+        else setShown(null)
+      }
+      setShown(0)
+      raf = requestAnimationFrame(step)
+    }, { threshold: 0.6 })
+    io.observe(el)
+    return () => { io.disconnect(); cancelAnimationFrame(raf) }
+  }, [value]) // eslint-disable-line react-hooks/exhaustive-deps
+  const text = shown === null || !m ? value : m[1] + shown.toLocaleString('en-US') + m[3]
+  return <span ref={ref} className={className}>{text}</span>
+}
+
+/* 2026-12-11: blocks marked data-reveal="" play their entrance animation
+   the first time they scroll into view (see the REVEAL part of
+   Services.module.css). They are only hidden once JavaScript is running,
+   and not at all with "reduce motion" turned on. */
+function useReveal(rootRef) {
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root || typeof IntersectionObserver === 'undefined') return undefined
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined } catch (e) {}
+    const els = Array.from(root.querySelectorAll('[data-reveal]'))
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.setAttribute('data-reveal', 'on'); io.unobserve(en.target) }
+      })
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' })
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect()
+      if (r.top < window.innerHeight * 0.92 && r.bottom > 0) { el.setAttribute('data-reveal', 'on'); return }
+      el.setAttribute('data-reveal', 'wait')
+      io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [rootRef])
+}
+
 export default function Services() {
   const { lang, isZh } = useLang()
   const noteRef = useRef(null)
   const feeRef = useRef(null)
+  const pageRef = useRef(null)
+  useReveal(pageRef)
 
   useEffect(() => {
     const fit = () => {
@@ -457,7 +519,7 @@ export default function Services() {
 
       <Nav />
 
-      <main className={styles.page}>
+      <main className={styles.page} ref={pageRef}>
         <div className={styles.wrap}>
 
           {/* 2026-12-05: same header artwork as the home page (components/Hero.js);
@@ -478,7 +540,7 @@ export default function Services() {
                 /* 2026-12-05: service with a picture — laid out like the home
                    page hero: big two-tone title, divider, text and price on
                    the left; the picture on the right. */
-                <div key={s.n} className={styles.feature}>
+                <div key={s.n} className={styles.feature} data-reveal="">
                   <div className={styles.featText}>
                     <div className={styles.featTag}>
                       <span className={styles.dot}></span>
@@ -496,21 +558,24 @@ export default function Services() {
                     </ul>
                     <div className={styles.featMeta}>
                       <span className={styles.featPrice}>
-                        {s.fixed ? '' : t('services', 'priceFrom', lang) + ' '}{s.price}
+                        {s.fixed ? '' : t('services', 'priceFrom', lang) + ' '}<CountPrice value={s.price} />
                       </span>
                       <span className={styles.featTime}>{L(s.time)}</span>
                     </div>
                   </div>
-                  <figure className={styles.featFig}>
-                    <img
+                  {/* 2026-12-11: the picture as a live console window (components/ServiceFigure.js) */}
+                  <div className={styles.featFig}>
+                    <ServiceFigure
+                      n={s.n}
+                      path={'cosmos://services/' + regionSlug(s.name.en)}
+                      label={(isZh ? '服務 ' : 'SERVICE ') + s.n}
                       src={s.img.src}
                       width={s.img.w}
                       height={s.img.h}
                       alt={L(s.img.alt)}
-                      loading="lazy"
-                      decoding="async"
+                      items={s.items.map((it) => L(it))}
                     />
-                  </figure>
+                  </div>
                 </div>
               ) : (
                 <div key={s.n} className={styles.row}>
@@ -539,7 +604,7 @@ export default function Services() {
           <section className={styles.section} id="process">
             <div className="sec-tag">{t('services', 'tagProcess', lang)} <div className="sec-tag-line" /></div>
             <h2 className={styles.secTitle}>{t('services', 'headProcess', lang)}</h2>
-            <div className={styles.processGrid}>
+            <div className={styles.processGrid} data-reveal="">
               {PROCESS.map((p) => (
                 <div key={p.n} className={styles.processCard}>
                   <div className={styles.processNum}>{p.n}</div>
@@ -559,7 +624,7 @@ export default function Services() {
             <div className="sec-tag">{t('services', 'tagScope', lang)} <div className="sec-tag-line" /></div>
             <h2 className={styles.secTitle}>{t('services', 'headScope', lang)}</h2>
             <p className={styles.secBody}>{t('services', 'scopeIntro', lang)}</p>
-            <div className={styles.exclusionGrid}>
+            <div className={styles.exclusionGrid} data-reveal="">
               {EXCLUSIONS.map((e) => (
                 <div key={e.en} className={styles.exclusion}>
                   <span className={styles.ex}>×</span>

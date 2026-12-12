@@ -415,17 +415,10 @@
 .featFig {
   margin: 0;
   width: 100%;
-  border: 1px solid rgba(0, 200, 255, .35);
-  border-radius: 6px;
-  overflow: hidden;
-  background: #02060d;
-  box-shadow: 0 0 34px rgba(0, 160, 240, .2);
+  min-width: 0;
 }
-.featFig img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+/* 2026-12-11: the frame, glow and animation of the picture now come from
+   components/ServiceFigure.module.css */
 
 /* 2026-12-05: phones and tablets — the picture comes first, then the text */
 @media (max-width: 1023px) {
@@ -720,3 +713,124 @@
 .lede {
   text-align-last: center;
 }
+
+/* ===== 2026-12-11: ANIMATION — REVEAL ON SCROLL =====
+   Blocks marked data-reveal (set up by useReveal in pages/services.js) are
+   hidden ("wait") until they scroll into view, then play in ("on").
+   Without JavaScript, or with "reduce motion" turned on, nothing is hidden. */
+
+/* services with a picture */
+.feature[data-reveal='wait'] .featTag,
+.feature[data-reveal='wait'] .featTitle span,
+.feature[data-reveal='wait'] .featLine,
+.feature[data-reveal='wait'] .featLead,
+.feature[data-reveal='wait'] .featList li,
+.feature[data-reveal='wait'] .featMeta,
+.feature[data-reveal='wait'] .featFig { opacity: 0; }
+
+.feature[data-reveal='on'] .featTag { animation: rvDown .5s cubic-bezier(.2, .8, .2, 1) both; }
+.feature[data-reveal='on'] .featTitle span { animation: rvGlitch .7s steps(7) both; }
+.feature[data-reveal='on'] .featTitle span:nth-child(1) { animation-delay: .1s; }
+.feature[data-reveal='on'] .featTitle span:nth-child(2) { animation-delay: .25s; }
+.feature[data-reveal='on'] .featLine { transform-origin: 0 50%; animation: rvGrow .8s cubic-bezier(.2, .8, .2, 1) .35s both; }
+.feature[data-reveal='on'] .featLead { animation: rvUp .6s ease .45s both; }
+.feature[data-reveal='on'] .featList li { animation: rvSide .5s cubic-bezier(.2, .8, .2, 1) both; }
+.feature[data-reveal='on'] .featList li:nth-child(1) { animation-delay: .55s; }
+.feature[data-reveal='on'] .featList li:nth-child(2) { animation-delay: .62s; }
+.feature[data-reveal='on'] .featList li:nth-child(3) { animation-delay: .69s; }
+.feature[data-reveal='on'] .featList li:nth-child(4) { animation-delay: .76s; }
+.feature[data-reveal='on'] .featList li:nth-child(5) { animation-delay: .83s; }
+.feature[data-reveal='on'] .featList li:nth-child(6) { animation-delay: .9s; }
+.feature[data-reveal='on'] .featMeta { animation: rvUp .6s ease .95s both; }
+.feature[data-reveal='on'] .featFig { animation: rvFig .9s cubic-bezier(.2, .8, .2, 1) .1s both; }
+
+/* the glowing dot in each tag, and the price, keep pulsing gently */
+.featTag .dot { animation: pulseDot 1.4s ease-in-out infinite; }
+.featPrice { animation: priceGlow 3.2s ease-in-out infinite; }
+
+/* "how we work" — cards come in one by one, then a light runs along the
+   top line from step 01 to 04 and each number lights up as it passes */
+.processGrid { position: relative; }
+.processCard { position: relative; clip-path: inset(-6px 0 0 0); }
+.processCard::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -40%;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #bff8ff, #00e8ff, transparent);
+  box-shadow: 0 0 10px #00e8ff;
+  animation: runLine 6s linear infinite;
+}
+.processNum { animation: numOn 6s linear infinite; }
+.processCard:nth-child(2)::before, .processCard:nth-child(2) .processNum { animation-delay: 1.5s; }
+.processCard:nth-child(3)::before, .processCard:nth-child(3) .processNum { animation-delay: 3s; }
+.processCard:nth-child(4)::before, .processCard:nth-child(4) .processNum { animation-delay: 4.5s; }
+.processGrid[data-reveal='wait'] .processCard { opacity: 0; }
+.processGrid[data-reveal='on'] .processCard { animation: rvUp .6s cubic-bezier(.2, .8, .2, 1) both; }
+.processGrid[data-reveal='on'] .processCard:nth-child(2) { animation-delay: .12s; }
+.processGrid[data-reveal='on'] .processCard:nth-child(3) { animation-delay: .24s; }
+.processGrid[data-reveal='on'] .processCard:nth-child(4) { animation-delay: .36s; }
+.processGrid[data-reveal='on'] .processCard::before { animation: runLine 6s linear infinite; }
+.processGrid[data-reveal='on'] .processCard:nth-child(2)::before { animation-delay: 1.5s; }
+.processGrid[data-reveal='on'] .processCard:nth-child(3)::before { animation-delay: 3s; }
+.processGrid[data-reveal='on'] .processCard:nth-child(4)::before { animation-delay: 4.5s; }
+
+/* "what we don't do" — boxes come in one by one; the × flickers */
+.exclusionGrid[data-reveal='wait'] .exclusion { opacity: 0; }
+.exclusionGrid[data-reveal='on'] .exclusion { animation: rvUp .5s cubic-bezier(.2, .8, .2, 1) both; }
+.exclusionGrid[data-reveal='on'] .exclusion:nth-child(2) { animation-delay: .08s; }
+.exclusionGrid[data-reveal='on'] .exclusion:nth-child(3) { animation-delay: .16s; }
+.exclusionGrid[data-reveal='on'] .exclusion:nth-child(4) { animation-delay: .24s; }
+.exclusionGrid[data-reveal='on'] .exclusion:nth-child(5) { animation-delay: .32s; }
+.exclusionGrid[data-reveal='on'] .exclusion:nth-child(6) { animation-delay: .4s; }
+.ex { animation: exFlick 4s steps(1) infinite; }
+.exclusion:nth-child(2n) .ex { animation-delay: 1.3s; }
+.exclusion:nth-child(3n) .ex { animation-delay: 2.6s; }
+
+/* cards with corner brackets: a light runs along the top edge */
+.steelCard { overflow: hidden; }
+.steelCard > p::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 232, 255, .9), transparent);
+  animation: edgeRun 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rvDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes rvUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes rvSide { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes rvGrow { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes rvFig { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes rvGlitch {
+  0% { opacity: 0; transform: translateX(-8px); text-shadow: 4px 0 #00e8ff, -4px 0 #f0f; }
+  40% { opacity: 1; transform: translateX(3px); text-shadow: -3px 0 #00e8ff, 3px 0 #f0f; }
+  70% { transform: translateX(-1px); text-shadow: 1px 0 #00e8ff, -1px 0 #f0f; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pulseDot { 50% { opacity: .3; } }
+@keyframes priceGlow { 50% { text-shadow: 0 0 22px rgba(0, 232, 255, .75); } }
+@keyframes runLine { 0% { left: -40%; } 25%, 100% { left: 100%; } }
+@keyframes numOn {
+  0%, 26%, 100% { color: rgba(0, 232, 255, .35); text-shadow: none; }
+  4%, 20% { color: #00e8ff; text-shadow: 0 0 12px rgba(0, 232, 255, .8); }
+}
+@keyframes exFlick { 0%, 100% { opacity: 1; } 3% { opacity: .2; } 6% { opacity: 1; } 8% { opacity: .4; } 10% { opacity: 1; } }
+@keyframes edgeRun { 0% { left: -30%; } 60%, 100% { left: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .featTag .dot, .featPrice, .processCard::before, .processNum, .ex, .steelCard > p::before,
+  .feature .featTag, .feature .featTitle span, .feature .featLine, .feature .featLead,
+  .feature .featList li, .feature .featMeta, .feature .featFig, .processCard, .exclusion {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .processCard::before, .steelCard > p::before { display: none; }
+}
+

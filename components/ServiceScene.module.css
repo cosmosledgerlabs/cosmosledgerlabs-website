@@ -1,0 +1,220 @@
+/* components/ServiceScene.module.css (added 2026-12-11)
+   Styles and animations for the animated service pictures
+   (components/ServiceScene.js). Drawing units are the picture's own
+   1280 × 720 grid, so sizes here scale with the picture.
+   Every animation is paused while the picture is off screen (no
+   data-active) and switched off with "reduce motion" (bottom). */
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #01060d;
+}
+
+/* ---------- left-hand text (real text, part of the picture) ---------- */
+.left { font-family: 'Rajdhani', sans-serif; color: #fff; }
+.ltag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 15px;
+  letter-spacing: .14em;
+  color: #44bbcc;
+}
+.lrule {
+  width: 260px;
+  height: 1px;
+  margin: 12px 0 26px;
+  background: linear-gradient(90deg, rgba(0, 200, 255, .6), transparent);
+}
+.ltitle, .ltitleC {
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+.ltitleC {
+  color: #00e8ff;
+  text-shadow: 0 0 18px rgba(0, 232, 255, .75), 0 0 40px rgba(0, 232, 255, .35);
+}
+.ldesc {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #b8d9e6;
+  margin: 26px 0 30px;
+  max-width: 500px;
+}
+.lrows { list-style: none; margin: 0; padding: 0; max-width: 420px; }
+.lrows li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  letter-spacing: .08em;
+  line-height: 2;
+  color: #7fbfd3;
+}
+.lrows i { flex: 1; border-bottom: 1px dotted rgba(0, 200, 255, .35); transform: translateY(-4px); }
+.lrows b { font-weight: 400; color: #00e8ff; }
+.lrows b.lok { color: #3fdc8a; }
+
+/* ---------- text inside the drawings ---------- */
+.foot { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: .14em; fill: #2d7f99; }
+.tiny { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: .12em; fill: #8fd8ea; }
+.status { font-family: 'Share Tech Mono', monospace; font-size: 11.5px; letter-spacing: .12em; fill: #3fdc8a; }
+.cLabel { font-family: 'Share Tech Mono', monospace; font-size: 10.5px; letter-spacing: .14em; fill: #8fd8ea; }
+.cValue { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 24px; fill: #fff; }
+.big { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 34px; fill: #fff; filter: drop-shadow(0 0 8px rgba(0, 232, 255, .8)); }
+.wallet { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 22px; fill: #fff; }
+.btn { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: .16em; fill: #e8fdff; }
+.btnDark { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: .16em; fill: #022233; }
+.pill { font-family: 'Share Tech Mono', monospace; font-size: 15px; letter-spacing: .06em; fill: #e8fdff; }
+.hash { font-family: 'Share Tech Mono', monospace; font-size: 12px; fill: #2f8ba5; }
+.hashOn { font-family: 'Share Tech Mono', monospace; font-size: 12px; fill: #00e8ff; }
+
+/* ---------- animations ---------- */
+.gridDrift { animation: drift 16s linear infinite; }
+.twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+.breathe { animation: breathe 4s ease-in-out infinite; }
+.floatA { animation: floatA 5s ease-in-out infinite; }
+.floatB { animation: floatA 5s ease-in-out -2.5s infinite; }
+.ping { fill: #fff; transform-box: fill-box; transform-origin: center; animation: ping 1.8s ease-out infinite; }
+
+/* 01 dashboards — cubes build up, hold, and clear */
+.cube { animation: cube 9s cubic-bezier(.2, .8, .2, 1) infinite both; }
+.scanUp { animation: scanUp 4.5s ease-in-out infinite; }
+
+/* 02 websites */
+.bobA { animation: bob 6s ease-in-out infinite; }
+.bobB { animation: bob 5s ease-in-out -1.7s infinite; }
+.bobC { animation: bob 4.4s ease-in-out -3s infinite; }
+.scrollY { animation: scrollY 7s ease-in-out infinite; }
+.loadBar { transform-box: fill-box; transform-origin: 0 50%; animation: load 3.5s ease-in-out infinite; }
+.cursor { animation: cursor 7s ease-in-out infinite; }
+
+/* 03 token deployment */
+.flowLines path, .flowLines { stroke-dasharray: 14 120; animation: flow 2.6s linear infinite; }
+.seq { animation: seq 1.2s steps(1) infinite; }
+.spinSlow { animation: spin 24s linear infinite; }
+.spinRev { animation: spin 18s linear infinite reverse; }
+.spinMed { animation: spin 12s linear infinite; }
+.spinFast { animation: spin 7s linear infinite; }
+.spinRevFast { animation: spin 5s linear infinite reverse; }
+.pulseFill { animation: pulseFill 2.2s ease-in-out infinite; }
+.pulseScale { animation: pulseScale 3s ease-in-out infinite; }
+.blinkA { animation: blinkA 1.6s steps(1) infinite; }
+.blinkB { animation: blinkA 1.6s steps(1) -.8s infinite; }
+.fillBar { transform-box: fill-box; transform-origin: 0 50%; animation: fillBar 6s cubic-bezier(.4, 0, .2, 1) infinite; }
+.flicker { animation: flicker 2.4s steps(1) infinite; }
+
+/* 04 claim portals */
+.claimArc { transform: rotate(-90deg); stroke-dashoffset: calc(var(--c) * 1px); animation: claim 7s cubic-bezier(.2, .8, .2, 1) infinite; }
+.travel { stroke-dasharray: 10 400; animation: travel 2s linear infinite; }
+.drawCheck { stroke-dasharray: 30; animation: drawCheck 3.5s ease-out infinite; }
+.btnGlow { animation: btnGlow 2.4s ease-in-out infinite; }
+
+/* 05 data integration */
+.scrollHash { animation: scrollHash 9s linear infinite; }
+.waveA { animation: waveA 3.2s linear infinite; }
+.waveB { animation: waveB 2.4s linear infinite; }
+.waveC { animation: waveC 4.2s linear infinite; }
+.bar { transform-box: fill-box; transform-origin: 50% 100%; animation-name: bar; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+
+/* 06 contract front-ends — 7 s story: type, stake, press, confirm */
+.press { animation: press 7s ease-in-out infinite; }
+.ripple { opacity: 0; animation: ripple 7s ease-out infinite; }
+.logs text { animation: logs 7s steps(1) infinite; }
+
+/* 07 technical advisory */
+.core { animation: core 2s ease-in-out infinite; }
+
+/* 08 unlimited advisory */
+.infinity { stroke-dasharray: 100; animation: infinity 4s ease-in-out infinite; }
+.marker { animation: marker 6s cubic-bezier(.4, 0, .2, 1) infinite; }
+
+@keyframes drift { to { transform: translate(32px, 32px); } }
+@keyframes twinkle { 50% { opacity: .1; } }
+@keyframes breathe { 50% { opacity: .45; } }
+@keyframes floatA { 50% { transform: translateY(-7px); } }
+@keyframes ping { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes cube {
+  0% { opacity: 0; transform: translateY(-46px); }
+  7% { opacity: 1; transform: none; }
+  78% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; transform: translateY(8px); }
+}
+@keyframes scanUp { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 85% { opacity: .2; } 100% { transform: translateY(-150px); opacity: 0; } }
+@keyframes bob { 50% { transform: translateY(-9px); } }
+@keyframes scrollY { 0%, 18% { transform: translateY(0); } 50%, 68% { transform: translateY(-190px); } 100% { transform: translateY(0); } }
+@keyframes load { 0% { transform: scaleX(.15); } 60%, 100% { transform: scaleX(1); } }
+@keyframes cursor {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-70px, -60px); }
+  45% { transform: translate(-90px, -70px) scale(.9); }
+  50% { transform: translate(-90px, -70px); }
+  75% { transform: translate(60px, 40px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes flow { to { stroke-dashoffset: -134; } }
+@keyframes seq { 0% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulseFill { 50% { opacity: .45; } }
+@keyframes pulseScale { 50% { transform: scale(1.08); opacity: .7; } }
+@keyframes blinkA { 0% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes fillBar { 0% { transform: scaleX(0); } 70%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 40% { opacity: .55; } 44% { opacity: 1; } 70% { opacity: .7; } }
+@keyframes claim {
+  0% { stroke-dashoffset: calc(var(--c) * 1px); }
+  40%, 88% { stroke-dashoffset: calc(var(--c) * .5px); }
+  100% { stroke-dashoffset: calc(var(--c) * 1px); }
+}
+@keyframes travel { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -400; } }
+@keyframes drawCheck { 0%, 20% { stroke-dashoffset: 30; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes btnGlow { 50% { opacity: .75; filter: brightness(1.35); } }
+@keyframes scrollHash { to { transform: translateY(-264px); } }
+@keyframes waveA { to { transform: translateX(-150px); } }
+@keyframes waveB { to { transform: translateX(-120px); } }
+@keyframes waveC { to { transform: translateX(-180px); } }
+@keyframes bar { 0% { transform: scaleY(.25); } 100% { transform: scaleY(1); } }
+@keyframes press {
+  0%, 36% { transform: scale(1); }
+  39% { transform: scale(.94); filter: brightness(1.5); }
+  44%, 100% { transform: scale(1); }
+}
+@keyframes ripple {
+  0%, 38% { opacity: 0; transform: scale(1); }
+  40% { opacity: 1; transform: scale(1); }
+  60%, 100% { opacity: 0; transform: scale(1.35, 1.9); }
+}
+@keyframes logs { 0%, 50% { opacity: 0; } 51%, 100% { opacity: 1; } }
+@keyframes core { 50% { transform: scale(1.35); opacity: .7; } }
+@keyframes infinity { 0% { stroke-dashoffset: 100; } 55%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+@keyframes marker {
+  0% { transform: translate(955px, 424px); }
+  70%, 92% { transform: translate(1235px, 424px); }
+  100% { transform: translate(955px, 424px); }
+}
+
+/* the logs in the contract scene appear one after another */
+.logs text:nth-child(2) { animation-name: logs2; }
+.logs text:nth-child(3) { animation-name: logs3; }
+@keyframes logs2 { 0%, 55% { opacity: 0; } 56%, 100% { opacity: 1; } }
+@keyframes logs3 { 0%, 60% { opacity: 0; } 61%, 100% { opacity: 1; } }
+
+/* off screen: everything waits */
+.scene:not([data-active]) *, .scene:not([data-active]) *::before, .scene:not([data-active]) *::after {
+  animation-play-state: paused !important;
+}
+
+/* reduce motion: a still picture */
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none !important; }
+  .claimArc { stroke-dashoffset: calc(var(--c) * .5px); }
+  .fillBar { transform: scaleX(1); }
+  .marker { transform: translate(1235px, 424px); }
+  .infinity { stroke-dashoffset: 0; }
+  .ripple { opacity: 0; }
+}

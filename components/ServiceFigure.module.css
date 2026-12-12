@@ -1,0 +1,167 @@
+/* components/ServiceFigure.module.css (added 2026-12-11)
+   The service picture as a live console window. Every looping animation is
+   paused until the picture is on screen (data-visible), and everything is
+   switched off for visitors with "reduce motion" turned on (bottom). */
+
+.stage {
+  perspective: 1400px;
+  width: 100%;
+}
+
+.fig {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  margin: 0;
+  width: 100%;
+  border: 1px solid rgba(0, 232, 255, .45);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #02060d;
+  box-shadow: 0 0 0 1px rgba(0, 232, 255, .06) inset, 0 24px 60px rgba(0, 0, 0, .6), 0 0 40px rgba(0, 160, 240, .18);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s;
+  will-change: transform;
+}
+.fig:hover {
+  box-shadow: 0 0 0 1px rgba(0, 232, 255, .12) inset, 0 30px 70px rgba(0, 0, 0, .65), 0 0 60px rgba(0, 200, 255, .3);
+}
+
+/* ---- top bar ---- */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(0, 200, 255, .22);
+  background: linear-gradient(90deg, rgba(0, 232, 255, .10), transparent 70%);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10.5px;
+  color: #7fd3e6;
+}
+.lights { display: flex; gap: 5px; flex: none; }
+.lights i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0, 232, 255, .6); }
+.lights i:first-child { background: #00e8ff; box-shadow: 0 0 8px #00e8ff; }
+.path { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; letter-spacing: 0; }
+.typed {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+  width: calc(var(--n) * 1ch);
+  animation: type 1s steps(30) .2s both;
+}
+.typed::after { content: '_'; }
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  letter-spacing: .14em;
+  color: #00e8ff;
+}
+.stat i { width: 6px; height: 6px; border-radius: 50%; background: #00e8ff; box-shadow: 0 0 6px #00e8ff; }
+
+/* ---- the picture ---- */
+.screen {
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+}
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scan, .shine, .spot, .wipe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* bright line moving down */
+.scan {
+  inset: auto 0 auto 0;
+  top: -30%;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgba(0, 232, 255, .10) 70%, rgba(180, 250, 255, .35) 99%, transparent);
+  mix-blend-mode: screen;
+}
+/* diagonal light sweep */
+.shine {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .10) 45%, rgba(0, 232, 255, .16) 50%, transparent 60%);
+  transform: translateX(-120%);
+  mix-blend-mode: screen;
+}
+/* soft light following the mouse */
+.spot {
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(0, 232, 255, .14), transparent 35%);
+  opacity: 0;
+  transition: opacity .3s;
+  mix-blend-mode: screen;
+}
+.fig:hover .spot { opacity: 1; }
+/* cover that sweeps away the first time the picture is seen */
+.wipe {
+  background: linear-gradient(90deg, #02060d 0%, #02060d 92%, #00e8ff 99%, #bff8ff 100%);
+  box-shadow: 0 0 30px #00e8ff;
+  transform-origin: 100% 50%;
+}
+
+/* ---- bottom strip ---- */
+.foot {
+  overflow: hidden;
+  border-top: 1px solid rgba(0, 200, 255, .18);
+  padding: 7px 0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: #7fd3e6;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.tk { display: flex; width: max-content; }
+.tk span { padding: 0 14px; white-space: nowrap; }
+.tk b { color: #00e8ff; font-weight: 400; }
+.tk i { font-style: normal; color: #1f6f86; margin-left: 14px; }
+
+/* ---- what plays when ---- */
+.wipe { transform: scaleX(0); }
+.fig[data-armed] .wipe { transform: scaleX(1); }
+.fig[data-armed][data-seen] .wipe { animation: wipe 1.1s cubic-bezier(.7, 0, .2, 1) .15s both; }
+.fig[data-seen] .screen > svg, .fig[data-seen] .screen > img { animation: flick 1.3s steps(1) .15s both; }
+
+.lights i:first-child, .stat i { animation: pulse 1.4s ease-in-out infinite; }
+.typed::after { animation: blink 1s steps(2) infinite; }
+.scan { animation: scan 5.5s linear infinite; }
+.shine { animation: shine 7s ease-in-out 1.5s infinite; }
+.tk { animation: ticker 40s linear infinite; }
+
+/* pause the loops while off screen */
+.fig:not([data-visible]) .lights i, .fig:not([data-visible]) .stat i, .fig:not([data-visible]) .typed::after,
+.fig:not([data-visible]) .scan, .fig:not([data-visible]) .shine, .fig:not([data-visible]) .tk {
+  animation-play-state: paused;
+}
+
+@keyframes type { from { width: 0; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes pulse { 50% { opacity: .3; } }
+@keyframes wipe { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes flick { 0% { opacity: .4; } 10% { opacity: .9; } 14% { opacity: .5; } 20% { opacity: 1; } }
+@keyframes scan { to { top: 100%; } }
+@keyframes shine { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media (max-width: 767px) {
+  .bar { font-size: 9px; gap: 8px; padding: 7px 10px; }
+}
+
+/* ---- reduce motion: plain picture, nothing moves ---- */
+@media (prefers-reduced-motion: reduce) {
+  .fig { transform: none !important; transition: none; }
+  .fig *, .fig *::after { animation: none !important; }
+  .wipe, .scan, .shine, .spot { display: none; }
+}
