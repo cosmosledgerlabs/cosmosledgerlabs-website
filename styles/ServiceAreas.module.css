@@ -14,22 +14,11 @@
 
 .wrap {
   width: 100%;
-  max-width: 1280px;
+  /* content area 1216px wide, so the globe is drawn at its full 600px */
+  max-width: calc(1216px + var(--side) * 2);
   margin: 0 auto;
-  padding: 28px var(--side) 80px;
+  padding: 44px var(--side) 80px;
 }
-
-.back {
-  display: inline-block;
-  font-family: 'Rajdhani', sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: .18em;
-  color: var(--text-muted);
-  text-decoration: none;
-  margin-bottom: 22px;
-}
-.back:hover { color: var(--cyan); }
 
 /* ===== HEADER ===== */
 
