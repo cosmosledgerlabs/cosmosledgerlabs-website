@@ -10,11 +10,11 @@
      • CURSOR RING (computers): a thin ring trails the mouse and opens up
        over anything clickable. The normal mouse pointer stays as it is.
      • INTERFACE FRAME (computers): the screen is framed like the display
-       of an AI system — corner brackets, a depth scale on the left that
-       slides as you scroll, live readouts on the right (time in UTC,
-       how far down the page you are, signal bars, AI CORE status) and a
-       system log along the bottom that lists the sections of the page as
-       they are indexed. On phones only the corner brackets show.
+       of an AI system — corner brackets and a system log along the
+       bottom that lists the sections of the page as they are indexed.
+       On phones only the corner brackets show. (2026-12-14: the side
+       readouts — DEPTH scale on the left; clock, NODE // TORONTO,
+       SIGNAL and AI CORE on the right — were removed.)
      • PAGE TRANSITION: moving to another page plays a short digital wipe
        — scan bars sweep across and the address of the new page decodes
        in the middle — then the new page is revealed.
@@ -127,25 +127,12 @@ export default function TechInterface() {
     }
   }, [])
 
-  /* interface frame: clock, scroll depth, system log */
-  const clockRef = useRef(null)
-  const depthRef = useRef(null)
-  const scaleRef = useRef(null)
+  /* interface frame: system log */
   const logRef = useRef(null)
   useEffect(() => {
     let reduced = false
     try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch (e) {}
     const pad = (n) => String(n).padStart(2, '0')
-    const tick = () => {
-      const d = new Date()
-      if (clockRef.current) clockRef.current.textContent = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + ' UTC'
-    }
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      const u = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
-      if (depthRef.current) depthRef.current.textContent = String(Math.round(u * 100)).padStart(3, '0') + '%'
-      if (scaleRef.current) scaleRef.current.style.transform = 'translateY(' + (-(window.scrollY * 0.25) % 40) + 'px)'
-    }
     /* the system log lists the headings of the page */
     let lines = []
     let li = 0
@@ -167,16 +154,13 @@ export default function TechInterface() {
       box.appendChild(row)
       while (box.children.length > 3) box.removeChild(box.firstChild)
     }
-    tick(); onScroll(); collect()
-    const t1 = setInterval(tick, 1000)
+    collect()
     const t2 = reduced ? 0 : setInterval(pushLog, 1800)
     if (!reduced) pushLog()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    const onRoute = () => setTimeout(() => { collect(); onScroll() }, 300)
+    const onRoute = () => setTimeout(collect, 300)
     router.events.on('routeChangeComplete', onRoute)
     return () => {
-      clearInterval(t1); if (t2) clearInterval(t2)
-      window.removeEventListener('scroll', onScroll)
+      if (t2) clearInterval(t2)
       router.events.off('routeChangeComplete', onRoute)
     }
   }, [router])
@@ -229,18 +213,6 @@ export default function TechInterface() {
     <>
       <div className="tx-frame" aria-hidden="true">
         <i className="tx-fc tx-fc1" /><i className="tx-fc tx-fc2" /><i className="tx-fc tx-fc3" /><i className="tx-fc tx-fc4" />
-        <div className="tx-rail-l">
-          <span className="tx-rail-cap">DEPTH</span>
-          <div className="tx-scale"><div ref={scaleRef} className="tx-scale-in" /></div>
-          <span ref={depthRef} className="tx-rail-val">000%</span>
-        </div>
-        <div className="tx-rail-r">
-          <span ref={clockRef}>00:00:00 UTC</span>
-          <span>NODE // TORONTO</span>
-          <span>43.65N · 79.38W</span>
-          <span className="tx-sig">SIGNAL <b /><b /><b /><b /><b /></span>
-          <span className="tx-core">AI CORE <i>ACTIVE</i></span>
-        </div>
         <div ref={logRef} className="tx-log" />
       </div>
       <div ref={hudRef} className="tx-hud" aria-hidden="true"><i /><i /><i /><i /></div>
