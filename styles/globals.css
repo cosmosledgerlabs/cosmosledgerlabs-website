@@ -325,3 +325,533 @@ html[lang="dv"] body {
 html[lang="ta"] body {
   line-height: 1.7;
 }
+
+/* ===================================================================
+   2026-12-12 (robotic version 2026-12-13): TECHNOLOGY LAYER — on every
+   page except the internal tools
+   ===================================================================
+   1. Machine grid, robot vision, robot eye and scroll bar
+      (components/TechBackground.js)
+   2. TECH REVEAL — parts of a page switch on like machinery as they
+      scroll into view (lib/techReveal.js)
+   3. Live details on the shared parts: section-tag lines, dividers and
+      steel cards carry a running light
+   All of it is switched off with "reduce motion" (end of this block). */
+
+/* 1. machine grid: behind everything, never clickable */
+.tx-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+/* robot vision: drawn over the page, never clickable */
+.tx-vision {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 50;
+  pointer-events: none;
+  display: block;
+}
+/* robot eye, bottom-left (computers only) */
+.tx-eye {
+  --px: 0px;
+  --py: 0px;
+  --spin: 0deg;
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 52px;
+  height: 52px;
+  z-index: 60;
+  pointer-events: none;
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .tx-eye { display: block; }
+}
+.tx-eye > span { position: absolute; border-radius: 50%; }
+.tx-eye-ring {
+  inset: 0;
+  border: 2px solid rgba(0, 232, 255, .75);
+  background:
+    repeating-conic-gradient(from 0deg, rgba(0, 232, 255, .7) 0 2deg, transparent 2deg 15deg) border-box;
+  -webkit-mask: radial-gradient(circle, transparent 21px, #000 22px);
+  mask: radial-gradient(circle, transparent 21px, #000 22px);
+  box-shadow: 0 0 14px rgba(0, 232, 255, .45);
+}
+.tx-eye-blades {
+  inset: 6px;
+  background: repeating-conic-gradient(from var(--spin), rgba(0, 60, 90, .95) 0 40deg, rgba(0, 140, 180, .55) 40deg 45deg);
+  border: 1px solid rgba(0, 232, 255, .5);
+}
+.tx-eye-iris {
+  inset: 14px;
+  background: radial-gradient(circle, #02121f 40%, rgba(0, 232, 255, .35) 41%, rgba(0, 232, 255, .05) 70%);
+  transform: translate(var(--px), var(--py));
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.tx-eye-iris i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #7ff4ff;
+  box-shadow: 0 0 8px #00e8ff;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+.tx-eye[data-lock="1"] .tx-eye-iris i { transform: scale(1.5); background: #fff; box-shadow: 0 0 14px #00e8ff, 0 0 26px rgba(0, 232, 255, .7); }
+.tx-eye-label {
+  display: none;
+  left: 60px !important;
+  bottom: 18px;
+  border-radius: 0 !important;
+  white-space: nowrap;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .18em;
+  color: rgba(127, 212, 230, .7);
+}
+/* scroll progress: a thin glowing line along the top of the window */
+.tx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 10000;
+  pointer-events: none;
+}
+.tx-progress i {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(0, 200, 255, .2), #00e8ff 85%, #e6fdff);
+  box-shadow: 0 0 10px rgba(0, 232, 255, .8);
+}
+
+/* 2. TECH REVEAL — machine-style: text prints in from the top, cards open
+   like shutters from the centre, headings type in from the left. The
+   steps() timing gives the stepped, mechanical motion. */
+.tx-wait { opacity: 0; }
+.tx-in.tx-up { animation: txPrint .6s steps(10) var(--tx-d, 0ms) both; }
+.tx-in.tx-card { animation: txShutter .7s steps(9) var(--tx-d, 0ms) both, txFlash .9s ease-out var(--tx-d, 0ms) both; }
+.tx-in.tx-h { animation: txType .7s steps(16) var(--tx-d, 0ms) both; }
+/* headings that decode (lib/techReveal.js) glow in instead of typing */
+.tx-in.tx-h.tx-dec { animation: txDecode 1.1s ease-out var(--tx-d, 0ms) both; }
+@keyframes txDecode {
+  0% { opacity: 1; text-shadow: 0 0 14px rgba(0, 255, 200, .9); color: #9fffe6; }
+  100% { opacity: 1; text-shadow: none; }
+}
+/* headings that came in by scrolling keep a light running along their base */
+h2.tx-h.tx-done, h3.tx-h.tx-done, .sec-title.tx-h.tx-done {
+  background-image: linear-gradient(90deg, transparent, rgba(0, 232, 255, .9), transparent);
+  background-repeat: no-repeat;
+  background-size: 22% 1px;
+  background-position: -30% 100%;
+  animation: txUnderline 5s ease-in-out 1s infinite;
+}
+
+@keyframes txPrint {
+  from { opacity: 1; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes txShutter {
+  from { opacity: 1; clip-path: inset(0 50% 0 50%); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes txFlash {
+  0%, 40% { box-shadow: 0 0 0 1px rgba(0, 232, 255, .9), 0 0 28px rgba(0, 232, 255, .5); }
+  100% { }
+}
+@keyframes txType {
+  0% { opacity: 1; clip-path: inset(-20% 100% -20% 0); text-shadow: 0 0 12px rgba(0, 232, 255, .9); }
+  100% { opacity: 1; clip-path: inset(-20% -2% -20% 0); text-shadow: none; }
+}
+@keyframes txUnderline {
+  0% { background-position: -30% 100%; }
+  60%, 100% { background-position: 130% 100%; }
+}
+/* TECH INTERFACE (components/TechInterface.js) ---------------------- */
+/* hover HUD: one see-through layer drawn over the card or button under the mouse */
+.tx-hud {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+  will-change: transform;
+}
+.tx-hud.on { opacity: 1; }
+.tx-hud-card {
+  box-shadow: inset 0 0 0 1px rgba(0, 232, 255, .65), 0 0 26px rgba(0, 200, 255, .22);
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(0, 232, 255, .10), transparent 70%);
+}
+.tx-hud > i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid #7ff4ff;
+  opacity: 0;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .3s;
+}
+.tx-hud-card > i { opacity: 1; filter: drop-shadow(0 0 4px #00e8ff); }
+.tx-hud > i:nth-child(1) { left: -5px; top: -5px; border-width: 2px 0 0 2px; transform: translate(-8px, -8px); }
+.tx-hud > i:nth-child(2) { right: -5px; top: -5px; border-width: 2px 2px 0 0; transform: translate(8px, -8px); }
+.tx-hud > i:nth-child(3) { right: -5px; bottom: -5px; border-width: 0 2px 2px 0; transform: translate(8px, 8px); }
+.tx-hud > i:nth-child(4) { left: -5px; bottom: -5px; border-width: 0 0 2px 2px; transform: translate(-8px, 8px); }
+.tx-hud.on > i { transform: none; }
+.tx-hud-btn {
+  box-shadow: 0 0 0 1px rgba(0, 232, 255, .55), 0 0 18px rgba(0, 232, 255, .45);
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .22) 45%, rgba(0, 232, 255, .25) 50%, transparent 62%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  overflow: hidden;
+}
+.tx-hud-btn.on { animation: txSweep .8s ease-out both; }
+@keyframes txSweep { to { background-position: -40% 0; } }
+
+/* interface frame around the screen */
+.tx-frame { position: fixed; inset: 0; z-index: 45; pointer-events: none; }
+.tx-fc { position: absolute; width: 22px; height: 22px; border: 0 solid rgba(0, 232, 255, .7); filter: drop-shadow(0 0 4px rgba(0, 232, 255, .6)); }
+.tx-fc1 { left: 10px; top: 10px; border-width: 2px 0 0 2px; }
+.tx-fc2 { right: 10px; top: 10px; border-width: 2px 2px 0 0; }
+.tx-fc3 { right: 10px; bottom: 10px; border-width: 0 2px 2px 0; }
+.tx-fc4 { left: 10px; bottom: 10px; border-width: 0 0 2px 2px; }
+.tx-rail-l, .tx-rail-r, .tx-log { display: none; font-family: 'Share Tech Mono', monospace; letter-spacing: .14em; }
+@media (min-width: 1100px) and (hover: hover) {
+  .tx-rail-l {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 8.5px; color: rgba(127, 212, 230, .75);
+  }
+  .tx-scale { width: 14px; height: 220px; overflow: hidden; border-left: 1px solid rgba(0, 232, 255, .35); position: relative;
+    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
+  .tx-scale-in { position: absolute; left: 0; right: 0; top: -40px; bottom: -40px;
+    background: repeating-linear-gradient(to bottom, rgba(0, 232, 255, .7) 0 1px, transparent 1px 8px),
+                repeating-linear-gradient(to bottom, rgba(0, 232, 255, .9) 0 1px, transparent 1px 40px);
+    background-size: 6px 100%, 12px 100%; background-repeat: repeat-y; }
+  .tx-rail-val { color: #7ff4ff; text-shadow: 0 0 6px rgba(0, 232, 255, .7); }
+  .tx-rail-r {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 8.5px; color: rgba(127, 212, 230, .7); text-align: right;
+  }
+  .tx-sig b { display: inline-block; width: 3px; margin-left: 2px; background: #00e8ff; vertical-align: bottom; animation: sig 1.6s ease-in-out infinite; }
+  .tx-sig b:nth-child(1) { height: 3px; } .tx-sig b:nth-child(2) { height: 5px; animation-delay: .2s; } .tx-sig b:nth-child(3) { height: 7px; animation-delay: .4s; }
+  .tx-sig b:nth-child(4) { height: 9px; animation-delay: .6s; } .tx-sig b:nth-child(5) { height: 11px; animation-delay: .8s; }
+  .tx-core i { font-style: normal; color: #3fdc8a; animation: txBlink 1.4s steps(1) infinite; }
+  .tx-log {
+    display: block; position: absolute; left: 96px; bottom: 16px; max-width: 46vw;
+    font-size: 9px; line-height: 1.6; color: rgba(127, 212, 230, .6);
+  }
+  .tx-log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: logIn .4s steps(12) both; }
+  .tx-log div:last-child { color: #7ff4ff; }
+}
+@keyframes sig { 50% { opacity: .25; } }
+@keyframes logIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* cursor ring (the normal mouse pointer stays) */
+.tx-ring, .tx-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10001;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  transition: opacity .3s;
+}
+.tx-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1px solid rgba(0, 232, 255, .7);
+  box-shadow: 0 0 10px rgba(0, 232, 255, .35), inset 0 0 6px rgba(0, 232, 255, .25);
+  transition: opacity .3s, transform .12s linear;
+}
+.tx-dot {
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background: #bff8ff;
+  box-shadow: 0 0 6px #00e8ff;
+}
+@media (hover: none), (pointer: coarse) { .tx-ring, .tx-dot, .tx-hud { display: none; } }
+
+/* page transition: scan bars sweep across, the new address decodes */
+.tx-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 3, 10, .0);
+}
+.tx-wipe-bars { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.tx-wipe-bars i {
+  flex: 1;
+  background: linear-gradient(90deg, #00030a 0%, #00030a 92%, #00e8ff 99%, #e6fdff 100%);
+  box-shadow: 0 0 24px rgba(0, 232, 255, .35);
+  transform: translateX(-102%);
+}
+.tx-wipe-in .tx-wipe-bars i { animation: wipeIn .38s cubic-bezier(.7, 0, .3, 1) both; }
+.tx-wipe-out .tx-wipe-bars i { transform: none; animation: wipeOut .45s cubic-bezier(.7, 0, .3, 1) both; }
+.tx-wipe-bars i:nth-child(2) { animation-delay: .03s !important; }
+.tx-wipe-bars i:nth-child(3) { animation-delay: .06s !important; }
+.tx-wipe-bars i:nth-child(4) { animation-delay: .09s !important; }
+.tx-wipe-bars i:nth-child(5) { animation-delay: .12s !important; }
+.tx-wipe-bars i:nth-child(6) { animation-delay: .15s !important; }
+.tx-wipe-txt {
+  position: relative;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  letter-spacing: .2em;
+  color: #7ff4ff;
+  text-shadow: 0 0 10px rgba(0, 232, 255, .8);
+  opacity: 0;
+}
+.tx-wipe-in .tx-wipe-txt { animation: fadeTxt .2s ease .25s both; }
+.tx-wipe-out .tx-wipe-txt { opacity: 1; animation: fadeTxt .2s ease reverse both; }
+.tx-wipe-txt b { font-weight: 400; animation: txBlink .8s steps(1) infinite; }
+@keyframes wipeIn { from { transform: translateX(-102%); } to { transform: none; } }
+@keyframes wipeOut { from { transform: none; } to { transform: translateX(102%); } }
+@keyframes fadeTxt { from { opacity: 0; } to { opacity: 1; } }
+@keyframes txBlink { 50% { opacity: 0; } }
+
+/* 3. live details on the shared parts */
+.sec-tag-line {
+  background-image:
+    linear-gradient(90deg, transparent, #bff8ff, transparent),
+    linear-gradient(90deg, rgba(0, 200, 255, .4), transparent);
+  background-repeat: no-repeat;
+  background-size: 40% 100%, 100% 100%;
+  background-position: -60% 0, 0 0;
+  animation: txLine 3.5s ease-in-out infinite;
+}
+.divider {
+  height: 1px;
+  border-top: 0;
+  background-color: rgba(0, 160, 210, .15);
+  background-image: linear-gradient(90deg, transparent, rgba(0, 232, 255, .85), transparent);
+  background-repeat: no-repeat;
+  background-size: 18% 100%;
+  background-position: -20% 0;
+  animation: txDivider 7s linear infinite;
+}
+.steel-card {
+  background-image: linear-gradient(90deg, transparent, rgba(0, 232, 255, .85), transparent);
+  background-repeat: no-repeat;
+  background-size: 26% 1px;
+  background-position: -40% 0;
+  animation: txEdge 6s ease-in-out infinite;
+}
+@keyframes txLine { 0% { background-position: -60% 0, 0 0; } 70%, 100% { background-position: 160% 0, 0 0; } }
+@keyframes txDivider { to { background-position: 120% 0; } }
+@keyframes txEdge { 0% { background-position: -40% 0; } 55%, 100% { background-position: 140% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-vision, .tx-eye, .tx-hud, .tx-ring, .tx-dot, .tx-wipe, .tx-log { display: none !important; }
+  .tx-sig b, .tx-core i { animation: none !important; }
+  .tx-wait { opacity: 1; }
+  .tx-in, h2.tx-h.tx-done, h3.tx-h.tx-done, .sec-title.tx-h.tx-done, .sec-tag-line, .divider, .steel-card { animation: none !important; }
+}
+
+/* ===================================================================
+   2026-12-14: SCROLLBARS — dark with a neon-cyan handle everywhere
+   (the page itself, the language list, the phone menu and any other
+   box that scrolls), instead of the browser's white bar.
+   =================================================================== */
+html {
+  scrollbar-color: rgba(0, 232, 255, .6) #01070f;   /* Firefox: handle, track */
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 232, 255, .55) rgba(1, 10, 22, .9);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track {
+  background: linear-gradient(90deg, #00030a, #021220 50%, #00030a);
+  border-left: 1px solid rgba(0, 232, 255, .15);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00e8ff, #0090b8);
+  border: 2px solid #01070f;
+  border-radius: 6px;
+  box-shadow: 0 0 8px rgba(0, 232, 255, .6);
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #7ff4ff, #00c2e6); }
+::-webkit-scrollbar-corner { background: #01070f; }
+::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+
+/* ===================================================================
+   2026-12-14: ALIVE LAYER — interactive touches on every page
+   (lib/alive.js). Cards tilt and light up under the pointer, buttons are
+   magnetic, clicks ripple, the HOW WE WORK steps light up in turn, and a
+   faint circuit grid follows the pointer. Off with "reduce motion"
+   (the script does not run).
+   =================================================================== */
+@property --al-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+html.al-on .al-persp { perspective: 1100px; }
+html.al-on .al-rel { position: relative; }
+html.al-on .al-card {
+  transform-style: preserve-3d;
+  transition: rotate .45s cubic-bezier(.2, .7, .2, 1), translate .35s cubic-bezier(.2, .7, .2, 1),
+    box-shadow .35s ease, border-color .35s ease, transform .3s ease, background .3s ease;
+}
+html.al-on .al-card[data-al-hot] {
+  translate: 0 -4px;
+  border-color: rgba(0, 232, 255, .75);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 0 26px rgba(0, 200, 255, .22);
+}
+/* the light inside the card + the light running round its border */
+.al-fx {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--al-x, 50%) var(--al-y, 50%), rgba(0, 232, 255, .14), rgba(0, 232, 255, .04) 45%, transparent 70%);
+  transition: opacity .35s ease;
+  z-index: 1;
+}
+.al-fx::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--al-a), transparent 0 62%, rgba(127, 244, 255, .2) 72%, #bdfaff 84%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: alSpin 2.6s linear infinite;
+}
+.al-fx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, rgba(170, 250, 255, .16) 50%, transparent 65%);
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  opacity: 0;
+}
+.al-card[data-al-hot] > .al-fx { opacity: 1; }
+/* now-and-then pulse on a card that is on screen */
+.al-card.al-ping > .al-fx { animation: alPingFx 1.2s ease; }
+.al-card.al-ping > .al-fx::after { animation: alSweep 1.2s ease; }
+@keyframes alSpin { to { --al-a: 360deg; } }
+@keyframes alPingFx { 0% { opacity: 0; } 25% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes alSweep { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 1; background-position: -20% 0; } }
+
+/* magnetic buttons */
+html.al-on .al-mag { transition: translate .3s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, background .25s, color .25s, border-color .25s; }
+
+/* ripple on click / tap */
+.al-ripple {
+  position: fixed;
+  z-index: 9999;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(127, 244, 255, .9);
+  box-shadow: 0 0 12px rgba(0, 232, 255, .7), inset 0 0 8px rgba(0, 232, 255, .5);
+  pointer-events: none;
+  animation: alRipple .75s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+@keyframes alRipple { to { transform: scale(9); opacity: 0; } }
+
+/* the circuit grid that lights up around the pointer */
+.al-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+  background-image:
+    radial-gradient(circle, rgba(127, 244, 255, .55) 1.1px, transparent 1.6px),
+    linear-gradient(rgba(0, 200, 240, .13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 200, 240, .13) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px, 36px 36px;
+  background-position: -18px -18px, 0 0, 0 0;
+  -webkit-mask-image: radial-gradient(240px circle at var(--al-gx, -999px) var(--al-gy, -999px), #000 0, rgba(0, 0, 0, .35) 45%, transparent 75%);
+  mask-image: radial-gradient(240px circle at var(--al-gx, -999px) var(--al-gy, -999px), #000 0, rgba(0, 0, 0, .35) 45%, transparent 75%);
+}
+.al-grid.al-show { opacity: 1; }
+
+/* HOW WE WORK: a light slides along the steps and lights each in turn */
+html.al-on .al-flow { position: relative; }
+.al-run {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  pointer-events: none;
+  z-index: 2;
+}
+.al-run::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  height: 5px;
+  left: calc(var(--al-k, 0) * 100% / var(--al-n, 5));
+  width: calc(100% / var(--al-n, 5) - 8px);
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(0, 232, 255, 0), #e6feff 70%, rgba(0, 232, 255, .2));
+  box-shadow: 0 0 14px #00e8ff, 0 0 30px rgba(0, 232, 255, .6);
+  transition: left 1.1s cubic-bezier(.6, 0, .2, 1);
+}
+.al-flow > [data-al-lit] {
+  border-color: rgba(0, 232, 255, .7);
+  box-shadow: 0 0 24px rgba(0, 200, 255, .25), inset 0 0 22px rgba(0, 200, 255, .08);
+}
+.al-flow > [data-al-lit] [class*="Sections_wfNum"] { color: #fff; text-shadow: 0 0 12px #00e8ff, 0 0 26px #00e8ff; }
+@media (max-width: 899px) {
+  .al-run { left: 0; right: auto; top: 0; bottom: 0; width: 3px; height: auto; }
+  .al-run::after {
+    left: -1px;
+    width: 5px;
+    top: calc(var(--al-k, 0) * 100% / var(--al-n, 5));
+    height: calc(100% / var(--al-n, 5) - 8px);
+    background: linear-gradient(180deg, rgba(0, 232, 255, 0), #e6feff 70%, rgba(0, 232, 255, .2));
+    transition: top 1.1s cubic-bezier(.6, 0, .2, 1);
+  }
+}
+
+/* contact buttons glow one after another, like a wave */
+html.al-on .channelBtn .channelDot { animation: alWave 4.8s ease-in-out infinite; animation-delay: calc(var(--al-i, 0) * .28s); }
+@keyframes alWave { 0%, 70%, 100% { box-shadow: none; } 80% { box-shadow: 0 0 18px rgba(0, 232, 255, .75), 0 0 0 3px rgba(0, 232, 255, .25); } }
+
+/* section titles glitch for a moment under the pointer */
+html.al-fine main h2:hover { animation: alGlitch .45s steps(2) 1; }
+@keyframes alGlitch {
+  0% { text-shadow: 2px 0 rgba(255, 0, 90, .7), -2px 0 rgba(0, 240, 255, .8); transform: translateX(1px); }
+  33% { text-shadow: -3px 0 rgba(255, 0, 90, .7), 3px 0 rgba(0, 240, 255, .8); transform: translateX(-1px); }
+  66% { text-shadow: 1px 0 rgba(255, 0, 90, .6), -1px 0 rgba(0, 240, 255, .7); transform: none; }
+  100% { text-shadow: inherit; transform: none; }
+}
+
+/* 2026-12-14: while the home-page hero is on screen (Hero.js sets
+   html.hero-on) the site-wide tech overlays fade out, so the hero shows
+   only its own design */
+.tx-frame, .tx-log, .tx-eye, .tx-vision, .tx-hud { transition: opacity .5s ease; }
+html.hero-on .tx-frame, html.hero-on .tx-log, html.hero-on .tx-eye,
+html.hero-on .tx-vision, html.hero-on .tx-hud { opacity: 0 !important; pointer-events: none; }

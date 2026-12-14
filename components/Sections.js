@@ -119,6 +119,8 @@ export function Security() {
   )
 }
 
+const TECH_NAMES = ['SOLANA', 'EVM', 'REACT', 'NEXT.JS', 'SPL', 'ERC-20', 'STREAMFLOW', 'SQUADS', 'MAGNA', 'HELIUS']
+
 /* 2.7 — Replaces the old Ecosystem positioning */
 export function Technology() {
   const { lang } = useLang()
@@ -131,6 +133,16 @@ export function Technology() {
         en: 'Solana and EVM-compatible networks · React / Next.js · SPL and ERC-20 token standards · established ecosystem tooling including Streamflow, Squads, Magna, and Helius. We build against the tools our clients already use.',
         zh: 'Solana 與 EVM 相容網路 · React / Next.js · SPL 與 ERC-20 代幣標準 · 成熟的生態系工具，包括 Streamflow、Squads、Magna 與 Helius。我們依客戶既有的工具進行建置。',
       })}</p>
+      {/* 2026-12-14: the same names as a moving strip (pauses under the pointer) */}
+      <div className={styles.techStrip} aria-hidden="true">
+        <div className={styles.techTrack}>
+          {[0, 1].map((k) => (
+            <div key={k} className={styles.techSet}>
+              {TECH_NAMES.map((n) => <span key={n} className={styles.techChip}><i />{n}</span>)}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

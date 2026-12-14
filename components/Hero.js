@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useLang, pick } from '../lib/i18n'
-import HeroBoard from './HeroBoard'
+import { useEffect, useRef } from 'react'
+import HeroFX from './HeroFX'
 import styles from './Hero.module.css'
 
 /* 2.1 — Hero: technical delivery narrative; no funding language, no deck links.
@@ -39,7 +40,19 @@ import styles from './Hero.module.css'
      • phones get their own layout: text and LAUNCH DEMO on top, the board
        in a square below (so the extra phone-only LAUNCH DEMO buttons under
        the hero are gone).
-   The old picture files in public/hero/ are no longer used. */
+   The old picture files in public/hero/ are no longer used.
+   2026-12-14: back to the designed picture, now animated. The new artwork
+   (public/hero/hero-home-v3.webp, JPG fallback; the words removed from it)
+   is the background, and components/HeroFX.js draws the live effects on
+   it: the core breathing and a scanning beam lighting up the
+   tracks, pulses racing along them, data packets on the neon lines at the
+   top left and pulses climbing the lines at the bottom left. The badge,
+   headline (solid / outline / cyan / solid, like the artwork), LAUNCH DEMO
+   and the service list are real text and links on top, and type / light
+   themselves in once when the page opens. The picture also drifts a few
+   pixels with the mouse. components/HeroBoard.js is no longer used.
+   2026-12-14 (final): this is the only hero design — the v3 artwork
+   above. The light column and round light waves were taken out. */
 
 const T = {
   title: {
@@ -61,10 +74,10 @@ const T = {
   servicesLink: { en: 'Services: website, dashboard, token, claim, API', zh: '服務：網站、儀表板、代幣、領取、API' },
 }
 
-/* the headline, one entry per line; `c` marks the glowing cyan line */
+/* the headline, one entry per line: `o` = outline letters, `c` = glowing cyan */
 const LINES = {
-  en: [{ t: 'INFRASTRUCTURE &' }, { t: 'TECHNICAL DELIVERY' }, { t: 'FOR DIGITAL ASSET', c: true }, { t: 'PROJECTS' }],
-  zh: [{ t: '為數位資產專案', c: true }, { t: '提供基礎設施' }, { t: '與技術交付' }],
+  en: [{ t: 'INFRASTRUCTURE &' }, { t: 'TECHNICAL DELIVERY', o: true }, { t: 'FOR DIGITAL ASSET', c: true }, { t: 'PROJECTS' }],
+  zh: [{ t: '為數位資產專案' }, { t: '提供基礎設施', o: true }, { t: '與技術交付', c: true }],
 }
 
 /* the service list under LAUNCH DEMO (the same short words as before) */
@@ -73,38 +86,74 @@ const SERVICES = ['WEBSITE', 'DASHBOARD', 'TOKEN', 'CLAIM', 'API']
 export default function Hero({ inPage = false }) {
   const { lang } = useLang()
   const L = (obj) => { const v = pick(obj, lang); return v == null ? '' : v }
+  const stageRef = useRef(null)
+  const heroRef = useRef(null)
+
+  /* while the hero is on screen, the site-wide tech overlays (frame,
+     readouts, log, robot eye, target lock) step aside — the hero shows
+     only its own design (styles/globals.css: html.hero-on) */
+  useEffect(() => {
+    const el = heroRef.current
+    const root = document.documentElement
+    if (!el || inPage || typeof IntersectionObserver === 'undefined') return undefined
+    const io = new IntersectionObserver(([e]) => root.classList.toggle('hero-on', e.intersectionRatio > 0.35), { threshold: [0, 0.35, 0.6, 1] })
+    io.observe(el)
+    return () => { io.disconnect(); root.classList.remove('hero-on') }
+  }, [inPage])
 
   /* English and Chinese have hand-set lines; other languages show their
      translated headline as one block that wraps naturally */
   let lines = LINES[lang === 'zh' ? 'zh' : 'en']
   const title = L(T.title)
   if (lang !== 'en' && lang !== 'zh' && title && title !== T.title.en) lines = [{ t: title.toUpperCase(), block: true }]
+  const launch = L(T.launch).replace(/\s*→\s*$/, '')
+
+  /* the picture drifts a few pixels with the mouse (computers only) */
+  const onMove = (e) => {
+    const el = stageRef.current
+    if (!el || e.pointerType === 'touch') return
+    const r = e.currentTarget.getBoundingClientRect()
+    el.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
+    el.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
+  }
+  const onLeave = () => {
+    const el = stageRef.current
+    if (!el) return
+    el.style.setProperty('--mx', '0')
+    el.style.setProperty('--my', '0')
+  }
 
   return (
-    <section className={inPage ? `${styles.hero} ${styles.inPage}` : styles.hero} id="top">
+    <section className={inPage ? `${styles.hero} ${styles.inPage}` : styles.hero} id="top" data-no-tx ref={heroRef}>
+      {/* data-no-tx: the site-wide tech / interactive layers leave the hero alone, so it shows only its own design */}
       {/* Home page: the COSMOS LEDGER LABS | … | TORONTO line sits at the top */}
       {!inPage ? <div className={`${styles.subline} ${styles.sublineTop}`}>{L(T.subline)}</div> : null}
 
-      <div className={styles.frame}>
-        <HeroBoard className={styles.board} />
-        <i className={`${styles.brk} ${styles.b1}`} aria-hidden="true" />
-        <i className={`${styles.brk} ${styles.b2}`} aria-hidden="true" />
-        <i className={`${styles.brk} ${styles.b3}`} aria-hidden="true" />
-        <i className={`${styles.brk} ${styles.b4}`} aria-hidden="true" />
+      <div className={styles.frame} onPointerMove={onMove} onPointerLeave={onLeave}>
+        <div className={styles.stage} ref={stageRef}>
+          <div className={styles.drift}>
+            <picture>
+              <source srcSet="/hero/hero-home-v3.webp" type="image/webp" />
+              <img className={styles.bg} src="/hero/hero-home-v3.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async" />
+            </picture>
+            <HeroFX className={styles.fx} />
+          </div>
+        </div>
 
         <div className={styles.txt}>
           <Link href="/flow" className={styles.badge}>
-            <i aria-hidden="true" />{'// ' + L(T.demo).toUpperCase()}
+            <i aria-hidden="true" />{L(T.demo).toUpperCase()}
           </Link>
           <h1 className={lines[0].block ? `${styles.h1} ${styles.h1Block}` : styles.h1} aria-label={title}>
+            <i className={styles.bar} aria-hidden="true" />
             {lines.map((ln, i) => (
               <span
                 key={i}
                 aria-hidden="true"
-                className={ln.c ? styles.lc : undefined}
-                style={{ '--n': Math.max(6, ln.t.length), animationDelay: (0.45 + i * 0.6) + 's' }}
+                className={ln.c ? styles.lc : ln.o ? styles.lo : styles.ls}
+                style={{ '--n': Math.max(6, ln.t.length), '--d': (0.5 + i * 0.55) + 's' }}
               >
-                {ln.t}
+                <em>{ln.t}</em>
                 {i === lines.length - 1 ? <i className={styles.cur} /> : null}
               </span>
             ))}
@@ -112,12 +161,15 @@ export default function Hero({ inPage = false }) {
         </div>
 
         <div className={styles.row}>
-          <Link href="/flow" className={styles.launch}>{L(T.launch)}</Link>
+          <Link href="/flow" className={styles.launch}>
+            <span>{launch}</span>
+            <svg aria-hidden="true" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M1 6h17M13 1l5 5-5 5" /></svg>
+          </Link>
           <nav className={styles.svcs} aria-label={L(T.servicesLink)}>
             {SERVICES.map((s, i) => (
               <span key={s}>
-                {i ? <b aria-hidden="true">·</b> : null}
-                <Link href="/services" style={{ animationDelay: (i * 1.2) + 's' }}>{s}</Link>
+                {i ? <b aria-hidden="true" /> : null}
+                <Link href="/services" style={{ animationDelay: (3.4 + i * 0.9) + 's' }}>{s}</Link>
               </span>
             ))}
           </nav>

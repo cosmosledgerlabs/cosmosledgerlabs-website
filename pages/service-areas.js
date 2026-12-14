@@ -1,6 +1,6 @@
 /* pages/service-areas.js (added 2026-12-11)
    Service Areas page — the countries and regions where COSMOS offers
-   website-building services. Moved here from the Services page, which now
+   its services (all of them — 2026-12-14). Moved here from the Services page, which now
    has a link block to this page instead of the full list.
 
    Layout ("control console"):
@@ -28,8 +28,8 @@ const CYCLE_MS = 6000
 const TX = {
   metaTitle: { en: 'Service Areas — COSMOS Ledger Labs', zh: '服務地區 — COSMOS Ledger Labs' },
   metaDesc: {
-    en: 'The countries and regions where COSMOS Ledger Labs offers website-building services, from its head office in Toronto, Canada.',
-    zh: 'COSMOS Ledger Labs 提供網站建置服務的國家及地區，總部位於加拿大多倫多。',
+    en: 'The countries and regions where COSMOS Ledger Labs offers its services, from its head office in Toronto, Canada.',
+    zh: 'COSMOS Ledger Labs 提供服務的國家及地區，總部位於加拿大多倫多。',
   },
   tag: { en: '// SERVICE AREAS', zh: '// 服務地區' },
   select: { en: 'Select a region to see its coverage.', zh: '選擇地區即可查看覆蓋範圍。' },

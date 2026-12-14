@@ -553,3 +553,41 @@
 /* Full screen: always the whole picture. */
 .partnerVideoWide:fullscreen, .partnerVideo:fullscreen { object-fit: contain; max-height: none; border: 0; margin: 0; }
 .partnerVideoWide:-webkit-full-screen, .partnerVideo:-webkit-full-screen { object-fit: contain; max-height: none; border: 0; margin: 0; }
+
+/* 2026-12-14: technology names as a moving strip under the paragraph.
+   Two identical sets slide left forever; the pointer pauses them. */
+.techStrip {
+  position: relative;
+  overflow: hidden;
+  margin-top: 22px;
+  padding: 6px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.techTrack { display: flex; width: max-content; animation: techSlide 32s linear infinite; }
+.techStrip:hover .techTrack { animation-play-state: paused; }
+.techSet { display: flex; gap: 14px; padding-right: 14px; }
+.techChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border: 1px solid rgba(0, 200, 240, .35);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(0, 40, 64, .55), rgba(0, 14, 28, .75));
+  font-family: 'Orbitron', 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: #bdefff;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+.techChip i { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: chipDot 2.4s ease-in-out infinite; }
+.techChip:nth-child(3n+2) i { animation-delay: .8s; }
+.techChip:nth-child(3n) i { animation-delay: 1.6s; }
+.techChip:hover { color: #fff; border-color: var(--cyan); box-shadow: 0 0 18px rgba(0, 232, 255, .45); transform: translateY(-2px); }
+@keyframes techSlide { to { transform: translateX(-50%); } }
+@keyframes chipDot { 50% { opacity: .25; } }
+@media (max-width: 767px) { .techChip { font-size: 10.5px; padding: 8px 14px; } .techTrack { animation-duration: 24s; } }
+@media (prefers-reduced-motion: reduce) { .techTrack, .techChip i { animation: none; } .techStrip { overflow-x: auto; } }

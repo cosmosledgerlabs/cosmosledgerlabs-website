@@ -5,6 +5,10 @@ import { useRouter } from 'next/router'
 import ErrorBoundary from '../components/ErrorBoundary'
 import { onUserLangChange } from '../lib/i18n'
 import ReferralBanner, { promoWrapClass } from '../components/ReferralBanner'
+import TechBackground from '../components/TechBackground'
+import TechInterface from '../components/TechInterface'
+import { setupTechReveal } from '../lib/techReveal'
+import { setupAlive } from '../lib/alive'
 
 // Referral bar pinned to the top of public pages (2026-11-13).
 // Set PROMO_ON to false to remove it everywhere. Internal pages, the
@@ -15,6 +19,12 @@ const PROMO_HIDDEN = ['/admin', '/manage', '/team', '/demo', '/restricted']
 // Internal pages: no live chat there (2026-11-13). The chat is hidden on
 // these pages and loaded / shown again on the public ones.
 const NO_CHAT = ['/admin', '/manage', '/team']
+
+/* 2026-12-12 / 2026-12-13: the technology layer — moving background
+   (components/TechBackground.js), interface effects and page transitions
+   (components/TechInterface.js) and the scroll animations
+   (lib/techReveal.js) — runs on every page except the internal tools. */
+const NO_TECH = ['/admin', '/manage', '/team']
 
 // Crisp live chat.
 //
@@ -240,11 +250,34 @@ export default function App({ Component, pageProps }) {
     }
   }, [router.events])
 
+  /* 2026-12-12: scroll animation on every page, set up again after each
+     page change (lib/techReveal.js) */
+  const techOn = !NO_TECH.includes(router.pathname)
+  useEffect(() => {
+    if (!techOn) return undefined
+    let cleanup = () => {}
+    let timer = 0
+    const run = () => {
+      cleanup()
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        const a = setupTechReveal()
+        const b = setupAlive()          // 2026-12-14: interactive layer (lib/alive.js)
+        cleanup = () => { a(); b() }
+      }, 120)
+    }
+    run()
+    router.events.on('routeChangeComplete', run)
+    return () => { clearTimeout(timer); cleanup(); router.events.off('routeChangeComplete', run) }
+  }, [router.events, techOn])
+
   return (
     <ErrorBoundary>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </Head>
+      {techOn ? <TechBackground /> : null}
+      {techOn ? <TechInterface /> : null}
       <div className={showPromo ? promoWrapClass : undefined}>
         {showPromo && <ReferralBanner />}
         <Component {...pageProps} />
