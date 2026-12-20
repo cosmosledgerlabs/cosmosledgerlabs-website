@@ -147,6 +147,25 @@ function wechatFullPageLinks() {
   return () => document.removeEventListener('click', onClick, true)
 }
 
+// WeChat: always open a page at the top (2026-12-20).
+// WeChat's built-in browser can bring back an old scroll position when a
+// page is opened again, which left the top of the home page hero (the line
+// above the headline, the badge and "INFRASTRUCTURE &") hidden under the
+// navigation bar. Inside WeChat only, a page opened without an #anchor now
+// starts at the very top; links to #contact etc. still jump as before.
+// WeChat also gets html.wx, so styles can make allowances for it.
+function wechatOpenAtTop() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+  if (!/MicroMessenger/i.test(window.navigator.userAgent || '')) return
+  document.documentElement.classList.add('wx')
+  try { if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual' } catch (e) {}
+  if (window.location.hash) return
+  const top = () => { try { window.scrollTo(0, 0) } catch (e) {} }
+  top()
+  window.addEventListener('load', top, { once: true })
+  window.addEventListener('pageshow', (e) => { if (e.persisted) top() })
+}
+
 export default function App({ Component, pageProps }) {
   const router = useRouter()
   const showPromo = PROMO_ON && !PROMO_HIDDEN.includes(router.pathname)
@@ -195,6 +214,7 @@ export default function App({ Component, pageProps }) {
 
   useEffect(() => {
     lockWeChatFontSize()
+    wechatOpenAtTop()
     return wechatFullPageLinks()
   }, [])
 

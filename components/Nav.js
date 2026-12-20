@@ -24,6 +24,7 @@ export default function Nav() {
         </button>
         <div className={`${styles.links} ${open ? styles.linksOpen : ''}`}>
           <Link href="/services" onClick={close}>{t('nav', 'services', lang)}</Link>
+          <Link href="/service-areas" onClick={close}>{t('nav', 'areas', lang)}</Link>
           <Link href="/about" onClick={close}>{t('nav', 'about', lang)}</Link>
           <Link href="/flow" onClick={close}>{t('nav', 'demo', lang)}</Link>
           <Link href="/#problem" onClick={close}>{t('nav', 'problem', lang)}</Link>

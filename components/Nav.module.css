@@ -57,6 +57,13 @@
   color: var(--cyan);
   text-shadow: 0 0 14px rgba(0,232,255,.8);
 }
+/* 2026-12-20: with SERVICE AREAS added, tighten the links on tablets so
+   the bar stays on one row (it wrapped to two rows around 800–1000px) */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .links { gap: 10px; }
+  .links a { letter-spacing: .07em; }
+  .logo { font-size: 14px; letter-spacing: .08em; }
+}
 
 /* 灯带 */
 .lightbar {

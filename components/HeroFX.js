@@ -69,6 +69,8 @@ export default function HeroFX({ className, maskSrc = '/hero/hero-home-v3-traces
     const off = document.createElement('canvas')
     const ox = off.getContext('2d')
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    /* 2026-12-20: lighter inside WeChat's built-in browser (sharp enough, smoother) */
+    const wx = /MicroMessenger/i.test(navigator.userAgent || '')
 
     const R = rand(7)
     const comets = LINES.map((l) => ({ l, len: Math.hypot(l[2] - l[0], l[3] - l[1]), sp: 130 + R() * 170, ph: R() * 4000 }))
@@ -86,7 +88,7 @@ export default function HeroFX({ className, maskSrc = '/hero/hero-home-v3-traces
     function size() {
       const r = cv.getBoundingClientRect()
       if (!r.width || !r.height) return
-      DPR = Math.min(1.75, window.devicePixelRatio || 1)
+      DPR = Math.min(wx ? 1.25 : 1.75, window.devicePixelRatio || 1)
       cv.width = Math.round(r.width * DPR)
       cv.height = Math.round(r.height * DPR)
       off.width = cv.width
@@ -251,7 +253,7 @@ export default function HeroFX({ className, maskSrc = '/hero/hero-home-v3-traces
     function loop(now) {
       raf = 0
       if (!visible || document.hidden) return
-      if (now - last >= 32) { last = now; draw(now) }
+      if (now - last >= (wx ? 42 : 32)) { last = now; draw(now) }
       raf = requestAnimationFrame(loop)
     }
     const onVis = () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop) }
