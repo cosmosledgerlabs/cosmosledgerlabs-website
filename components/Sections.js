@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal, flushSync } from 'react-dom'
 import { useLang, pick } from '../lib/i18n'
 import styles from './Sections.module.css'
 
@@ -274,27 +275,93 @@ export function AboutIntro({ num = '01' }) {
 }
 
 /* 2.10 — Aladdin strategic cooperation: retained */
-/* 2026-12-21: full screen for the partner video. Picks the copy that is
-   showing (wide on computers, portrait on phones), starts it, and asks
-   for full screen in whichever way the browser supports (standard,
-   older Safari / Chrome, or the iPhone's own video player). */
-function partnerFullScreen(e) {
-  const fig = e.currentTarget.closest('figure')
-  if (!fig) return
-  const vids = Array.from(fig.querySelectorAll('video'))
-  const v = vids.find((x) => x.offsetParent !== null) || vids[0]
-  if (!v) return
-  try { const p = v.play(); if (p && p.catch) p.catch(() => {}) } catch (err) {}
-  try {
-    if (v.requestFullscreen) v.requestFullscreen().catch(() => { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen() })
-    else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen()
-    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen()
-  } catch (err) {}
-}
-
 export function Partners({ num = '09' }) {
   const { lang } = useLang()
   const L = L2(lang)
+  /* 2026-12-21: FULL SCREEN that works in every browser, WeChat included.
+     • iPhone: the iPhone's own full-screen video player takes over.
+     • everywhere else: a full-window player of our own opens on top of
+       the whole page (black background, the whole picture, ✕ to close),
+       continuing from the same moment, and the browser's true full
+       screen is asked for as well where it is allowed (hiding the phone's
+       bars). It is placed directly on the page body, so nothing on the
+       page can sit on top of it. Esc, ✕ or leaving the browser's full
+       screen close it. */
+  const figRef = useRef(null)
+  const fsRef = useRef(null)
+  const fsVidRef = useRef(null)
+  const [fs, setFs] = useState(null)   // { src, poster, t } while open
+  const openFs = () => {
+    const fig = figRef.current
+    if (!fig) return
+    const vids = Array.from(fig.querySelectorAll('video'))
+    const v = vids.find((x) => x.offsetParent !== null) || vids[0]
+    if (!v) return
+    const iPhone = /iPhone|iPod/i.test(navigator.userAgent || '') && !document.fullscreenEnabled
+    if (iPhone) {
+      /* without "playsinline" an iPhone plays the video in its own
+         full-screen player */
+      v.removeAttribute('playsinline')
+      v.removeAttribute('webkit-playsinline')
+      v.addEventListener('webkitendfullscreen', () => { v.setAttribute('playsinline', '') }, { once: true })
+      try { const p = v.play(); if (p && p.catch) p.catch(() => {}) } catch (e) {}
+      try { if (v.webkitEnterFullscreen && v.readyState >= 1) v.webkitEnterFullscreen() } catch (e) {}
+      return
+    }
+    try { v.pause() } catch (e) {}
+    flushSync(() => setFs({ src: v.currentSrc || v.getAttribute('src'), poster: v.getAttribute('poster'), t: v.currentTime || 0 }))
+    const box = fsRef.current
+    const fv = fsVidRef.current
+    if (fv) {
+      try { if (v.currentTime) fv.currentTime = v.currentTime } catch (e) {}
+      try { const p = fv.play(); if (p && p.catch) p.catch(() => {}) } catch (e) {}
+    }
+    try {
+      if (box && box.requestFullscreen) box.requestFullscreen().catch(() => {})
+      else if (box && box.webkitRequestFullscreen) box.webkitRequestFullscreen()
+    } catch (e) {}
+  }
+  const closeFs = () => {
+    const fv = fsVidRef.current
+    const fig = figRef.current
+    /* hand the position back to the video on the page */
+    if (fv && fig) {
+      const vids = Array.from(fig.querySelectorAll('video'))
+      const v = vids.find((x) => x.offsetParent !== null) || vids[0]
+      try { if (v && fv.currentTime) v.currentTime = fv.currentTime } catch (e) {}
+    }
+    setFs(null)
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {})
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen()
+    } catch (e) {}
+  }
+  useEffect(() => {
+    if (!fs) return undefined
+    const root = document.documentElement
+    const prev = root.style.overflow
+    root.style.overflow = 'hidden'
+    const fv = fsVidRef.current
+    if (fv && fs.t) { try { fv.currentTime = fs.t } catch (e) {} }
+    const onKey = (e) => { if (e.key === 'Escape') closeFs() }
+    /* leaving the browser's full screen (back gesture, Esc) closes ours too */
+    let wasFull = false
+    const onChange = () => {
+      const full = Boolean(document.fullscreenElement || document.webkitFullscreenElement)
+      if (full) wasFull = true
+      else if (wasFull) closeFs()
+    }
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('fullscreenchange', onChange)
+    document.addEventListener('webkitfullscreenchange', onChange)
+    return () => {
+      root.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('fullscreenchange', onChange)
+      document.removeEventListener('webkitfullscreenchange', onChange)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fs])
   const aladdinRef = useRef(null)
   useEffect(() => {
     // English only: the line fitting is tuned for English words (2026-10-30).
@@ -329,7 +396,7 @@ export function Partners({ num = '09' }) {
             • phones: aladdin-partner.mp4 — the original portrait video.
           A still image shows until play is pressed, and nothing downloads
           before that — the hidden copy never downloads. */}
-      <figure className={styles.partnerVideoWrap}>
+      <figure ref={figRef} className={styles.partnerVideoWrap}>
         <video
           className={styles.partnerVideoWide}
           src="/aladdin-partner-wide.mp4"
@@ -353,12 +420,19 @@ export function Partners({ num = '09' }) {
             {L({ en: 'Aladdin Cyber Security — Dubai, UAE', zh: 'Aladdin Cyber Security — 阿聯杜拜' })}
           </figcaption>
           {/* 2026-12-21: plays the video full screen (whichever copy is showing) */}
-          <button type="button" className={styles.fsBtn} onClick={partnerFullScreen}>
+          <button type="button" className={styles.fsBtn} onClick={openFs}>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" /></svg>
             {L({ en: 'FULL SCREEN', zh: '全螢幕播放' })}
           </button>
         </div>
       </figure>
+      {fs && typeof document !== 'undefined' ? createPortal(
+        <div ref={fsRef} className={styles.partnerFs} role="dialog" aria-modal="true" aria-label={L({ en: 'Aladdin Cyber Security — Dubai, UAE', zh: 'Aladdin Cyber Security — 阿聯杜拜' })}>
+          <video ref={fsVidRef} src={fs.src} poster={fs.poster || undefined} controls playsInline autoPlay preload="auto" />
+          <button type="button" className={styles.fsClose} onClick={closeFs} aria-label={L({ en: 'Close full screen', zh: '關閉全螢幕' })}>✕</button>
+        </div>,
+        document.body,
+      ) : null}
     </section>
   )
 }
