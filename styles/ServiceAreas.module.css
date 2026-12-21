@@ -12,7 +12,6 @@
   /* 2026-12-21: smaller gap under the navigation bar on phones
      (was 136px + 44px; the bar itself is about 72px tall) */
   .page { padding-top: 84px; }
-  .wrap { padding-top: 14px; }
 }
 
 .wrap {
@@ -21,6 +20,11 @@
   max-width: calc(1216px + var(--side) * 2);
   margin: 0 auto;
   padding: 44px var(--side) 80px;
+}
+@media (max-width: 767px) {
+  /* 2026-12-21: less empty space under the last country, above the footer,
+     on phones (was 80px). Placed after .wrap so it takes effect. */
+  .wrap { padding-bottom: 24px; }
 }
 
 /* ===== HEADER ===== */
