@@ -550,9 +550,65 @@
     border-radius: 0;
   }
 }
-/* Full screen: always the whole picture. */
-.partnerVideoWide:fullscreen, .partnerVideo:fullscreen { object-fit: contain; max-height: none; border: 0; margin: 0; }
-.partnerVideoWide:-webkit-full-screen, .partnerVideo:-webkit-full-screen { object-fit: contain; max-height: none; border: 0; margin: 0; }
+/* Full screen: always the whole picture.
+   2026-12-21: the video in full screen is always shown and fills the
+   screen. Before, turning a phone sideways in full screen (or a narrow
+   computer window) crossed the 767px phone/computer switch above, which
+   hid the very video that was full screen — so full screen went black
+   or closed. */
+.partnerVideoWide:fullscreen, .partnerVideo:fullscreen {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  margin: 0 !important;
+  background: #000;
+}
+.partnerVideoWide:-webkit-full-screen, .partnerVideo:-webkit-full-screen {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  margin: 0 !important;
+  background: #000;
+}
+/* 2026-12-21: a clear FULL SCREEN button under the video */
+.partnerFoot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.partnerFoot .partnerCaption { margin-top: 0; }
+.fsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(0, 220, 255, .6);
+  border-radius: 999px;
+  background: rgba(0, 40, 64, .55);
+  color: #e8fdff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .16em;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s;
+}
+.fsBtn:hover, .fsBtn:focus-visible { background: rgba(0, 80, 115, .7); box-shadow: 0 0 14px rgba(0, 232, 255, .5); outline: none; }
+.fsBtn svg { width: 15px; height: 15px; }
 
 /* 2026-12-14: technology names as a moving strip under the paragraph.
    Two identical sets slide left forever; the pointer pauses them. */

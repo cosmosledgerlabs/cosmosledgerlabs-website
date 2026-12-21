@@ -9,7 +9,10 @@
   padding-top: 84px;
 }
 @media (max-width: 767px) {
-  .page { padding-top: 136px; }
+  /* 2026-12-21: smaller gap under the navigation bar on phones
+     (was 136px + 44px; the bar itself is about 72px tall) */
+  .page { padding-top: 84px; }
+  .wrap { padding-top: 14px; }
 }
 
 .wrap {

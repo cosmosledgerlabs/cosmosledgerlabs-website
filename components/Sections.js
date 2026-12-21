@@ -274,6 +274,24 @@ export function AboutIntro({ num = '01' }) {
 }
 
 /* 2.10 — Aladdin strategic cooperation: retained */
+/* 2026-12-21: full screen for the partner video. Picks the copy that is
+   showing (wide on computers, portrait on phones), starts it, and asks
+   for full screen in whichever way the browser supports (standard,
+   older Safari / Chrome, or the iPhone's own video player). */
+function partnerFullScreen(e) {
+  const fig = e.currentTarget.closest('figure')
+  if (!fig) return
+  const vids = Array.from(fig.querySelectorAll('video'))
+  const v = vids.find((x) => x.offsetParent !== null) || vids[0]
+  if (!v) return
+  try { const p = v.play(); if (p && p.catch) p.catch(() => {}) } catch (err) {}
+  try {
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen() })
+    else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen()
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen()
+  } catch (err) {}
+}
+
 export function Partners({ num = '09' }) {
   const { lang } = useLang()
   const L = L2(lang)
@@ -330,9 +348,16 @@ export function Partners({ num = '09' }) {
           preload="none"
           aria-label={L({ en: 'Aladdin Cyber Security — Dubai, UAE', zh: 'Aladdin Cyber Security — 阿聯杜拜' })}
         />
-        <figcaption className={styles.partnerCaption}>
-          {L({ en: 'Aladdin Cyber Security — Dubai, UAE', zh: 'Aladdin Cyber Security — 阿聯杜拜' })}
-        </figcaption>
+        <div className={styles.partnerFoot}>
+          <figcaption className={styles.partnerCaption}>
+            {L({ en: 'Aladdin Cyber Security — Dubai, UAE', zh: 'Aladdin Cyber Security — 阿聯杜拜' })}
+          </figcaption>
+          {/* 2026-12-21: plays the video full screen (whichever copy is showing) */}
+          <button type="button" className={styles.fsBtn} onClick={partnerFullScreen}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" /></svg>
+            {L({ en: 'FULL SCREEN', zh: '全螢幕播放' })}
+          </button>
+        </div>
       </figure>
     </section>
   )
