@@ -51,6 +51,9 @@ import styles from './Hero.module.css'
    and the service list are real text and links on top, and type / light
    themselves in once when the page opens. The picture also drifts a few
    pixels with the mouse. components/HeroBoard.js is no longer used.
+   2026-12-21: Matrix-style headline — it decodes from code into its
+   words when the page opens, re-decoding a line now and then. (A falling
+   code rain was tried and removed.)
    2026-12-14 (final): this is the only hero design — the v3 artwork
    above. The light column and round light waves were taken out. */
 
@@ -101,6 +104,68 @@ export default function Hero({ inPage = false }) {
     return () => { io.disconnect(); root.classList.remove('hero-on') }
   }, [inPage])
 
+  /* 2026-12-21: Matrix-style headline — each line decodes from random
+     code into its words when the page opens, and now and then a line
+     briefly scrambles and decodes again. (Replaces the typing effect.) */
+  const h1Ref = useRef(null)
+  useEffect(() => {
+    const h1 = h1Ref.current
+    if (!h1) return undefined
+    let reduce = false
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch (e) {}
+    if (reduce) return undefined
+    const ems = Array.from(h1.querySelectorAll('span > em'))
+    const finals = ems.map((e) => e.textContent)
+    const SET = /[\u3400-\u9fff]/.test(finals.join('')) ? 'ｱｲｳｴｵｶｷｸｹｺ01ABCDEF#$%' : 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&*<>/'
+    const rnd = () => SET[Math.floor(Math.random() * SET.length)]
+    h1.classList.add(styles.decode)
+    const jobs = finals.map((f, i) => ({ i, s: 0.45 + i * 0.5, dur: 0.95 }))
+    let t0 = performance.now()
+    let raf = 0
+    let timer = 0
+    const render = (job, t) => {
+      const f = finals[job.i]
+      const u = (t - job.s) / job.dur
+      if (u < 0) { ems[job.i].textContent = '\u00a0'; return false }
+      if (u >= 1) { ems[job.i].textContent = f; return true }
+      let out = ''
+      for (let p = 0; p < f.length; p++) {
+        const ch = f[p]
+        if (ch === ' ') { out += ' '; continue }
+        const at = p / Math.max(1, f.length)
+        if (u > at * 0.8 + 0.18) out += ch
+        else if (u > at * 0.4) out += rnd()
+        else out += '\u00a0'
+      }
+      ems[job.i].textContent = out
+      return false
+    }
+    const tick = () => {
+      const t = (performance.now() - t0) / 1000
+      let done = true
+      jobs.forEach((j) => { if (!render(j, t)) done = false })
+      if (!done) raf = requestAnimationFrame(tick)
+      else timer = setTimeout(again, 6000 + Math.random() * 4000)
+    }
+    /* now and then one line scrambles briefly and decodes again */
+    const again = () => {
+      if (document.hidden) { timer = setTimeout(again, 4000); return }
+      const i = Math.floor(Math.random() * finals.length)
+      jobs.forEach((j) => { j.s = -10 })
+      jobs[i].s = 0
+      jobs[i].dur = 0.6
+      t0 = performance.now()
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(timer)
+      ems.forEach((e, i) => { e.textContent = finals[i] })
+      h1.classList.remove(styles.decode)
+    }
+  }, [lang])
+
   /* English and Chinese have hand-set lines; other languages show their
      translated headline as one block that wraps naturally */
   let lines = LINES[lang === 'zh' ? 'zh' : 'en']
@@ -144,7 +209,7 @@ export default function Hero({ inPage = false }) {
           <Link href="/flow" className={styles.badge}>
             <i aria-hidden="true" />{L(T.demo).toUpperCase()}
           </Link>
-          <h1 className={lines[0].block ? `${styles.h1} ${styles.h1Block}` : styles.h1} aria-label={title}>
+          <h1 ref={h1Ref} className={lines[0].block ? `${styles.h1} ${styles.h1Block}` : styles.h1} aria-label={title}>
             <i className={styles.bar} aria-hidden="true" />
             {lines.map((ln, i) => (
               <span
