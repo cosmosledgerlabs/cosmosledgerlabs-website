@@ -1,0 +1,143 @@
+/* styles/Complaints.module.css (added 2026-12-29)
+   The email-writing form on /complaints. The rest of the page uses
+   Legal.module.css. Same dark-blue boxes and cyan borders as the
+   payment form (Pay.module.css). */
+
+.formCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formHead {
+  margin-bottom: 0;
+}
+
+.note {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-top: -6px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* side-by-side pairs; they stack when the screen is narrow */
+.row .field {
+  flex: 1 1 240px;
+}
+
+.label {
+  display: block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(0, 6, 20, .92);
+  border: 1px solid rgba(0, 190, 230, .3);
+  border-radius: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 16px; /* 16px stops iPhones zooming in on tap */
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.input:focus {
+  border-color: rgba(0, 220, 255, .8);
+  box-shadow: 0 0 0 3px rgba(0, 220, 255, .12);
+}
+
+.select {
+  cursor: pointer;
+  color-scheme: dark;
+}
+.select option {
+  background: var(--bg-deep, #00010a);
+  color: var(--cyan);
+}
+
+.area {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+  font-family: 'Saira Condensed', 'Share Tech', sans-serif;
+  font-weight: 600;
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.primary,
+.secondary {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  padding: 12px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s, border-color .2s;
+}
+.primary {
+  color: #00111a;
+  background: var(--cyan);
+  border: 1px solid var(--cyan);
+  box-shadow: 0 0 14px rgba(0, 220, 255, .35);
+}
+.primary:hover { box-shadow: 0 0 22px rgba(0, 220, 255, .6); }
+.secondary {
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid rgba(0, 190, 230, .5);
+}
+.secondary:hover { border-color: var(--cyan); background: rgba(0, 220, 255, .06); }
+
+.msg {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: var(--cyan);
+  word-break: break-word;
+}
+
+.list {
+  margin: 0 0 12px 0;
+  padding-left: 22px;
+}
+.list li {
+  margin-bottom: 4px;
+  text-align: left;
+}
+.list li::marker { color: var(--cyan); }
+
+.inlineLink {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 220, 255, .4);
+}
+.inlineLink:hover { border-bottom-color: var(--cyan); }
+
+@media (max-width: 767px) {
+  .primary, .secondary { flex: 1 1 100%; }
+}
+.input::placeholder { color: rgba(136, 221, 238, .35); }

@@ -36,6 +36,9 @@ export default function Footer() {
         {/* 2026-11-14: link to the referral program rules */}
         <Link href="/referral" className={styles.footLink}>{L({ en: 'Referral program', zh: '推薦計劃' })}</Link>
         <span className={styles.sep}>·</span>
+        {/* 2026-12-29: link to the complaints page */}
+        <Link href="/complaints" className={styles.footLink}>{L({ en: 'Complaints', zh: '投訴' })}</Link>
+        <span className={styles.sep}>·</span>
         <a className={styles.footLink} href="mailto:info@cosmosledgerlabs.com">{t('footer', 'linkContact', lang)}</a>
       </nav>
 

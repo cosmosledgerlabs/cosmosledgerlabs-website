@@ -494,6 +494,19 @@ export default function Services() {
     }
   }, [lang, isZh])
   const L = (obj) => { const v = pick(obj, lang); return v == null ? '' : v }
+  /* 2026-12-23: the two-line card titles (title2) exist only in English and
+     Chinese. Other languages use the translated one-line name, split into two
+     lines at the space nearest the middle, so the card keeps its look. */
+  const cardTitle = (s) => {
+    const two = s.title2 ? L(s.title2) : ''
+    /* (right-to-left pages wrap untranslated English in direction marks, so strip them to compare) */
+    if (two && (lang === 'en' || two.replace(/[\u2066\u2069]/g, '') !== s.title2.en)) return two.split('\n')
+    const one = L(s.name)
+    if (!one.includes(' ')) return [one]
+    let best = -1
+    for (let i = 0; i < one.length; i++) if (one[i] === ' ' && (best < 0 || Math.abs(i - one.length / 2) < Math.abs(best - one.length / 2))) best = i
+    return [one.slice(0, best), one.slice(best + 1)]
+  }
 
   return (
     <>
@@ -547,7 +560,7 @@ export default function Services() {
                       {'// ' + (isZh ? '服務 ' : 'SERVICE ') + s.n}
                     </div>
                     <h3 className={styles.featTitle}>
-                      {L(s.title2 || s.name).split('\n').map((line, i) => (
+                      {cardTitle(s).map((line, i) => (
                         <span key={i} className={i === 1 ? styles.tc : undefined}>{line}</span>
                       ))}
                     </h3>
@@ -649,7 +662,7 @@ export default function Services() {
 
           <hr className="divider" />
 
-          {/* 2026-12-11: link block to the Service Areas page (the full
+          {/* 2026-12-11: link block to the Service Countries page (the full
               country list moved there) — small spinning globe on the right */}
           <section className={styles.section} id="areas">
             <div className={styles.areaLink}>
@@ -663,10 +676,10 @@ export default function Services() {
                   {t('services', 'areasIntro', lang).replace('{n}', AREA_COUNT).replace(/[:：]\s*$/, isZh ? '。' : '.')}
                 </p>
                 <Link href="/service-areas" className={styles.areaBtn}>
-                  {L({ en: 'VIEW SERVICE AREAS →', zh: '查看服務地區 →' })}
+                  {L({ en: 'VIEW SERVICE COUNTRIES →', zh: '查看服務國家 →' })}
                 </Link>
               </div>
-              <Link href="/service-areas" className={styles.areaGlobe} aria-label={L({ en: 'View service areas', zh: '查看服務地區' })}>
+              <Link href="/service-areas" className={styles.areaGlobe} aria-label={L({ en: 'View service countries', zh: '查看服務國家' })}>
                 <CoverageGlobe
                   areas={SERVICE_AREAS}
                   variant="mini"

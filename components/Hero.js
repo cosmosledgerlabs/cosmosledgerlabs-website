@@ -213,7 +213,7 @@ export default function Hero({ inPage = false }) {
             <i className={styles.bar} aria-hidden="true" />
             {lines.map((ln, i) => (
               <span
-                key={i}
+                key={lang + '-' + i /* new elements per language, so the decode effect never leaves old words behind */}
                 aria-hidden="true"
                 className={ln.c ? styles.lc : ln.o ? styles.lo : styles.ls}
                 style={{ '--n': Math.max(6, ln.t.length), '--d': (0.5 + i * 0.55) + 's' }}
