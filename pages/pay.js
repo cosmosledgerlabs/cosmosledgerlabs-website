@@ -609,8 +609,8 @@ export default function Pay() {
               <section className={styles.section}>
                 <div className={styles.stepTag}>{L(T2.s1)}</div>
 
-                <label className={styles.label}>{L(T2.service)}</label>
-                <div className={styles.serviceGrid}>
+                <div className={styles.label} id="pay-service-label">{L(T2.service)}</div>
+                <div className={styles.serviceGrid} role="group" aria-labelledby="pay-service-label">
                   {SERVICES.map((s) => (
                     <button
                       key={s.id}
@@ -624,26 +624,28 @@ export default function Pay() {
                   ))}
                 </div>
 
-                <div className={styles.row}>
+                <div className={styles.row} style={{ alignItems: 'flex-start' }}>
                   <div className={styles.field}>
-                    <label className={styles.label}>{L(T2.amount)}</label>
+                    <label className={styles.label} htmlFor="pay-amount">{L(T2.amount)}</label>
                     <div className={styles.amountWrap}>
                       <span className={styles.amountPrefix}>{currency === 'USD' ? 'US$' : 'C$'}</span>
                       <input
+                        id="pay-amount"
+                        name="amount"
                         className={styles.input}
                         type="number"
                         min="1"
                         step="1"
                         inputMode="decimal"
-                        placeholder="6000"
+                        placeholder="0.00"
                         value={amount}
                         onChange={(e) => setAmount(e.target.value)}
                       />
                     </div>
                   </div>
                   <div className={styles.field}>
-                    <label className={styles.label}>{L(T2.currency)}</label>
-                    <div className={styles.segmented}>
+                    <div className={styles.label} id="pay-currency-label">{L(T2.currency)}</div>
+                    <div className={styles.segmented} role="group" aria-labelledby="pay-currency-label">
                       {['CAD', 'USD'].map((c) => (
                         <button
                           key={c}
@@ -657,8 +659,8 @@ export default function Pay() {
                     </div>
                   </div>
                   <div className={styles.field}>
-                    <label className={styles.label}>{L(T2.plan)}</label>
-                    <div className={styles.segmented}>
+                    <div className={styles.label} id="pay-plan-label">{L(T2.plan)}</div>
+                    <div className={styles.segmented} role="group" aria-labelledby="pay-plan-label">
                       {PLANS.map((p) => (
                         <button
                           key={p.id}
@@ -673,8 +675,10 @@ export default function Pay() {
                   </div>
                 </div>
 
-                <label className={styles.label} style={{ marginTop: 14 }}>{L(T2.cs)}</label>
+                <label className={styles.label} htmlFor="pay-cs" style={{ marginTop: 14 }}>{L(T2.cs)}</label>
                 <select
+                  id="pay-cs"
+                  name="customer-service"
                   className={styles.input}
                   value={repId}
                   onChange={(e) => setRepId(e.target.value)}
@@ -690,11 +694,13 @@ export default function Pay() {
                 </select>
                 <div className={styles.hint}>{L(T2.csHint)}</div>
 
-                <label className={styles.label} style={{ marginTop: 14 }}>{L(T2.vLabel)}</label>
+                <label className={styles.label} htmlFor="pay-voucher" style={{ marginTop: 14 }}>{L(T2.vLabel)}</label>
                 <div className={styles.row} style={{ alignItems: 'center' }}>
                   <input
                     className={styles.input}
                     style={{ flex: '1 1 180px', textTransform: 'uppercase' }}
+                    id="pay-voucher"
+                    name="voucher"
                     value={voucherInput}
                     placeholder="CLV-XXXX-XXXX"
                     maxLength={20}
@@ -707,9 +713,9 @@ export default function Pay() {
                     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyVoucher() } }}
                   />
                   {voucher ? (
-                    <button type="button" className={styles.btnCopyMini} onClick={removeVoucher}>{L(T2.vRemove)}</button>
+                    <button type="button" className={styles.btnApply} onClick={removeVoucher}>{L(T2.vRemove)}</button>
                   ) : (
-                    <button type="button" className={styles.btnCopyMini} disabled={voucherBusy || !voucherInput.trim()} onClick={applyVoucher}>
+                    <button type="button" className={styles.btnApply} disabled={voucherBusy || !voucherInput.trim()} onClick={applyVoucher}>
                       {voucherBusy ? '…' : L(T2.vApply)}
                     </button>
                   )}
@@ -721,13 +727,15 @@ export default function Pay() {
                       : voucher.currency !== currency ? L(T2.vCurrency) : payNow > 0 ? L(T2.vTooBig) : L(T2.vNotNow)}
                   </div>
                 ) : null}
-                {voucherMsg ? <div className={styles.hint} style={{ color: 'var(--cyan)' }}>{voucherMsg}</div> : null}
+                {voucherMsg ? <div className={styles.hint} role="alert" style={{ color: 'var(--cyan)' }}>{voucherMsg}</div> : null}
 
-                <label className={styles.label} style={{ marginTop: 14 }}>{L(T2.refLabel)}</label>
+                <label className={styles.label} htmlFor="pay-referral" style={{ marginTop: 14 }}>{L(T2.refLabel)}</label>
                 <div className={styles.row} style={{ alignItems: 'center' }}>
                   <input
                     className={styles.input}
                     style={{ flex: '1 1 180px', textTransform: 'uppercase' }}
+                    id="pay-referral"
+                    name="referral"
                     value={refInput}
                     placeholder="CLR-XXXXXX"
                     maxLength={16}
@@ -740,15 +748,15 @@ export default function Pay() {
                     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyRef() } }}
                   />
                   {refCode ? (
-                    <button type="button" className={styles.btnCopyMini} onClick={removeRef}>{L(T2.vRemove)}</button>
+                    <button type="button" className={styles.btnApply} onClick={removeRef}>{L(T2.vRemove)}</button>
                   ) : (
-                    <button type="button" className={styles.btnCopyMini} disabled={refBusy || !refInput.trim()} onClick={() => applyRef()}>
+                    <button type="button" className={styles.btnApply} disabled={refBusy || !refInput.trim()} onClick={() => applyRef()}>
                       {refBusy ? '…' : L(T2.vApply)}
                     </button>
                   )}
                 </div>
                 {refCode ? <div className={styles.hint} style={{ color: '#3dffa8' }}>{L(T2.refOk)}</div> : null}
-                {refMsg ? <div className={styles.hint} style={{ color: 'var(--cyan)' }}>{refMsg}</div> : null}
+                {refMsg ? <div className={styles.hint} role="alert" style={{ color: 'var(--cyan)' }}>{refMsg}</div> : null}
                 <div className={styles.hint}>{L(T2.refHint)}</div>
 
                 <div className={styles.totalCard}>
@@ -795,7 +803,7 @@ export default function Pay() {
                 </button>
                 {!(payNow > 0 && !!method) ? <div className={styles.hint}>{L(T2.needAmount)}</div> : null}
                 {!csOk ? <div className={styles.hint} style={{ color: 'var(--cyan)' }}>{L(T2.needCs)}</div> : null}
-                {genMsg ? <div className={styles.hint} style={{ color: 'var(--cyan)' }}>{genMsg}</div> : null}
+                {genMsg ? <div className={styles.hint} role="alert" style={{ color: 'var(--cyan)' }}>{genMsg}</div> : null}
                 <div className={styles.hint}>
                   {L(T2.termsPre)}<Link href="/terms" style={{ color: 'var(--cyan)' }}>{L(T2.termsLink)}</Link>{L(T2.termsPost)}
                 </div>

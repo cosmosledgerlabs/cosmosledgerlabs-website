@@ -260,22 +260,22 @@ export default function Complaints({ updated }) {
               <div className={cs.row}>
                 <label className={cs.field}>
                   <span className={cs.label}>{L(F.name)}</span>
-                  <input className={cs.input} value={form.name} onChange={set('name')} autoComplete="name" maxLength={120} />
+                  <input className={cs.input} id="complaint-name" name="name" value={form.name} onChange={set('name')} autoComplete="name" maxLength={120} />
                 </label>
                 <label className={cs.field}>
                   <span className={cs.label}>{L(F.company)}</span>
-                  <input className={cs.input} value={form.company} onChange={set('company')} autoComplete="organization" maxLength={160} />
+                  <input className={cs.input} id="complaint-company" name="company" value={form.company} onChange={set('company')} autoComplete="organization" maxLength={160} />
                 </label>
               </div>
 
               <div className={cs.row}>
                 <label className={cs.field}>
                   <span className={cs.label}>{L(F.ref)}</span>
-                  <input className={cs.input} value={form.ref} onChange={set('ref')} maxLength={60} placeholder="CLL-000000-XXXX" />
+                  <input className={cs.input} id="complaint-order-number" name="order-number" value={form.ref} onChange={set('ref')} maxLength={60} placeholder="CLL-000000-XXXX" />
                 </label>
                 <label className={cs.field}>
                   <span className={cs.label}>{L(F.topic)}</span>
-                  <select className={`${cs.input} ${cs.select}`} value={form.topic} onChange={set('topic')}>
+                  <select className={`${cs.input} ${cs.select}`} id="complaint-topic" name="topic" value={form.topic} onChange={set('topic')}>
                     {TOPICS.map((x) => <option key={x.v} value={x.v}>{L(x)}</option>)}
                   </select>
                 </label>
@@ -283,12 +283,12 @@ export default function Complaints({ updated }) {
 
               <label className={cs.field}>
                 <span className={cs.label}>{L(F.what)}</span>
-                <textarea className={`${cs.input} ${cs.area}`} value={form.what} onChange={set('what')} rows={5} maxLength={4000} />
+                <textarea className={`${cs.input} ${cs.area}`} id="complaint-what-happened" name="what-happened" value={form.what} onChange={set('what')} rows={5} maxLength={4000} />
               </label>
 
               <label className={cs.field}>
                 <span className={cs.label}>{L(F.want)}</span>
-                <textarea className={`${cs.input} ${cs.area}`} value={form.want} onChange={set('want')} rows={3} maxLength={2000} />
+                <textarea className={`${cs.input} ${cs.area}`} id="complaint-what-you-want" name="what-you-want" value={form.want} onChange={set('want')} rows={3} maxLength={2000} />
               </label>
 
               <div className={cs.btns}>

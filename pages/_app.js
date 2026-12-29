@@ -184,7 +184,8 @@ export default function App({ Component, pageProps }) {
     }
     apply()
     window.addEventListener('resize', apply)
-    return () => { window.removeEventListener('resize', apply); html.style.scrollPaddingTop = '' }
+    window.addEventListener('promo-resize', apply)   // the notice bar changed height (2026-12-29)
+    return () => { window.removeEventListener('resize', apply); window.removeEventListener('promo-resize', apply); html.style.scrollPaddingTop = '' }
   }, [showPromo])
 
   // When the visitor picks another language in the menu, reload the page

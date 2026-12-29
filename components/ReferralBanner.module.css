@@ -79,7 +79,7 @@
 
 .noticeLink {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;      /* the bar grows to fit (ReferralBanner.js, 2026-12-29) */
   -webkit-box-orient: vertical;
   overflow: hidden;
   max-width: 100%;

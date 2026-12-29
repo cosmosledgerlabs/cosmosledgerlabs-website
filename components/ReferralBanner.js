@@ -20,6 +20,7 @@
    Other languages: the texts are translated in lib/locales/<code>.js (the
    referral % has {#} where the number goes). */
 
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useLang } from '../lib/i18n'
 import { REFERRAL_RATE } from '../lib/referral'
@@ -41,11 +42,37 @@ const TEXT = {
 }
 
 export default function ReferralBanner() {
-  const { L } = useLang()
+  const { L, choice } = useLang()
+
+  /* 2026-12-29: in some languages the notice needs one more line than in
+     English. Measure it and make the bar taller when needed: --promo-h also
+     moves the nav and the page content down by the same amount. */
+  const barRef = useRef(null)
+  useEffect(() => {
+    const bar = barRef.current
+    if (!NOTICE_ON || !bar || !bar.parentElement) return undefined
+    const wrap = bar.parentElement
+    const fit = () => {
+      const text = bar.firstElementChild
+      if (!text) return
+      wrap.style.removeProperty('--promo-h')
+      const need = text.scrollHeight + 14
+      if (need > bar.offsetHeight) {
+        wrap.style.setProperty('--promo-h', need + 'px')
+        window.dispatchEvent(new Event('promo-resize'))
+      }
+    }
+    fit()
+    const timer = setTimeout(fit, 400)   // Simplified Chinese is converted a moment later
+    try { document.fonts.ready.then(fit) } catch (e) {}
+    window.addEventListener('resize', fit)
+    return () => { clearTimeout(timer); window.removeEventListener('resize', fit); wrap.style.removeProperty('--promo-h') }
+  }, [choice])
+
   if (NOTICE_ON) {
     return (
       <>
-        <div className={`${styles.bar} ${styles.noticeBar}`} role="status" data-promo-bar="">
+        <div ref={barRef} className={`${styles.bar} ${styles.noticeBar}`} role="status" data-promo-bar="">
           <Link href="/#contact" className={styles.noticeLink}>{L(TEXT.notice)}</Link>
         </div>
         <div className={styles.spacer} aria-hidden="true" />

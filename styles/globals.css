@@ -855,3 +855,9 @@ html.al-fine main h2:hover { animation: alGlitch .45s steps(2) 1; }
 .tx-frame, .tx-log, .tx-eye, .tx-vision, .tx-hud { transition: opacity .5s ease; }
 html.hero-on .tx-frame, html.hero-on .tx-log, html.hero-on .tx-eye,
 html.hero-on .tx-vision, html.hero-on .tx-hud { opacity: 0 !important; pointer-events: none; }
+
+/* 2026-12-29: the live-chat button is hidden while the phone menu is open
+   (class set by components/Nav.js), so it does not cover the languages */
+@media (max-width: 767px) {
+  html.menu-open .crisp-client { display: none !important; }
+}

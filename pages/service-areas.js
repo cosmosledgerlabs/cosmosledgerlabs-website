@@ -284,6 +284,8 @@ export default function ServiceAreas() {
                 <b aria-hidden="true">⌕</b>
                 <input
                   type="search"
+                  id="country-search"
+                  name="country-search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={L(TX.search)}

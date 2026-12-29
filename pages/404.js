@@ -18,7 +18,7 @@ export default function NotFound() {
         <p style={{ marginBottom: '32px' }}>
           {L({ en: 'This page could not be found. The address may have changed or never existed.', zh: '找不到此頁面。網址可能已變更或不存在。' })}
         </p>
-        <Link href="/">{L({ en: 'BACK TO HOME →', zh: '返回首頁 →' })}</Link>
+        <Link href="/" style={{ color: 'var(--cyan)', fontWeight: 700, letterSpacing: '.08em' }}>{L({ en: 'BACK TO HOME →', zh: '返回首頁 →' })}</Link>
       </main>
       <Footer />
     </div>

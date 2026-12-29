@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useLang, t } from '../lib/i18n'
 import LangToggle from './LangToggle'
@@ -8,6 +8,14 @@ export default function Nav() {
   const [open, setOpen] = useState(false)
   const { lang, choice, setLang, L } = useLang()
   const close = () => setOpen(false)
+
+  /* 2026-12-29: while the phone menu is open, html.menu-open hides the chat
+     button (styles/globals.css) so it does not cover the language list */
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('menu-open', open)
+    return () => root.classList.remove('menu-open')
+  }, [open])
 
   return (
     <>

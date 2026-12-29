@@ -119,7 +119,7 @@
     flex-direction: column;
     flex-wrap: nowrap;   /* one column; scrolls instead of wrapping (2026-10-30) */
     gap: 0;
-    background: rgba(0,5,18,.98);
+    background: #000512;   /* solid, so the page does not show through (2026-12-29) */
     border-bottom: 1px solid rgba(0,180,220,.25);
     backdrop-filter: blur(12px);
     padding: 6px 5% 14px;

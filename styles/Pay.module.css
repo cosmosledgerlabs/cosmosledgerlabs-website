@@ -414,6 +414,24 @@
   white-space: nowrap;
 }
 
+/* APPLY / REMOVE beside the voucher and referral boxes: tall enough for a
+   finger (2026-12-29) */
+.btnApply {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  border: 1px solid rgba(0, 190, 230, .5);
+  border-radius: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btnApply:hover:not(:disabled) { border-color: rgba(0, 220, 255, .8); color: var(--text); }
+
 .btnCopyMini:hover { border-color: rgba(0, 220, 255, .8); color: var(--text); }
 
 .body {
