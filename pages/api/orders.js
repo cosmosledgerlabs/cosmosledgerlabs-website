@@ -24,9 +24,14 @@
    2026-11-13: referral codes — POST may include referralCode (a code from
    /admin → REFERRERS). If it is an active code the order is credited to
    that referrer; a wrong code never stops the order (it is just not
-   credited). The response says { referral: code | null }.               */
+   credited). The response says { referral: code | null }.
+   2026-12-28: at most 15 new orders per visitor per 10 minutes
+   (lib/rateLimit.js), so a script cannot flood the order ledger with
+   fake orders. A refused request is answered 429; the /pay page still
+   shows the client their order details, it is just not recorded.       */
 
 import { ensureTables, sql, isAdmin } from '../../lib/db'
+import { tooMany, visitorKey } from '../../lib/rateLimit'
 import { normalizeCode } from '../../lib/vouchers'
 import { logAction } from '../../lib/managerAuth'
 import { WIRE } from '../../lib/payDetails'
@@ -42,6 +47,9 @@ export default async function handler(req, res) {
     await ensureTables()
 
     if (req.method === 'POST') {
+      if (await tooMany('order:' + visitorKey(req), 15, 10)) {
+        return res.status(429).json({ error: 'Too many orders from this connection. Please wait 10 minutes or email info@cosmosledgerlabs.com.' })
+      }
       const b = req.body || {}
       const amount = Number(b.amount)
       let rep = ''
