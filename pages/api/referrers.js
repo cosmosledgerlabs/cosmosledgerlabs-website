@@ -85,7 +85,7 @@ export default async function handler(req, res) {
         Object.values(totals).forEach((t) => lines.push([csvCell('TOTAL ' + t.referrer), t.code, t.orders + ' orders', '', '', '',
           '', '', 'CAD ' + t.CAD.toFixed(2), 'USD ' + t.USD.toFixed(2)].join(',')))
         res.setHeader('Content-Type', 'text/csv; charset=utf-8')
-        res.setHeader('Content-Disposition', 'attachment; filename="cosmos-referrals-' + month + '.csv"')
+        res.setHeader('Content-Disposition', 'attachment; filename="starvelle-referrals-' + month + '.csv"')
         return res.status(200).send('﻿' + lines.join('\r\n'))
       }
 

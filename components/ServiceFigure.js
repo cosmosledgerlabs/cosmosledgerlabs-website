@@ -3,7 +3,7 @@
    "console window" in the same style as the Service Areas page:
 
      • top bar   — three lights, an address that types itself out
-                   (cosmos://services/…) and the service number
+                   (starvelle://services/…) and the service number
      • screen    — the animated service picture (components/ServiceScene.js),
                    revealed by a scan wipe the first time it scrolls into
                    view, with a slow scan line and a light sweep over it.

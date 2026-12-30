@@ -28,8 +28,8 @@ const SECTIONS = [
     boxed: true,
     body: [
       {
-        en: 'We accept payment by bank wire transfer, in USDT (stablecoin), and — within Canada — by Interac e-Transfer. For your security, payment details are not displayed publicly on this website: they are provided when you generate a payment order on our Pay page, or on the official invoice you receive from\ninfo@cosmosledgerlabs.com.',
-        zh: '我們接受銀行電匯與 USDT（穩定幣）付款，加拿大境內亦可使用 Interac e-Transfer（電郵轉帳）。為安全起見，本網站不公開顯示付款資料：付款資料將於您在付款下單頁面產生訂單後提供，或載於您從 info@cosmosledgerlabs.com 收到的正式發票上。',
+        en: 'We accept payment by bank wire transfer, in USDT (stablecoin), and — within Canada — by Interac e-Transfer. For your security, payment details are not displayed publicly on this website: they are provided when you generate a payment order on our Pay page, or on the official invoice you receive from\ninfo@starvellelabs.com.',
+        zh: '我們接受銀行電匯與 USDT（穩定幣）付款，加拿大境內亦可使用 Interac e-Transfer（電郵轉帳）。為安全起見，本網站不公開顯示付款資料：付款資料將於您在付款下單頁面產生訂單後提供，或載於您從 info@starvellelabs.com 收到的正式發票上。',
       },
     ],
   },
@@ -41,8 +41,8 @@ const NEVER = [
     zh: '我們絕不會透過聊天軟體、社群媒體或未經預期的電子郵件傳送付款資料。',
   },
   {
-    en: 'We never ask you to send USDT or any cryptocurrency to a wallet address received in a chat message or social media post. A USDT address is valid only when it is sent from\ninfo@cosmosledgerlabs.com — either in reply to your payment order, or on an official invoice.',
-    zh: '我們絕不會要求您將 USDT 或任何加密貨幣轉至聊天訊息或社群貼文中取得的錢包地址。USDT 地址僅在由 info@cosmosledgerlabs.com 發出時有效——無論是回覆您的付款訂單，或列於正式發票上。',
+    en: 'We never ask you to send USDT or any cryptocurrency to a wallet address received in a chat message or social media post. A USDT address is valid only when it is sent from\ninfo@starvellelabs.com — either in reply to your payment order, or on an official invoice.',
+    zh: '我們絕不會要求您將 USDT 或任何加密貨幣轉至聊天訊息或社群貼文中取得的錢包地址。USDT 地址僅在由 info@starvellelabs.com 發出時有效——無論是回覆您的付款訂單，或列於正式發票上。',
   },
   {
     en: 'Other than fees for our own services, we never receive or hold funds for clients or investors, and we never charge success fees or take a percentage of funds raised.',
@@ -52,16 +52,16 @@ const NEVER = [
 
 const VERIFY_LINES = [
   {
-    en: 'Valid payment details come from only two places: a payment order you generate yourself on this website, and emails — a reply to your order or an official invoice — sent from\ninfo@cosmosledgerlabs.com.',
-    zh: '有效的付款資料僅來自兩處：您親自在本網站產生的付款訂單，以及由 info@cosmosledgerlabs.com 寄出的電子郵件（回覆您的付款訂單或正式發票）。',
+    en: 'Valid payment details come from only two places: a payment order you generate yourself on this website, and emails — a reply to your order or an official invoice — sent from\ninfo@starvellelabs.com.',
+    zh: '有效的付款資料僅來自兩處：您親自在本網站產生的付款訂單，以及由 info@starvellelabs.com 寄出的電子郵件（回覆您的付款訂單或正式發票）。',
   },
   {
     en: 'Cryptocurrency transfers cannot be reversed — confirm any USDT address with us by email before sending.',
     zh: '加密貨幣轉帳無法撤銷——傳送 USDT 前請先以電子郵件向我們核對收款地址。',
   },
   {
-    en: 'A payment request from any other source is fraudulent: do not pay, and forward it to info@cosmosledgerlabs.com.',
-    zh: '來自任何其他來源的付款要求均屬詐騙：請勿付款，並將其轉寄至 info@cosmosledgerlabs.com。',
+    en: 'A payment request from any other source is fraudulent: do not pay, and forward it to info@starvellelabs.com.',
+    zh: '來自任何其他來源的付款要求均屬詐騙：請勿付款，並將其轉寄至 info@starvellelabs.com。',
   },
 ]
 
@@ -141,7 +141,7 @@ const withEmailLine = (text, cls) => {
 }
 
 /* Fraud warning, 2nd line ("…A USDT address is valid only when it is sent
-   from info@cosmosledgerlabs.com — either in reply…"), 2026-09-28: the email
+   from info@starvellelabs.com — either in reply…"), 2026-09-28: the email
    and its dash stay together; the rest of the sentence wraps normally, so the
    lines above are no longer stretched with big gaps. On phones only, if a line
    still has big gaps, this one paragraph and its email step down a little
@@ -178,7 +178,7 @@ function EmailTogether({ text, cls }) {
     return () => window.removeEventListener('resize', fit)
   }, [text])
   const i = text.indexOf('\n')
-  const MAILTXT = 'info@cosmosledgerlabs.com'
+  const MAILTXT = 'info@starvellelabs.com'
   const after = i === -1 ? '' : text.slice(i + 1)
   if (i === -1 || after.indexOf(MAILTXT) !== 0) return withEmailLine(text, cls)
   let tail = after.slice(MAILTXT.length)
@@ -259,7 +259,7 @@ function KeepEmail({ text, cls, phoneOnly }) {
      normally — before, in the translated languages it was kept on one line
      and ran off the side of phone screens. */
   const after = text.slice(i + 1)
-  const MAIL = 'info@cosmosledgerlabs.com'
+  const MAIL = 'info@starvellelabs.com'
   let mailPart = after
   let rest = ''
   if (after.indexOf(MAIL) === 0) {
@@ -302,19 +302,19 @@ function KeepEmail({ text, cls, phoneOnly }) {
 const withEmailKept = (text, cls, phoneOnly) =>
   text.indexOf('\n') === -1 ? linkMail(text) : <KeepEmail text={text} cls={cls} phoneOnly={phoneOnly} />
 
-/* "…forward it to info@cosmosledgerlabs.com." — the email is shown in cyan,
+/* "…forward it to info@starvellelabs.com." — the email is shown in cyan,
    matching the other emails in this box (English, 2026-09-22). */
 const withCyanMail = (text) => {
-  const i = text.indexOf('info@cosmosledgerlabs.com')
+  const i = text.indexOf('info@starvellelabs.com')
   if (i === -1) return text
-  const end = i + 'info@cosmosledgerlabs.com'.length
+  const end = i + 'info@starvellelabs.com'.length
   const dot = text.charAt(end) === '.' ? '.' : ''
   return (<>{text.slice(0, i)}<span className={styles.emailLine}><MailLink />{dot}</span>{text.slice(end + dot.length)}</>)
 }
 
 /* "Valid payment details come from only two places…" (English, 2026-09-24):
    phones only. The email on the last line is made smaller, step by step,
-   until "from info@cosmosledgerlabs.com." fits on the same line as
+   until "from info@starvellelabs.com." fits on the same line as
    "…invoices sent". On narrower phones (e.g. iPhones, 390px) the paragraph
    text also steps down by up to 2px so the lines wrap the same way as on
    wider phones — same look on every phone, no big gaps. If a very small
@@ -412,20 +412,20 @@ export default function Payment({ updated }) {
   return (
     <>
       <Head>
-        <title>{L({ en: 'Payment — COSMOS Ledger Labs', zh: '付款 — COSMOS Ledger Labs' })}</title>
-        <meta name="description" content={L({ en: 'How COSMOS Ledger Labs Inc. invoices and accepts payment, and how to recognise fraudulent payment requests.', zh: 'COSMOS Ledger Labs Inc. 的發票與收款方式說明，以及如何辨識詐騙付款要求。' })} />
+        <title>{L({ en: 'Payment — Starvelle Labs', zh: '付款 — Starvelle Labs' })}</title>
+        <meta name="description" content={L({ en: 'How Starvelle Labs invoices and accepts payment, and how to recognise fraudulent payment requests.', zh: 'Starvelle Labs 的發票與收款方式說明，以及如何辨識詐騙付款要求。' })} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/payment" />
+        <link rel="canonical" href="https://starvellelabs.com/payment" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta property="og:title" content={L({ en: 'Payment — COSMOS Ledger Labs', zh: '付款 — COSMOS Ledger Labs' })} />
-        <meta property="og:description" content={L({ en: 'How COSMOS Ledger Labs Inc. invoices and accepts payment.', zh: 'COSMOS Ledger Labs Inc. 的發票與收款方式說明。' })} />
+        <meta property="og:title" content={L({ en: 'Payment — Starvelle Labs', zh: '付款 — Starvelle Labs' })} />
+        <meta property="og:description" content={L({ en: 'How Starvelle Labs invoices and accepts payment.', zh: 'Starvelle Labs 的發票與收款方式說明。' })} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cosmosledgerlabs.com/payment" />
-        <meta property="og:site_name" content="COSMOS Ledger Labs" />
+        <meta property="og:url" content="https://starvellelabs.com/payment" />
+        <meta property="og:site_name" content="Starvelle Labs" />
         <meta property="og:locale" content={ogLocale(lang)} />
       </Head>
 

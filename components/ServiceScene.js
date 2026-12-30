@@ -115,7 +115,7 @@ function Frame({ id, n, tagName, title, accent, titleSize = 58, desc, rows, hash
       {children}
 
       <text x="60" y="668" className={styles.foot}>{'BLOCK ' + n + ' // HASH ' + hash}</text>
-      <text x="1220" y="668" textAnchor="end" className={styles.foot}>COSMOS LEDGER LABS</text>
+      <text x="1220" y="668" textAnchor="end" className={styles.foot}>STARVELLE LABS</text>
     </>
   )
 }

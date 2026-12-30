@@ -20,19 +20,19 @@ import styles from './Hero.module.css'
    hero's own top spacing there, because that page already leaves room for
    the navigation bar.
    2026-12-06: home page — the original write-up is back under the picture:
-   the COSMOS LEDGER LABS | … | TORONTO line, the intro paragraph and the
+   the STARVELLE LABS | … | TORONTO line, the intro paragraph and the
    VIEW SERVICES / REQUEST A QUOTE buttons (same wording as before, so the
    existing translations apply). On phones a LAUNCH DEMO button is added
    there too, because the one inside the picture is too small to tap.
    /services keeps its own intro sentence instead (<Hero inPage />).
-   2026-12-06: the COSMOS LEDGER LABS | … | TORONTO line moved to the top of
+   2026-12-06: the STARVELLE LABS | … | TORONTO line moved to the top of
    the page, above the picture.
    2026-12-06: picture v2 (public/hero/hero-home-v2.*) — "TECHNICAL DELIVERY"
    filled solid white and the "// TRY THE LIVE DEMO" badge redrawn in the
    original cyan style (cyan text, thin cyan border, glowing cyan dot).
    2026-12-12: the picture is replaced by a live, animated scene:
      • the board is drawn and animated in components/HeroBoard.js (3D
-       circuit board, COSMOS chip, pulses along the tracks, light column)
+       circuit board, Starvelle chip, pulses along the tracks, light column)
      • the badge, headline, LAUNCH DEMO and the service list are now real
        text and real links on top of it (so the hidden headline and the
        invisible click areas are no longer needed). The headline types
@@ -63,12 +63,12 @@ const T = {
     zh: '為數位資產專案提供基礎設施與技術交付',
   },
   subline: {
-    en: 'COSMOS LEDGER LABS  |  DIGITAL ASSET TECHNOLOGY SERVICES  |  TORONTO',
-    zh: 'COSMOS LEDGER LABS  |  數位資產技術服務  |  多倫多',
+    en: 'STARVELLE LABS  |  DIGITAL ASSET TECHNOLOGY SERVICES  |  TORONTO',
+    zh: 'STARVELLE LABS  |  數位資產技術服務  |  多倫多',
   },
   body: {
-    en: 'COSMOS builds the websites, dashboards, token infrastructure, claim portals, and integrations that digital asset teams need to launch and operate — engineered with the same discipline we apply to our own on-chain work.',
-    zh: 'COSMOS 為數位資產團隊建置啟動與營運所需的網站、儀表板、代幣基礎設施、領取頁面與系統整合——以我們對待自身鏈上工作的同等工程紀律打造。',
+    en: 'Starvelle builds the websites, dashboards, token infrastructure, claim portals, and integrations that digital asset teams need to launch and operate — engineered with the same discipline we apply to our own on-chain work.',
+    zh: 'Starvelle 為數位資產團隊建置啟動與營運所需的網站、儀表板、代幣基礎設施、領取頁面與系統整合——以我們對待自身鏈上工作的同等工程紀律打造。',
   },
   demo: { en: 'Try the live demo', zh: '體驗線上演示' },
   launch: { en: 'LAUNCH DEMO →', zh: '啟動演示 →' },
@@ -191,7 +191,7 @@ export default function Hero({ inPage = false }) {
   return (
     <section className={inPage ? `${styles.hero} ${styles.inPage}` : styles.hero} id="top" data-no-tx ref={heroRef}>
       {/* data-no-tx: the site-wide tech / interactive layers leave the hero alone, so it shows only its own design */}
-      {/* Home page: the COSMOS LEDGER LABS | … | TORONTO line sits at the top */}
+      {/* Home page: the STARVELLE LABS | … | TORONTO line sits at the top */}
       {!inPage ? <div className={`${styles.subline} ${styles.sublineTop}`}>{L(T.subline)}</div> : null}
 
       <div className={styles.frame} onPointerMove={onMove} onPointerLeave={onLeave}>
@@ -239,7 +239,7 @@ export default function Hero({ inPage = false }) {
             ))}
           </nav>
         </div>
-        <div className={styles.ft} aria-hidden="true">COSMOS LEDGER LABS</div>
+        <div className={styles.ft} aria-hidden="true">STARVELLE LABS</div>
       </div>
 
       {inPage ? null : (

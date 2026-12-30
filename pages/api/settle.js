@@ -46,7 +46,7 @@ export default async function handler(req, res) {
       lines.push('')
       lines.push(csvCell('USD to CAD rate used') + ',' + p.usdCad + (p.usdCadEntered ? '' : ' (default — not entered)'))
       res.setHeader('Content-Type', 'text/csv; charset=utf-8')
-      res.setHeader('Content-Disposition', 'attachment; filename="cosmos-payroll-' + month + '.csv"')
+      res.setHeader('Content-Disposition', 'attachment; filename="starvelle-payroll-' + month + '.csv"')
       return res.status(200).send('\uFEFF' + lines.join('\r\n'))
     }
 

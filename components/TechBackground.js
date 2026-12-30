@@ -433,7 +433,7 @@ export default function TechBackground() {
         <span className="tx-eye-ring" />
         <span className="tx-eye-blades" />
         <span className="tx-eye-iris"><i /></span>
-        <span className="tx-eye-label">COSMOS // OPTIC</span>
+        <span className="tx-eye-label">STARVELLE // OPTIC</span>
       </div>
       <div className="tx-progress" aria-hidden="true"><i ref={barRef} /></div>
     </>

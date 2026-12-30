@@ -7,8 +7,8 @@
    What happens:
      1. The complaint is checked and saved in the web_complaints table.
         Managers see it on /manage → COMPLAINTS → FROM THE WEBSITE.
-     2. An email with the full complaint is sent to the COSMOS mailbox
-        info@cosmosledgerlabs.com (always), so it is seen even when nobody
+     2. An email with the full complaint is sent to the Starvelle mailbox
+        info@starvellelabs.com (always), so it is seen even when nobody
         is logged in to /manage. Extra addresses can be added with
         COMPLAINT_ALERT_EMAILS (comma-separated, Vercel environment
         variable). Pressing Reply in the email app answers the customer.
@@ -63,7 +63,7 @@ function makeId() {
   return 'CMP-' + d + '-' + r
 }
 
-const COMPANY_INBOX = 'info@cosmosledgerlabs.com'
+const COMPANY_INBOX = 'info@starvellelabs.com'
 
 function alertRecipients() {
   const extra = String(process.env.COMPLAINT_ALERT_EMAILS || '').split(',').map((x) => x.trim()).filter(validEmail)
@@ -107,10 +107,10 @@ export default async function handler(req, res) {
     const mine = await sql`SELECT COUNT(*)::int AS n FROM web_complaints
       WHERE visitor = ${visitor} AND created_at > NOW() - INTERVAL '1 hour'`
     if (mine.rows[0].n >= PER_VISITOR)
-      return res.status(429).json({ error: say('You have sent several complaints in the last hour. Please wait a while, or email info@cosmosledgerlabs.com.', '您在過去一小時內已提交多宗投訴。請稍後再試，或寄電子郵件至 info@cosmosledgerlabs.com。') })
+      return res.status(429).json({ error: say('You have sent several complaints in the last hour. Please wait a while, or email info@starvellelabs.com.', '您在過去一小時內已提交多宗投訴。請稍後再試，或寄電子郵件至 info@starvellelabs.com。') })
     const all = await sql`SELECT COUNT(*)::int AS n FROM web_complaints WHERE created_at > NOW() - INTERVAL '1 hour'`
     if (all.rows[0].n >= SITE_WIDE)
-      return res.status(429).json({ error: say('We are receiving a lot of messages right now. Please try again later, or email info@cosmosledgerlabs.com.', '我們目前收到大量訊息。請稍後再試，或寄電子郵件至 info@cosmosledgerlabs.com。') })
+      return res.status(429).json({ error: say('We are receiving a lot of messages right now. Please try again later, or email info@starvellelabs.com.', '我們目前收到大量訊息。請稍後再試，或寄電子郵件至 info@starvellelabs.com。') })
 
     for (let i = 0; i < 5 && !saved; i++) {
       const tryId = makeId()
@@ -133,7 +133,7 @@ export default async function handler(req, res) {
         replyTo: c.email,
         subject: 'New complaint ' + id + ' — ' + c.name + (c.ref ? ' — ' + c.ref : ''),
         text: [
-          'A complaint was sent from cosmosledgerlabs.com/complaints.',
+          'A complaint was sent from starvellelabs.com/complaints.',
           'Reply to the customer at: ' + c.email + ' (pressing Reply in your email app goes to them)',
           '',
           'Reference: ' + id,
@@ -161,7 +161,7 @@ export default async function handler(req, res) {
   }
 
   if (!saved && !mailed) {
-    return res.status(500).json({ error: say('Sorry — your complaint could not be sent. Please email it to info@cosmosledgerlabs.com.', '抱歉，您的投訴未能送出。請寄電子郵件至 info@cosmosledgerlabs.com。') })
+    return res.status(500).json({ error: say('Sorry — your complaint could not be sent. Please email it to info@starvellelabs.com.', '抱歉，您的投訴未能送出。請寄電子郵件至 info@starvellelabs.com。') })
   }
   return res.status(200).json({ ok: true, id })
 }

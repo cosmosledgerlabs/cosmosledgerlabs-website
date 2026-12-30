@@ -60,10 +60,10 @@ const thisMonth = () => todayToronto().slice(0, 7)
 
 /* The message a manager can paste into chat or email for the customer. */
 function voucherMessage(v) {
-  return 'We are sorry for the trouble. Here is a voucher for your next payment with COSMOS Ledger Labs:\n' +
+  return 'We are sorry for the trouble. Here is a voucher for your next payment with Starvelle Labs:\n' +
     'Voucher code: ' + v.code + '\n' +
     'Value: ' + v.currency + ' ' + fmt(v.amount) + (v.expires ? '\nValid until: ' + v.expires : v.days ? '\nValid for ' + v.days + ' days' : '') + '\n' +
-    'Enter the code in "Voucher code" on https://cosmosledgerlabs.com/pay — it is taken off the amount to pay. ' +
+    'Enter the code in "Voucher code" on https://starvellelabs.com/pay — it is taken off the amount to pay. ' +
     'It can be used once, for a payment in ' + v.currency + ' larger than the voucher.'
 }
 
@@ -282,7 +282,7 @@ export default function Manage() {
   const VoucherBox = ({ v, k }) => (
     <div className={styles.detailCard} style={{ marginTop: 10, borderColor: OK }}>
       <p className={styles.itemStrong} style={{ color: OK }}>VOUCHER {v.code} — {v.currency} {fmt(v.amount)}</p>
-      <p className={styles.item}>Send this code to the customer. They enter it on cosmosledgerlabs.com/pay.</p>
+      <p className={styles.item}>Send this code to the customer. They enter it on starvellelabs.com/pay.</p>
       <div className={styles.row}>
         <button type="button" className={styles.btnGhost} onClick={() => copy(k + 'code', v.code)}>{copied === k + 'code' ? 'COPIED ✓' : 'COPY CODE'}</button>
         <button type="button" className={styles.btnGhost} onClick={() => copy(k + 'msg', voucherMessage(v))}>{copied === k + 'msg' ? 'COPIED ✓' : 'COPY MESSAGE FOR CUSTOMER'}</button>
@@ -905,7 +905,7 @@ export default function Manage() {
   return (
     <>
       <Head>
-        <title>Management — COSMOS Ledger Labs</title>
+        <title>Management — Starvelle Labs</title>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </Head>

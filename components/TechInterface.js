@@ -138,7 +138,7 @@ export default function TechInterface() {
     let li = 0
     const collect = () => {
       const hs = Array.from(document.querySelectorAll('main h1, main h2, main h3')).map((h) => (h.textContent || '').trim().toUpperCase()).filter(Boolean)
-      lines = hs.length ? hs : ['COSMOS LEDGER LABS']
+      lines = hs.length ? hs : ['STARVELLE LABS']
       li = 0
     }
     const pushLog = () => {
@@ -178,7 +178,7 @@ export default function TechInterface() {
       clearTimeout(wipeTimer.current)
       clearInterval(scr)
       started = performance.now()
-      const final = 'cosmos://' + (pathOf(url).replace(/^\//, '') || 'home')
+      const final = 'starvelle://' + (pathOf(url).replace(/^\//, '') || 'home')
       let n = 0
       scr = setInterval(() => {
         n += 1

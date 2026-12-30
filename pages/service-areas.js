@@ -1,6 +1,6 @@
 /* pages/service-areas.js (added 2026-12-11)
    Service Countries page (called "Service Areas" until 2026-12-23; the web
-   address stays /service-areas so existing links keep working) — the countries and regions where COSMOS offers
+   address stays /service-areas so existing links keep working) — the countries and regions where Starvelle offers
    its services (all of them — 2026-12-14). Moved here from the Services page, which now
    has a link block to this page instead of the full list.
 
@@ -27,10 +27,10 @@ import styles from '../styles/ServiceAreas.module.css'
 const CYCLE_MS = 6000
 
 const TX = {
-  metaTitle: { en: 'Service Countries — COSMOS Ledger Labs', zh: '服務國家 — COSMOS Ledger Labs' },
+  metaTitle: { en: 'Service Countries — Starvelle Labs', zh: '服務國家 — Starvelle Labs' },
   metaDesc: {
-    en: 'The countries and regions where COSMOS Ledger Labs offers its services, from its head office in Toronto, Canada.',
-    zh: 'COSMOS Ledger Labs 提供服務的國家及地區，總部位於加拿大多倫多。',
+    en: 'The countries and regions where Starvelle Labs offers its services, from its head office in Toronto, Canada.',
+    zh: 'Starvelle Labs 提供服務的國家及地區，總部位於加拿大多倫多。',
   },
   tag: { en: '// SERVICE COUNTRIES', zh: '// 服務國家' },
   select: { en: 'Select a region to see its coverage.', zh: '選擇地區即可查看覆蓋範圍。' },
@@ -53,12 +53,12 @@ const TX = {
   detail: { en: '// REGION DETAIL', zh: '// 地區詳情' },
   svcAvail: { en: 'SERVICE AVAILABLE', zh: '提供服務' },
   avail: { en: 'AVAILABLE', zh: '可提供' },
-  network: { en: 'COSMOS // NETWORK', zh: 'COSMOS // 網絡' },
+  network: { en: 'STARVELLE // NETWORK', zh: 'STARVELLE // 網絡' },
   allHead: { en: 'ALL COUNTRIES & REGIONS · A–Z', zh: '全部國家及地區' },
   search: { en: 'Search a country…', zh: '搜尋國家或地區…' },
   searchLabel: { en: 'Search countries and regions', zh: '搜尋國家及地區' },
   none: { en: 'No country or region matches your search.', zh: '沒有符合搜尋的國家或地區。' },
-  globe: { en: 'Globe showing the countries and regions COSMOS serves', zh: '顯示 COSMOS 服務國家及地區的地球' },
+  globe: { en: 'Globe showing the countries and regions Starvelle serves', zh: '顯示 Starvelle 服務國家及地區的地球' },
 }
 
 /* Last word in cyan: "WHERE WE SERVE" → WHERE WE + SERVE */
@@ -121,7 +121,7 @@ export default function ServiceAreas() {
 
   const choose = (i) => { setAuto(false); setSel(i) }
   const region = SERVICE_AREAS[sel]
-  const path = 'cosmos://service-network/regions/' + regionSlug(region.region.en)
+  const path = 'starvelle://service-network/regions/' + regionSlug(region.region.en)
 
   const everyPlace = useMemo(() => {
     const all = []
@@ -153,7 +153,7 @@ export default function ServiceAreas() {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/service-areas" />
+        <link rel="canonical" href="https://starvellelabs.com/service-areas" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -161,10 +161,10 @@ export default function ServiceAreas() {
         <meta property="og:title" content={L(TX.metaTitle)} />
         <meta property="og:description" content={L(TX.metaDesc)} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cosmosledgerlabs.com/service-areas" />
-        <meta property="og:site_name" content="COSMOS Ledger Labs" />
+        <meta property="og:url" content="https://starvellelabs.com/service-areas" />
+        <meta property="og:site_name" content="Starvelle Labs" />
         <meta property="og:locale" content={ogLocale(lang)} />
-        <meta property="og:image" content="https://cosmosledgerlabs.com/og-image.png" />
+        <meta property="og:image" content="https://starvellelabs.com/og-image.png" />
       </Head>
 
       <Nav />

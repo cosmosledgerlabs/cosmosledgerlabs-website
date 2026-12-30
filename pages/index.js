@@ -12,33 +12,33 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>{L({ en: 'COSMOS Ledger Labs — Infrastructure & Technical Delivery for Digital Asset Projects', zh: 'COSMOS Ledger Labs — 數位資產專案基礎設施與技術交付' })}</title>
-        <meta name="description" content={L({ en: 'COSMOS Ledger Labs is a Toronto-based digital asset technology company. Websites, dashboards, token deployment and configuration, claim portals, data integrations, and smart contract front-ends.', zh: 'COSMOS Ledger Labs 是一家位於多倫多的數位資產技術公司。企業網站、儀表板、代幣部署與設定、領取頁面、資料整合，以及智能合約前端介面。' })} />
+        <title>{L({ en: 'Starvelle Labs — Infrastructure & Technical Delivery for Digital Asset Projects', zh: 'Starvelle Labs — 數位資產專案基礎設施與技術交付' })}</title>
+        <meta name="description" content={L({ en: 'Starvelle Labs is a Toronto-based digital asset technology company. Websites, dashboards, token deployment and configuration, claim portals, data integrations, and smart contract front-ends.', zh: 'Starvelle Labs 是一家位於多倫多的數位資產技術公司。企業網站、儀表板、代幣部署與設定、領取頁面、資料整合，以及智能合約前端介面。' })} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/" />
+        <link rel="canonical" href="https://starvellelabs.com/" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
         {/* Open Graph */}
-        <meta property="og:title" content={L({ en: 'COSMOS Ledger Labs — Infrastructure & Technical Delivery for Digital Asset Projects', zh: 'COSMOS Ledger Labs — 數位資產專案基礎設施與技術交付' })} />
+        <meta property="og:title" content={L({ en: 'Starvelle Labs — Infrastructure & Technical Delivery for Digital Asset Projects', zh: 'Starvelle Labs — 數位資產專案基礎設施與技術交付' })} />
         <meta property="og:description" content={L({ en: 'Websites, dashboards, token deployment and configuration, claim portals, data integrations, and smart contract front-ends for digital asset teams. Toronto, Canada.', zh: '為數位資產團隊打造網站、儀表板、代幣部署與設定、領取頁面、資料整合與智能合約前端。加拿大多倫多。' })} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cosmosledgerlabs.com/" />
-        <meta property="og:site_name" content="COSMOS Ledger Labs" />
+        <meta property="og:url" content="https://starvellelabs.com/" />
+        <meta property="og:site_name" content="Starvelle Labs" />
         <meta property="og:locale" content={ogLocale(lang)} />
-        <meta property="og:image" content="https://cosmosledgerlabs.com/og-image.png" />
+        <meta property="og:image" content="https://starvellelabs.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={L({ en: 'COSMOS Ledger Labs — Infrastructure & Technical Delivery for Digital Asset Projects', zh: 'COSMOS Ledger Labs — 數位資產專案基礎設施與技術交付' })} />
+        <meta property="og:image:alt" content={L({ en: 'Starvelle Labs — Infrastructure & Technical Delivery for Digital Asset Projects', zh: 'Starvelle Labs — 數位資產專案基礎設施與技術交付' })} />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={L({ en: 'COSMOS Ledger Labs — Infrastructure & Technical Delivery for Digital Asset Projects', zh: 'COSMOS Ledger Labs — 數位資產專案基礎設施與技術交付' })} />
+        <meta name="twitter:title" content={L({ en: 'Starvelle Labs — Infrastructure & Technical Delivery for Digital Asset Projects', zh: 'Starvelle Labs — 數位資產專案基礎設施與技術交付' })} />
         <meta name="twitter:description" content={L({ en: 'Websites, dashboards, token deployment and configuration, claim portals, data integrations, and smart contract front-ends for digital asset teams. Toronto, Canada.', zh: '為數位資產團隊打造網站、儀表板、代幣部署與設定、領取頁面、資料整合與智能合約前端。加拿大多倫多。' })} />
-        <meta name="twitter:image" content="https://cosmosledgerlabs.com/og-image.png" />
+        <meta name="twitter:image" content="https://starvellelabs.com/og-image.png" />
 
         {/* Schema.org — Organization. Kept in English on purpose: this block is
             structured data for search engines about the company's identity, and
@@ -49,11 +49,11 @@ export default function Home() {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Organization',
-              name: 'COSMOS Ledger Labs',
-              url: 'https://cosmosledgerlabs.com/',
+              name: 'Starvelle Labs',
+              url: 'https://starvellelabs.com/',
               description:
                 'Toronto-based digital asset technology company. Websites, dashboards, token deployment and configuration, claim portals, data integrations, and smart contract front-ends for digital asset projects.',
-              email: 'info@cosmosledgerlabs.com',
+              email: 'info@starvellelabs.com',
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Toronto',

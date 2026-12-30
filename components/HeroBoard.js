@@ -3,7 +3,7 @@
    /services), drawn on a <canvas> with plain JavaScript — no picture file,
    no extra library.
 
-     • a COSMOS processor chip in the middle of a board seen at an angle
+     • a Starvelle processor chip in the middle of a board seen at an angle
      • pulses of light leave the chip and run out along every track; the
        end of a track flashes when a pulse arrives
      • a column of light rises from the chip with turning rings and small
@@ -233,9 +233,9 @@ export default function HeroBoard({ className }) {
       const o0 = P(c, 0, 0, zc); const ox = P(c, 1, 0, zc); const oy = P(c, 0, 1, zc)
       cx.save()
       cx.setTransform(ox[0] - o0[0], ox[1] - o0[1], oy[0] - o0[0], oy[1] - o0[1], o0[0], o0[1])
-      cx.fillStyle = '#e9fdff'; cx.font = "700 15px 'Rajdhani', sans-serif"; cx.textAlign = 'center'; cx.fillText('COSMOS', 0, 5)
+      cx.fillStyle = '#e9fdff'; cx.font = "700 12px 'Rajdhani', sans-serif"; cx.textAlign = 'center'; cx.fillText('STARVELLE', 0, 5)
       cx.font = "9px 'Share Tech Mono', monospace"; cx.fillStyle = 'rgba(190,248,255,.85)'
-      cx.fillText('CLL // CORE-01', 0, -46); cx.fillText('TORONTO', 0, 58)
+      cx.fillText('STV // CORE-01', 0, -46); cx.fillText('TORONTO', 0, 58)
       cx.restore()
 
       /* column of light, turning rings, rising data packets */

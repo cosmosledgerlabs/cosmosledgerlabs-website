@@ -516,18 +516,18 @@ export default function Services() {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/services" />
+        <link rel="canonical" href="https://starvellelabs.com/services" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-        <meta property="og:title" content={L({ en: 'Digital Asset Technology Services — COSMOS Ledger Labs', zh: '數位資產技術服務 — COSMOS Ledger Labs' })} />
+        <meta property="og:title" content={L({ en: 'Digital Asset Technology Services — Starvelle Labs', zh: '數位資產技術服務 — Starvelle Labs' })} />
         <meta property="og:description" content={L({ en: 'Dashboards, websites, deployment execution and data integration for digital asset projects. Fixed timelines, fixed prices, full IP handover.', zh: '為數位資產專案提供儀表板、網站、部署執行與資料整合。固定時程、固定價格、完整智慧財產權移交。' })} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cosmosledgerlabs.com/services" />
-        <meta property="og:site_name" content="COSMOS Ledger Labs" />
+        <meta property="og:url" content="https://starvellelabs.com/services" />
+        <meta property="og:site_name" content="Starvelle Labs" />
         <meta property="og:locale" content={ogLocale(lang)} />
-        <meta property="og:image" content="https://cosmosledgerlabs.com/og-image.png" />
+        <meta property="og:image" content="https://starvellelabs.com/og-image.png" />
       </Head>
 
       <Nav />
@@ -580,7 +580,7 @@ export default function Services() {
                   <div className={styles.featFig}>
                     <ServiceFigure
                       n={s.n}
-                      path={'cosmos://services/' + regionSlug(s.name.en)}
+                      path={'starvelle://services/' + regionSlug(s.name.en)}
                       label={(isZh ? '服務 ' : 'SERVICE ') + s.n}
                       src={s.img.src}
                       width={s.img.w}
@@ -685,7 +685,7 @@ export default function Services() {
                   variant="mini"
                   hqLabel=""
                   className={styles.areaCanvas}
-                  ariaLabel={L({ en: 'Globe showing the countries and regions COSMOS serves', zh: '顯示 COSMOS 服務國家及地區的地球' })}
+                  ariaLabel={L({ en: 'Globe showing the countries and regions Starvelle serves', zh: '顯示 Starvelle 服務國家及地區的地球' })}
                 />
               </Link>
             </div>
@@ -699,8 +699,8 @@ export default function Services() {
             <div className={styles.steelCard}>
               <p className={styles.plainText}>{t('services', 'contactText', lang)}</p>
               <div className={styles.contactEmail}>
-                <a href={isZh ? 'mailto:info@cosmosledgerlabs.com?subject=%E6%9C%8D%E5%8B%99%E6%B4%BD%E8%A9%A2' : 'mailto:info@cosmosledgerlabs.com?subject=Service%20Enquiry'} style={{ color: 'inherit', textDecoration: 'none' }}>
-                  ✉ info@cosmosledgerlabs.com
+                <a href={isZh ? 'mailto:info@starvellelabs.com?subject=%E6%9C%8D%E5%8B%99%E6%B4%BD%E8%A9%A2' : 'mailto:info@starvellelabs.com?subject=Service%20Enquiry'} style={{ color: 'inherit', textDecoration: 'none' }}>
+                  ✉ info@starvellelabs.com
                 </a>
               </div>
               <div className={styles.contactLocation}>{t('services', 'contactLocation', lang)}</div>

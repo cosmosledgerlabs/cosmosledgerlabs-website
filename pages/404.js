@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <div className={styles.page}>
       <Head>
-        <title>404 — COSMOS Ledger Labs</title>
+        <title>404 — Starvelle Labs</title>
       </Head>
       <Nav />
       <main className={styles.main} style={{ textAlign: 'center', paddingTop: '120px', paddingBottom: '120px' }}>

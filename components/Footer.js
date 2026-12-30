@@ -39,10 +39,10 @@ export default function Footer() {
         {/* 2026-12-29: link to the complaints page */}
         <Link href="/complaints" className={styles.footLink}>{L({ en: 'Complaints', zh: '投訴' })}</Link>
         <span className={styles.sep}>·</span>
-        <a className={styles.footLink} href="mailto:info@cosmosledgerlabs.com">{t('footer', 'linkContact', lang)}</a>
+        <a className={styles.footLink} href="mailto:info@starvellelabs.com">{t('footer', 'linkContact', lang)}</a>
       </nav>
 
-      <p className={styles.legal} dir="ltr">© 2026 COSMOS Ledger Labs Inc.</p>
+      <p className={styles.legal} dir="ltr">© 2026 Starvelle Labs (COSMOS Ledger Labs Inc.)</p>
     </footer>
   )
 }

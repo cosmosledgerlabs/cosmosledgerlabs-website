@@ -13,12 +13,12 @@ import styles from '../styles/Legal.module.css'
 const TEXT = {
   title: { en: 'SERVICE NOT AVAILABLE', zh: '服務暫不提供' },
   body: {
-    en: 'Payments and orders are not available in your country or region. Under the sanctions and other laws that apply to COSMOS Ledger Labs Inc., we are unable to accept orders or payments from your location.',
-    zh: '您所在的國家或地區無法使用付款與訂單功能。依適用於 COSMOS Ledger Labs Inc. 的制裁及其他相關法律，我們無法接受來自您所在地的訂單或付款。',
+    en: 'Payments and orders are not available in your country or region. Under the sanctions and other laws that apply to Starvelle Labs (COSMOS Ledger Labs Inc.), we are unable to accept orders or payments from your location.',
+    zh: '您所在的國家或地區無法使用付款與訂單功能。依適用於 Starvelle Labs (COSMOS Ledger Labs Inc.) 的制裁及其他相關法律，我們無法接受來自您所在地的訂單或付款。',
   },
   contact: {
-    en: 'If you believe this is an error, contact info@cosmosledgerlabs.com.',
-    zh: '若您認為此為誤判，請聯絡 info@cosmosledgerlabs.com。',
+    en: 'If you believe this is an error, contact info@starvellelabs.com.',
+    zh: '若您認為此為誤判，請聯絡 info@starvellelabs.com。',
   },
   home: { en: '← BACK TO HOME', zh: '← 返回首頁' },
 }
@@ -30,7 +30,7 @@ export default function Restricted() {
   return (
     <>
       <Head>
-        <title>{L({ en: 'Service not available — COSMOS Ledger Labs', zh: '服務暫不提供 — COSMOS Ledger Labs' })}</title>
+        <title>{L({ en: 'Service not available — Starvelle Labs', zh: '服務暫不提供 — Starvelle Labs' })}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="noindex, nofollow" />
         <meta name="theme-color" content="#000005" />

@@ -76,7 +76,7 @@ export default function DailyCheckPanel({ headers, refreshKey }) {
       const blob = await r.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
-      a.href = url; a.download = 'cosmos-daily-check-' + daily.day + '.csv'
+      a.href = url; a.download = 'starvelle-daily-check-' + daily.day + '.csv'
       document.body.appendChild(a); a.click(); a.remove()
       setTimeout(() => URL.revokeObjectURL(url), 2000)
     } catch (e) { setDailyMsg('Download failed.') }

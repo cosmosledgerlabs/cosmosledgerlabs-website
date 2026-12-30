@@ -31,7 +31,7 @@ export default async function handler(req, res) {
         await sendMail({
           to,
           subject: 'Test: late-arrival alerts are working',
-          text: 'This is a test email from the COSMOS Ledger Labs attendance system, sent by ' +
+          text: 'This is a test email from the Starvelle Labs attendance system, sent by ' +
             (who.role === 'owner' ? 'the owner' : who.name) + ' from /manage → LATE.\n\n' +
             'If you received it, late-arrival alerts will reach this address.',
         })

@@ -26,7 +26,7 @@ const DEMO_UPDATED = { en: '3 October 2026', zh: '2026 年 10 月 3 日' }
 /* Runs are saved in this browser (localStorage) under this key, so the run
    history survives a page refresh. Nothing is sent anywhere. Changing the
    key starts every visitor with an empty history. */
-const STORAGE_KEY = 'cosmos-flow-runs-v1'
+const STORAGE_KEY = 'starvelle-flow-runs-v1'
 const MAX_SAVED_RUNS = 200
 
 const CLUSTER = 'devnet'
@@ -55,8 +55,8 @@ const STATUS_CLASS = {
 
 const T3 = {
   metaTitle: {
-    en: 'Cross-Transaction Consistency Demo — COSMOS Ledger Labs',
-    zh: '跨交易一致性演示 — COSMOS Ledger Labs',
+    en: 'Cross-Transaction Consistency Demo — Starvelle Labs',
+    zh: '跨交易一致性演示 — Starvelle Labs',
   },
   metaDesc: {
     en: 'A three-step token operation on Solana devnet with automatic on-chain compensation when a step fails. Every transaction is independently verifiable.',
@@ -64,8 +64,8 @@ const T3 = {
   },
   title: { en: 'CROSS-TRANSACTION CONSISTENCY', zh: '跨交易一致性' },
   sub1: {
-    en: "Engineering demonstration on Solana devnet using test tokens. This page demonstrates COSMOS's workflow engineering approach — multi-step token operations with automatic on-chain compensation on failure. It is not a product, not an offer, and not connected to mainnet funds.",
-    zh: '本頁為在 Solana devnet 測試網上使用測試代幣進行的工程演示，展示 COSMOS 的工作流工程方法——多步代幣操作，失敗時自動執行鏈上補償。它不是產品、不構成要約，亦不涉及主網資金。',
+    en: "Engineering demonstration on Solana devnet using test tokens. This page demonstrates Starvelle's workflow engineering approach — multi-step token operations with automatic on-chain compensation on failure. It is not a product, not an offer, and not connected to mainnet funds.",
+    zh: '本頁為在 Solana devnet 測試網上使用測試代幣進行的工程演示，展示 Starvelle 的工作流工程方法——多步代幣操作，失敗時自動執行鏈上補償。它不是產品、不構成要約，亦不涉及主網資金。',
   },
   sub2: {
     en: 'A token operation is not one transaction. Approval, vesting setup and distribution are separate transactions. Solana is atomic within a transaction — not across a sequence. When a later step fails, the earlier ones stay on-chain.',
@@ -523,7 +523,7 @@ export default function FlowPage() {
     if (runHistory.length === 0) return
 
     const L2 = []
-    L2.push('COSMOS Flow v2 — Run Log')
+    L2.push('Starvelle Flow v2 — Run Log')
     L2.push('Network: Solana devnet')
     L2.push('Wallet: ' + (wallet || (runHistory[runHistory.length - 1] || {}).wallet || 'not connected'))
     if (accounts) {
@@ -586,7 +586,7 @@ export default function FlowPage() {
     L2.push('Balance integrity:           ' + kept + '/' + checked + ' runs matched the expected state')
     L2.push('========================================')
 
-    saveFile(L2.join('\n'), 'cosmos-flow-run-log-' + new Date().toISOString().slice(0, 10) + '.txt',
+    saveFile(L2.join('\n'), 'starvelle-flow-run-log-' + new Date().toISOString().slice(0, 10) + '.txt',
       'text/plain;charset=utf-8')
   }
 
@@ -624,7 +624,7 @@ export default function FlowPage() {
       ].map(q).join(',')
     })
     saveFile('\uFEFF' + [head.join(',')].concat(rows).join('\r\n'),
-      'cosmos-flow-runs-' + new Date().toISOString().slice(0, 10) + '.csv',
+      'starvelle-flow-runs-' + new Date().toISOString().slice(0, 10) + '.csv',
       'text/csv;charset=utf-8')
   }
 
@@ -936,7 +936,7 @@ export default function FlowPage() {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/flow" />
+        <link rel="canonical" href="https://starvellelabs.com/flow" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

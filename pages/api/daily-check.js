@@ -28,7 +28,7 @@ export default async function handler(req, res) {
       res.setHeader('Cache-Control', 'no-store')
       if (req.query.format === 'csv') {
         res.setHeader('Content-Type', 'text/csv; charset=utf-8')
-        res.setHeader('Content-Disposition', 'attachment; filename="cosmos-daily-check-' + day + '.csv"')
+        res.setHeader('Content-Disposition', 'attachment; filename="starvelle-daily-check-' + day + '.csv"')
         return res.status(200).send(dailyCheckCsv(r))
       }
       return res.status(200).json(r)

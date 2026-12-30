@@ -2,7 +2,7 @@
    Automatic Interac e-Transfer matching (2026-09-24).
 
    Reads the Interac notification emails that arrive in the e-Transfer inbox
-   (info@cosmosledgerlabs.com, Autodeposit), finds the order number
+   (info@starvellelabs.com, Autodeposit), finds the order number
    (CLL-yymmdd-XXXX) the client typed in the transfer message, and — when
    everything matches — marks that order PAID automatically in /admin.
 
@@ -33,7 +33,7 @@
    only a header from that server is trusted.
 
    Vercel environment variables (Settings → Environment Variables):
-     EMT_IMAP_USER   the inbox address, e.g. info@cosmosledgerlabs.com
+     EMT_IMAP_USER   the inbox address, e.g. info@starvellelabs.com
      EMT_IMAP_PASS   that inbox's password
      EMT_IMAP_HOST   optional, default mail.privateemail.com (Namecheap)
      EMT_IMAP_PORT   optional, default 993

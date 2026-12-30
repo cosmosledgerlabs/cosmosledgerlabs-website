@@ -329,7 +329,7 @@ export default function Team() {
   const pageTitle = breakOver ? '🔔 Break over — Team'
     : onBreak ? '☕ ' + mmss(breakLeftSec) + ' left — Team'
     : breakOverdue ? '⏰ Break overdue — Team' : breakDue ? '⏰ Break due soon — Team'
-    : 'Team — COSMOS Ledger Labs'
+    : 'Team — Starvelle Labs'
 
   return (
     <>

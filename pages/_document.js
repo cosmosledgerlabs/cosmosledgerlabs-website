@@ -8,7 +8,7 @@ export default function Document() {
             from this site (public/fonts), so no visitor data goes to Google. */}
         {/* Add-to-home-screen (PWA) */}
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="apple-mobile-web-app-title" content="COSMOS" />
+        <meta name="apple-mobile-web-app-title" content="STARVELLE" />
         <meta name="mobile-web-app-capable" content="yes" />
       </Head>
       <body>

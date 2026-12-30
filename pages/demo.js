@@ -1,5 +1,5 @@
 // pages/demo.js
-// Full-screen showcase demo (cosmosledgerlabs.com/demo).
+// Full-screen showcase demo (starvellelabs.com/demo).
 // A simulated playback of the /flow devnet demo, built for large screens,
 // conference booths and phones. It loops on its own. No wallet, no network
 // calls, no real funds. Every other page of the site is untouched.
@@ -321,8 +321,8 @@ export default function Demo() {
   return (
     <>
       <Head>
-        <title>Full-screen demo | COSMOS Ledger Labs</title>
-        <meta name="description" content="Simulated playback of the COSMOS Solana devnet workflow demo with automatic on-chain rollback." />
+        <title>Full-screen demo | Starvelle Labs</title>
+        <meta name="description" content="Simulated playback of the Starvelle Solana devnet workflow demo with automatic on-chain rollback." />
         <meta name="theme-color" content="#00010a" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -334,14 +334,14 @@ export default function Demo() {
 
         <main className="sd-app">
           <header className="sd-top">
-            <div className="sd-brand"><Cube />COSMOS LEDGER LABS</div>
+            <div className="sd-brand"><Cube />STARVELLE LABS</div>
             <div className="sd-run" aria-live="polite">
               <b id="sd-runLabel">Run 1 of 4</b>
               <span id="sd-scenLabel">Everything succeeds</span>
             </div>
           </header>
 
-          <h1 className="sd-h1">When one step fails, COSMOS undoes the steps before it.</h1>
+          <h1 className="sd-h1">When one step fails, Starvelle undoes the steps before it.</h1>
 
           <section className="sd-pipe" aria-label="Workflow steps">
             <article className="sd-node" id="sd-n1">
@@ -382,7 +382,7 @@ export default function Demo() {
 
           <footer className="sd-foot">
             <span>Simulated playback of our Solana devnet demo. No real funds.</span>
-            <span>Run it yourself at <a href="/flow">cosmosledgerlabs.com/flow</a></span>
+            <span>Run it yourself at <a href="/flow">starvellelabs.com/flow</a></span>
           </footer>
         </main>
 
@@ -394,7 +394,7 @@ export default function Demo() {
         </div>
 
         <div className="sd-gate" id="sd-gate">
-          <div className="sd-brand sd-gateBrand"><Cube />COSMOS LEDGER LABS</div>
+          <div className="sd-brand sd-gateBrand"><Cube />STARVELLE LABS</div>
           <button className="sd-big" id="sd-startFs" type="button">Start full-screen demo</button>
           <button className="sd-small" id="sd-startWin" type="button">Start in this window</button>
           <p>Keys: F full screen, Space pause, N next run. The demo loops on its own.</p>

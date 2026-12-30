@@ -39,7 +39,7 @@ const PLANS = [
    order could not be saved, the page asks the client to email us for them. */
 
 const T2 = {
-  metaTitle: { en: 'Pay — COSMOS Ledger Labs', zh: '付款下單 — COSMOS Ledger Labs' },
+  metaTitle: { en: 'Pay — Starvelle Labs', zh: '付款下單 — Starvelle Labs' },
   title: { en: 'PAY', zh: '付款下單' },
   intro: {
     en: 'Generate a payment order in three steps: choose the service and amount, choose how you want to pay, and get the exact payment details with your order number.',
@@ -109,8 +109,8 @@ const T2 = {
      hint tells the client the referrer is paid — required by the rules. */
   refLabel: { en: 'Referral code (optional)', zh: '推薦碼（選填）' },
   refHint: {
-    en: 'If someone referred you to us, enter their code. They receive a commission from COSMOS if you become our client — your price does not change.',
-    zh: '若有人向您推薦我們，請輸入其推薦碼。若您成為我們的客戶，對方將獲得 COSMOS 支付的佣金——您的價格不會因此改變。',
+    en: 'If someone referred you to us, enter their code. They receive a commission from Starvelle if you become our client — your price does not change.',
+    zh: '若有人向您推薦我們，請輸入其推薦碼。若您成為我們的客戶，對方將獲得 Starvelle 支付的佣金——您的價格不會因此改變。',
   },
   refOk: { en: 'Referral code accepted ✓', zh: '推薦碼已確認 ✓' },
   refBad: { en: 'This referral code is not valid.', zh: '此推薦碼無效。' },
@@ -147,8 +147,8 @@ const T2 = {
   bankStep1: { en: '1. Your order number has been copied.', zh: '1. 您的訂單編號已複製。' },
   bankStep2: { en: '2. Open your bank below and sign in.', zh: '2. 在下方開啟您的銀行並登入。' },
   bankStep3: {
-    en: '3. Choose Interac e-Transfer → Send money. Recipient: info@cosmosledgerlabs.com. Amount: the order amount. Message: paste the order number.',
-    zh: '3. 選擇 Interac e-Transfer →「傳送款項」。收款人：info@cosmosledgerlabs.com；金額：訂單金額；留言：貼上訂單編號。',
+    en: '3. Choose Interac e-Transfer → Send money. Recipient: info@starvellelabs.com. Amount: the order amount. Message: paste the order number.',
+    zh: '3. 選擇 Interac e-Transfer →「傳送款項」。收款人：info@starvellelabs.com；金額：訂單金額；留言：貼上訂單編號。',
   },
   bankCopyAgain: { en: 'COPY ORDER NUMBER AGAIN', zh: '再次複製訂單編號' },
   bankOther: { en: 'Other bank or credit union: open your own online banking or banking app.', zh: '其他銀行或信用合作社：請開啟您自己的網路銀行或銀行 App。' },
@@ -166,8 +166,8 @@ const T2 = {
     zh: '對訂單或付款有任何疑問？歡迎來信，我們將直接回覆：',
   },
   legal: {
-    en: 'An order number is a payment reference only — it is not an invoice or a contract. Work is performed under a written agreement, and final pricing is confirmed by written quote. If you do not yet have a quote, contact info@cosmosledgerlabs.com first.',
-    zh: '訂單編號僅作為付款參考——不構成發票或合約。所有工作均依書面協議執行，最終價格以書面報價為準。若您尚未取得報價，請先聯絡 info@cosmosledgerlabs.com。',
+    en: 'An order number is a payment reference only — it is not an invoice or a contract. Work is performed under a written agreement, and final pricing is confirmed by written quote. If you do not yet have a quote, contact info@starvellelabs.com first.',
+    zh: '訂單編號僅作為付款參考——不構成發票或合約。所有工作均依書面協議執行，最終價格以書面報價為準。若您尚未取得報價，請先聯絡 info@starvellelabs.com。',
   },
   prevail: {
     en: '',
@@ -534,7 +534,7 @@ export default function Pay() {
       order.rep ? 'Customer service: ' + order.rep : '',
       order.voucherCode ? 'Voucher: ' + order.voucherCode + ' (−' + fmtAmount(order.voucherAmount, order.currency) + ')' : '',
       order.referral ? 'Referral code: ' + order.referral : '',
-      'Sent from cosmosledgerlabs.com/pay',
+      'Sent from starvellelabs.com/pay',
     ].filter(Boolean).join('\n')
   }
 
@@ -563,10 +563,10 @@ export default function Pay() {
       order.voucherCode ? 'Voucher: ' + order.voucherCode + ' (−' + fmtAmount(order.voucherAmount, order.currency) + ')' : '',
       order.referral ? 'Referral code: ' + order.referral : '',
       '',
-      'Sent from cosmosledgerlabs.com/pay',
+      'Sent from starvellelabs.com/pay',
     ].filter((line, i, all) => line !== '' || i === all.length - 2).join('\n') // keep the blank line before "Sent from"
     return (
-      'mailto:info@cosmosledgerlabs.com?subject=' +
+      'mailto:info@starvellelabs.com?subject=' +
       encodeURIComponent(subject) +
       '&body=' +
       encodeURIComponent(body)
@@ -577,19 +577,19 @@ export default function Pay() {
     <>
       <Head>
         <title>{L(T2.metaTitle)}</title>
-        <meta name="description" content={L({ en: 'Generate a payment order and pay COSMOS Ledger Labs Inc. by bank wire, Interac e-Transfer or USDT.', zh: '產生付款訂單，以銀行電匯、Interac e-Transfer 或 USDT 支付 COSMOS Ledger Labs Inc.。' })} />
+        <meta name="description" content={L({ en: 'Generate a payment order and pay Starvelle Labs by bank wire, Interac e-Transfer or USDT.', zh: '產生付款訂單，以銀行電匯、Interac e-Transfer 或 USDT 支付 Starvelle Labs。' })} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/pay" />
+        <link rel="canonical" href="https://starvellelabs.com/pay" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta property="og:title" content={L({ en: 'Pay — COSMOS Ledger Labs', zh: '付款下單 — COSMOS Ledger Labs' })} />
+        <meta property="og:title" content={L({ en: 'Pay — Starvelle Labs', zh: '付款下單 — Starvelle Labs' })} />
         <meta property="og:description" content={L({ en: 'Generate a payment order and pay by bank wire, Interac e-Transfer or USDT.', zh: '產生付款訂單，以銀行電匯、Interac e-Transfer 或 USDT 付款。' })} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cosmosledgerlabs.com/pay" />
-        <meta property="og:site_name" content="COSMOS Ledger Labs" />
+        <meta property="og:url" content="https://starvellelabs.com/pay" />
+        <meta property="og:site_name" content="Starvelle Labs" />
         <meta property="og:locale" content={ogLocale(lang)} />
       </Head>
 
@@ -899,7 +899,7 @@ export default function Pay() {
                       <span className={styles.kvKey}>{L(T2.emtTo)}</span>
                       <span className={styles.kvVal}>
                         <MailLink />
-                        <CopyBtn id="emtTo" text="info@cosmosledgerlabs.com" />
+                        <CopyBtn id="emtTo" text="info@starvellelabs.com" />
                       </span>
                     </div>
                     <div className={styles.kvRow}>
@@ -983,7 +983,7 @@ export default function Pay() {
 
           <p className={styles.help}>
             {L(T2.help)}{' '}
-            <a href="mailto:info@cosmosledgerlabs.com">info@cosmosledgerlabs.com</a>
+            <a href="mailto:info@starvellelabs.com">info@starvellelabs.com</a>
           </p>
           <p className={styles.legal}>{linkMail(L(T2.legal))}</p>
 

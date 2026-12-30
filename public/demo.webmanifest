@@ -1,7 +1,7 @@
 {
-  "name": "COSMOS Demo",
-  "short_name": "COSMOS Demo",
-  "description": "Full-screen COSMOS workflow demo.",
+  "name": "Starvelle Demo",
+  "short_name": "Starvelle Demo",
+  "description": "Full-screen Starvelle workflow demo.",
   "start_url": "/demo",
   "scope": "/demo",
   "display": "fullscreen",

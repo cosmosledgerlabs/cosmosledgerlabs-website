@@ -47,7 +47,7 @@ export default class ErrorBoundary extends Component {
           background: '#00010a', color: '#ffffff', textAlign: 'center', padding: '24px',
           fontFamily: "'Rajdhani', sans-serif",
         }}>
-          <h1 style={{ color: '#00e8ff', letterSpacing: '.08em' }}>COSMOS LEDGER LABS</h1>
+          <h1 style={{ color: '#00e8ff', letterSpacing: '.08em' }}>STARVELLE LABS</h1>
           <p style={{ opacity: .85 }}>
             {zhs ? '页面加载时发生错误。' : zh ? '頁面載入時發生錯誤。' : 'Something went wrong loading this page.'}
           </p>

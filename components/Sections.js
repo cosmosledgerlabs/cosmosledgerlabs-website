@@ -32,18 +32,18 @@ export function Problem() {
   )
 }
 
-/* 2.3 — Solution: COSMOS closes the delivery gap */
+/* 2.3 — Solution: Starvelle closes the delivery gap */
 export function Solution() {
   const { lang } = useLang()
   const L = L2(lang)
   return (
     <section className={styles.section} id="solution">
       <div className="sec-tag">{L({ en: '// SECTION 02 — SOLUTION', zh: '// 第 02 節 — 解決方案' })} <div className="sec-tag-line"/></div>
-      <h2 className={styles.secTitle}>{L({ en: 'COSMOS CLOSES THE DELIVERY GAP', zh: 'COSMOS 補上交付缺口' })}</h2>
+      <h2 className={styles.secTitle}>{L({ en: 'STARVELLE CLOSES THE DELIVERY GAP', zh: 'STARVELLE 補上交付缺口' })}</h2>
       <div className={styles.steelCard}>
         <p className={styles.ecoText}>{L({
-          en: 'COSMOS is a specialized technical delivery firm for digital asset projects. We scope, build, test, and hand over the operational infrastructure around your protocol or token — on a fixed scope, with testnet verification before anything touches mainnet, and without ever taking custody of your funds or keys. You keep control; we do the engineering.',
-          zh: 'COSMOS 是專為數位資產專案而設的技術交付公司。我們為您的協議或代幣界定範圍、建置、測試並移交周邊營運基礎設施——固定範圍、上主網前一律先在測試網驗證、且絕不保管您的資金或金鑰。控制權在您手上；工程由我們負責。',
+          en: 'Starvelle is a specialized technical delivery firm for digital asset projects. We scope, build, test, and hand over the operational infrastructure around your protocol or token — on a fixed scope, with testnet verification before anything touches mainnet, and without ever taking custody of your funds or keys. You keep control; we do the engineering.',
+          zh: 'Starvelle 是專為數位資產專案而設的技術交付公司。我們為您的協議或代幣界定範圍、建置、測試並移交周邊營運基礎設施——固定範圍、上主網前一律先在測試網驗證、且絕不保管您的資金或金鑰。控制權在您手上；工程由我們負責。',
         })}</p>
       </div>
     </section>
@@ -80,7 +80,7 @@ export function HowWeWork() {
   )
 }
 
-/* 2.6 — Security: COSMOS's own delivery practices only; no audit-execution parties named */
+/* 2.6 — Security: Starvelle's own delivery practices only; no audit-execution parties named */
 export function Security() {
   const { lang } = useLang()
   const L = L2(lang)
@@ -112,8 +112,8 @@ export function Security() {
       <div className={styles.secAudit}>
         <div className={styles.secAuditTitle}>{L({ en: 'INDEPENDENT AUDIT REFERRAL', zh: '獨立稽核轉介' })}</div>
         <div className={styles.secAuditText}>{L({
-          en: 'Where an audit is required, we refer clients to qualified independent audit firms. COSMOS does not perform audits.',
-          zh: '需要稽核時，我們轉介合格的獨立稽核機構。COSMOS 不自行執行稽核。',
+          en: 'Where an audit is required, we refer clients to qualified independent audit firms. Starvelle does not perform audits.',
+          zh: '需要稽核時，我們轉介合格的獨立稽核機構。Starvelle 不自行執行稽核。',
         })}</div>
       </div>
     </section>
@@ -244,18 +244,18 @@ export function AboutIntro({ num = '01' }) {
   const L = L2(lang)
   const facts = [
     { t: { en: 'HEADQUARTERS', zh: '總部' }, d: { en: 'Toronto, Ontario, Canada', zh: '加拿大安大略省多倫多' } },
-    { t: { en: 'COMPANY', zh: '公司' }, d: { en: 'COSMOS Ledger Labs Inc., an Ontario corporation', zh: 'COSMOS Ledger Labs Inc.，安大略省註冊公司' } },
+    { t: { en: 'COMPANY', zh: '公司' }, d: { en: 'Starvelle Labs (COSMOS Ledger Labs Inc.), an Ontario corporation', zh: 'Starvelle Labs (COSMOS Ledger Labs Inc.)，安大略省註冊公司' } },
     { t: { en: 'WHAT WE DO', zh: '業務' }, d: { en: 'Technical delivery for digital asset projects', zh: '數位資產專案的技術交付' } },
     { t: { en: 'CLIENTS', zh: '客戶' }, d: { en: 'Digital asset teams and operators, worldwide', zh: '全球數位資產團隊與營運方' } },
   ]
   return (
     <section className={styles.section} id="about">
       <div className="sec-tag">{L({ en: `// SECTION ${num} — ABOUT US`, zh: `// 第 ${num} 節 — 關於我們` })} <div className="sec-tag-line"/></div>
-      <h2 className={styles.secTitle}>{L({ en: 'ABOUT COSMOS LEDGER LABS', zh: '關於 COSMOS Ledger Labs' })}</h2>
+      <h2 className={styles.secTitle}>{L({ en: 'ABOUT STARVELLE LABS', zh: '關於 Starvelle Labs' })}</h2>
       <div className={`${styles.steelCard} ${styles.tightCard}`}>
         <p className={styles.ecoText}>{L({
-          en: 'COSMOS Ledger Labs Inc. is a digital asset technology company based in Toronto, Canada. We design, build, and hand over the technical infrastructure that digital asset projects need to launch and operate: corporate websites, operations dashboards, token deployment and configuration, claim portals, data integrations and APIs, and smart contract front-ends.',
-          zh: 'COSMOS Ledger Labs Inc. 是一家位於加拿大多倫多的數位資產技術公司。我們設計、建置並交付數位資產專案啟動與營運所需的技術基礎：企業網站、營運儀表板、代幣部署與設定、領取頁面、資料整合與 API，以及智能合約前端介面。',
+          en: 'Starvelle Labs is a digital asset technology company based in Toronto, Canada. We design, build, and hand over the technical infrastructure that digital asset projects need to launch and operate: corporate websites, operations dashboards, token deployment and configuration, claim portals, data integrations and APIs, and smart contract front-ends.',
+          zh: 'Starvelle Labs 是一家位於加拿大多倫多的數位資產技術公司。我們設計、建置並交付數位資產專案啟動與營運所需的技術基礎：企業網站、營運儀表板、代幣部署與設定、領取頁面、資料整合與 API，以及智能合約前端介面。',
         })}</p>
         <p className={styles.ecoText}>{L({
           en: 'Every engagement runs on a fixed scope, is tested on a testnet before any mainnet action, and ends with a full handover of code and documentation. We never take custody of client funds or keys.',
@@ -383,8 +383,8 @@ export function Partners({ num = '09' }) {
         {/* 2026-09-24: straight left AND right edges with small gaps
             (English, phones) — see fitAladdin above. 繁體 unchanged. */}
         <p key={lang} ref={aladdinRef} className={styles.ecoText}>{L({
-          en: 'COSMOS Ledger Labs has signed a strategic-cooperation agreement with Aladdin Cyber Security (Dubai, UAE) — a leading UAE cybersecurity and cloud provider with proprietary technology, founded in 2023 and based in Dubai Internet City. Aladdin brings front-line experience on major security incidents for enterprises and government agencies, spanning smart-contract auditing, full-stack penetration testing, and 24/7 multi-chain incident response.',
-          zh: 'COSMOS Ledger Labs 已與 Aladdin Cyber Security（阿聯杜拜）簽署策略合作協議——該公司為阿聯領先的資安與雲端服務商，擁有自主技術，成立於 2023 年，總部位於杜拜網際網路城。Aladdin 具備處理企業與政府機構重大資安事件的一線經驗，涵蓋智能合約稽核、全端滲透測試與 7×24 多鏈事件應變。',
+          en: 'Starvelle Labs has signed a strategic-cooperation agreement with Aladdin Cyber Security (Dubai, UAE) — a leading UAE cybersecurity and cloud provider with proprietary technology, founded in 2023 and based in Dubai Internet City. Aladdin brings front-line experience on major security incidents for enterprises and government agencies, spanning smart-contract auditing, full-stack penetration testing, and 24/7 multi-chain incident response.',
+          zh: 'Starvelle Labs 已與 Aladdin Cyber Security（阿聯杜拜）簽署策略合作協議——該公司為阿聯領先的資安與雲端服務商，擁有自主技術，成立於 2023 年，總部位於杜拜網際網路城。Aladdin 具備處理企業與政府機構重大資安事件的一線經驗，涵蓋智能合約稽核、全端滲透測試與 7×24 多鏈事件應變。',
         })}</p>
         <p className={styles.ecoText}><em>{L({ en: 'Aladdin Cyber Security — strategic partner.', zh: 'Aladdin Cyber Security — 策略合作夥伴。' })}</em></p>
       </div>
@@ -447,8 +447,8 @@ export function Team({ num = '10' }) {
       <h2 className={styles.secTitle}>{L({ en: 'TEAM', zh: '團隊' })}</h2>
       <div className={`${styles.steelCard} ${styles.tightCard}`}>
         <p className={styles.ecoText}>{L({
-          en: "COSMOS was founded by V. Zheng, a repeat founder based in Toronto. She designed the company's service model, shipped its website and its on-chain devnet demonstration, and leads client engagements directly. Delivery is carried out with contracted engineering teams vetted by COSMOS; audit and other specialist work is referred to qualified independent firms.",
-          zh: 'COSMOS 由 V. Zheng 創立，她是常駐多倫多的連續創業者。她設計了公司的服務模式，親自完成網站與鏈上 devnet 演示的交付，並直接主導客戶專案。交付工作由 COSMOS 審核的特約工程團隊執行；稽核與其他專業工作則轉介合格的獨立機構。',
+          en: "Starvelle was founded by V. Zheng, a repeat founder based in Toronto. She designed the company's service model, shipped its website and its on-chain devnet demonstration, and leads client engagements directly. Delivery is carried out with contracted engineering teams vetted by Starvelle; audit and other specialist work is referred to qualified independent firms.",
+          zh: 'Starvelle 由 V. Zheng 創立，她是常駐多倫多的連續創業者。她設計了公司的服務模式，親自完成網站與鏈上 devnet 演示的交付，並直接主導客戶專案。交付工作由 Starvelle 審核的特約工程團隊執行；稽核與其他專業工作則轉介合格的獨立機構。',
         })}</p>
       </div>
     </section>
@@ -470,7 +470,7 @@ export function Contact({ num = '11' }) {
       href: 'https://t.me/cosmosledgerlabs',
       path: 'M21.94 4.3 18.9 19.03c-.23 1.02-.84 1.27-1.7.79l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.95.46l.34-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.72 13.02l-4.64-1.45c-1.01-.32-1.03-1.01.21-1.5l18.14-6.99c.84-.31 1.58.2 1.31 1.22Z' },
     { key: 'email', label: 'Email', color: '#00B8D4',
-      href: 'mailto:info@cosmosledgerlabs.com',
+      href: 'mailto:info@starvellelabs.com',
       path: 'M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1Zm9 8.1 7.4-5.1H4.6L12 13.1Zm0 2.4L4 10v7h16v-7l-8 5.5Z' },
     { key: 'x', label: 'X', color: '#1d1d1f',
       href: 'https://x.com/CosmosLedgerLab',
@@ -518,7 +518,7 @@ export function Contact({ num = '11' }) {
         </div>
 
         <div className={styles.contactEmail} style={{ marginTop: '22px', textAlign: 'center' }}>
-          <a href="mailto:info@cosmosledgerlabs.com" style={{ color: 'inherit', textDecoration: 'none' }}>✉ info@cosmosledgerlabs.com</a>
+          <a href="mailto:info@starvellelabs.com" style={{ color: 'inherit', textDecoration: 'none' }}>✉ info@starvellelabs.com</a>
         </div>
         <div className={styles.contactLocation} style={{ textAlign: 'center' }}>{L({ en: '📍 Toronto, Ontario, Canada', zh: '📍 加拿大安大略省多倫多' })}</div>
       </div>

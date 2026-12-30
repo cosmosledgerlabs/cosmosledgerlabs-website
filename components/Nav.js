@@ -21,7 +21,7 @@ export default function Nav() {
     <>
       <div className={styles.lightbar}></div>
       <nav className={styles.nav}>
-        <Link href="/#top" className={styles.logo} onClick={close}>COSMOS LEDGER LABS</Link>
+        <Link href="/#top" className={styles.logo} onClick={close}>STARVELLE LABS</Link>
         <button
           className={`${styles.burger} ${open ? styles.burgerOpen : ''}`}
           onClick={() => setOpen((o) => !o)}

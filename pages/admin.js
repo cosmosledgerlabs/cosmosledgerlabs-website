@@ -199,7 +199,7 @@ export default function Admin() {
       const blob = await r.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
-      a.href = url; a.download = 'cosmos-payroll-' + month + '.csv'
+      a.href = url; a.download = 'starvelle-payroll-' + month + '.csv'
       document.body.appendChild(a); a.click(); a.remove()
       setTimeout(() => URL.revokeObjectURL(url), 2000)
     } catch (e) { setMsg('Download failed.') }
@@ -218,7 +218,7 @@ export default function Admin() {
     if (ok) setNewRef({ name: '', email: '', note: '' })
   }
   const patchReferrer = (body) => callApi('/api/referrers', 'PATCH', body, setRefMsg)
-  const refLink = (code) => 'https://cosmosledgerlabs.com/pay?ref=' + code
+  const refLink = (code) => 'https://starvellelabs.com/pay?ref=' + code
   const copyRef = async (key, text) => {
     try { await navigator.clipboard.writeText(text); setRefCopied(key); setTimeout(() => setRefCopied(''), 1800) } catch (e) { setRefMsg('Copy failed — select the text and copy it.') }
   }
@@ -229,7 +229,7 @@ export default function Admin() {
       const blob = await r.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
-      a.href = url; a.download = 'cosmos-referrals-' + month + '.csv'
+      a.href = url; a.download = 'starvelle-referrals-' + month + '.csv'
       document.body.appendChild(a); a.click(); a.remove()
       setTimeout(() => URL.revokeObjectURL(url), 2000)
     } catch (e) { setRefMsg('Download failed.') }
@@ -267,7 +267,7 @@ export default function Admin() {
   return (
     <>
       <Head>
-        <title>Admin — COSMOS Ledger Labs</title>
+        <title>Admin — Starvelle Labs</title>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </Head>
@@ -339,7 +339,7 @@ export default function Admin() {
                       <div className={styles.orderRow}><span className={styles.orderKey}>Complaint fines deducted</span><span>−{fmt(settle.totals.fines)}</span></div>
                       <div className={styles.orderRow}><span className={styles.orderKey}>TOTAL PAYOUT</span>
                         <span className={styles.orderId}>{fmt(settle.totals.totalPay)}</span></div>
-                      <div className={styles.orderRow}><span className={styles.orderKey}>COSMOS net (paid − payout)</span><span>{fmt(settle.net)}</span></div>
+                      <div className={styles.orderRow}><span className={styles.orderKey}>Starvelle net (paid − payout)</span><span>{fmt(settle.net)}</span></div>
                       <div className={styles.orderRow}><span className={styles.orderKey}>Statutory holidays</span>
                         <span>{Object.keys(settle.holidays || {}).length
                           ? Object.entries(settle.holidays).map(([d, n]) => n + ' ' + d.slice(5)).join(', ')
@@ -501,7 +501,7 @@ export default function Admin() {
                   </div>
                 </div>
                 {mgrMsg ? <div className={styles.hint}>{mgrMsg}</div> : null}
-                <div className={styles.hint}>Managers log in at cosmosledgerlabs.com/manage. They can see all orders and figures, record and decide complaints, issue vouchers and mark orders paid. They cannot change pay rules, staff PINs or delete orders. Everything they change is in the activity log there.</div>
+                <div className={styles.hint}>Managers log in at starvellelabs.com/manage. They can see all orders and figures, record and decide complaints, issue vouchers and mark orders paid. They cannot change pay rules, staff PINs or delete orders. Everything they change is in the activity log there.</div>
               </section>
 
               {/* ---------- referrers (2026-11-13) ---------- */}
@@ -580,7 +580,7 @@ export default function Admin() {
                 {refMsg ? <div className={styles.hint}>{refMsg}</div> : null}
                 <div className={styles.hint}>
                   A code is made automatically. Give the referrer their code or link; the client enters the code on /pay (or opens the link).
-                  Do not add COSMOS staff or managers — they cannot take part.
+                  Do not add Starvelle staff or managers — they cannot take part.
                 </div>
               </section>
 

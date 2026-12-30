@@ -19,8 +19,8 @@ const SECTIONS = [
     h: { en: 'DISCLAIMER', zh: '免責聲明' },
     body: [
       {
-        en: 'COSMOS Ledger Labs Inc. provides technical execution services only. Our services do not constitute financial advice, investment advice, securities offerings, token issuance, capital raising, or financial intermediary services of any kind. Clients are solely responsible for ensuring their own regulatory compliance in their respective jurisdictions.',
-        zh: 'COSMOS Ledger Labs Inc. 僅提供技術執行服務。我們的服務不構成任何形式的財務建議、投資建議、證券發行、代幣發行、資金募集或金融中介服務。客戶須自行負責確保其在各自所在司法管轄區的法規遵循。',
+        en: 'Starvelle Labs (COSMOS Ledger Labs Inc.) provides technical execution services only. Our services do not constitute financial advice, investment advice, securities offerings, token issuance, capital raising, or financial intermediary services of any kind. Clients are solely responsible for ensuring their own regulatory compliance in their respective jurisdictions.',
+        zh: 'Starvelle Labs (COSMOS Ledger Labs Inc.) 僅提供技術執行服務。我們的服務不構成任何形式的財務建議、投資建議、證券發行、代幣發行、資金募集或金融中介服務。客戶須自行負責確保其在各自所在司法管轄區的法規遵循。',
       },
     ],
   },
@@ -40,22 +40,22 @@ export default function Terms({ updated }) {
   return (
     <>
       <Head>
-        <title>{isZh ? '服務條款 — COSMOS Ledger Labs' : 'Terms of Service — COSMOS Ledger Labs'}</title>
+        <title>{isZh ? '服務條款 — Starvelle Labs' : 'Terms of Service — Starvelle Labs'}</title>
         <meta name="description" content={isZh
-          ? 'COSMOS Ledger Labs Inc. 服務條款與免責聲明。'
-          : 'Terms of Service and disclaimer for COSMOS Ledger Labs Inc.'} />
+          ? 'Starvelle Labs 服務條款與免責聲明。'
+          : 'Terms of Service and disclaimer for Starvelle Labs'} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/terms" />
+        <link rel="canonical" href="https://starvellelabs.com/terms" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta property="og:title" content={isZh ? '服務條款 — COSMOS Ledger Labs' : 'Terms of Service — COSMOS Ledger Labs'} />
-        <meta property="og:description" content={isZh ? 'COSMOS Ledger Labs Inc. 服務條款。' : 'Terms of Service for COSMOS Ledger Labs Inc.'} />
+        <meta property="og:title" content={isZh ? '服務條款 — Starvelle Labs' : 'Terms of Service — Starvelle Labs'} />
+        <meta property="og:description" content={isZh ? 'Starvelle Labs 服務條款。' : 'Terms of Service for Starvelle Labs'} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cosmosledgerlabs.com/terms" />
-        <meta property="og:site_name" content="COSMOS Ledger Labs" />
+        <meta property="og:url" content="https://starvellelabs.com/terms" />
+        <meta property="og:site_name" content="Starvelle Labs" />
         <meta property="og:locale" content={isZh ? 'zh_TW' : 'en_CA'} />
       </Head>
 

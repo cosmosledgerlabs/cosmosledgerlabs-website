@@ -10,7 +10,7 @@ import cs from '../styles/Complaints.module.css'
 
 /* pages/complaints.js — Complaints page (added 2026-12-29).
    How to make a complaint, what happens next, how to ask for a review,
-   and how to report someone pretending to be COSMOS.
+   and how to report someone pretending to be Starvelle.
    2026-12-30: the form at the top now SENDS the complaint straight from
    the website (pages/api/complaint.js): it is saved for managers
    (/manage → COMPLAINTS → FROM THE WEBSITE), emailed to the company inbox,
@@ -25,7 +25,7 @@ import cs from '../styles/Complaints.module.css'
    this file (lib/lastUpdated.js); this one is used if GitHub can't be reached. */
 const UPDATED = '2026-12-30'
 
-const MAIL = 'info@cosmosledgerlabs.com'
+const MAIL = 'info@starvellelabs.com'
 
 const TOPICS = [
   { v: 'service', en: 'Our services or a project', zh: '我們的服務或專案' },
@@ -40,8 +40,8 @@ const SECTIONS = [
     h: { en: 'HOW TO MAKE A COMPLAINT', zh: '如何提出投訴' },
     body: [
       {
-        en: 'Send it with the form above, or email us at info@cosmosledgerlabs.com with the word "Complaint" in the subject line. Please include:',
-        zh: '請使用上方表格直接提交，或寄電子郵件至 info@cosmosledgerlabs.com，並在主旨中註明「投訴」。請提供：',
+        en: 'Send it with the form above, or email us at info@starvellelabs.com with the word "Complaint" in the subject line. Please include:',
+        zh: '請使用上方表格直接提交，或寄電子郵件至 info@starvellelabs.com，並在主旨中註明「投訴」。請提供：',
       },
     ],
     list: [
@@ -73,8 +73,8 @@ const SECTIONS = [
     h: { en: 'IF YOU ARE NOT SATISFIED', zh: '如您對處理結果不滿意' },
     body: [
       {
-        en: 'Reply to our answer and ask for a review. A director of COSMOS Ledger Labs Inc. will look at the complaint again and send you a final written decision within 10 business days.',
-        zh: '請回覆我們的答覆並要求覆核。COSMOS Ledger Labs Inc. 的一位董事將重新審視投訴，並在 10 個工作天內以書面告知最終決定。',
+        en: 'Reply to our answer and ask for a review. A director of Starvelle Labs (COSMOS Ledger Labs Inc.) will look at the complaint again and send you a final written decision within 10 business days.',
+        zh: '請回覆我們的答覆並要求覆核。Starvelle Labs (COSMOS Ledger Labs Inc.) 的一位董事將重新審視投訴，並在 10 個工作天內以書面告知最終決定。',
       },
       {
         en: 'This process does not limit any rights you have under the law.',
@@ -83,11 +83,11 @@ const SECTIONS = [
     ],
   },
   {
-    h: { en: 'SOMEONE IS PRETENDING TO BE COSMOS', zh: '有人冒充 COSMOS' },
+    h: { en: 'SOMEONE IS PRETENDING TO BE STARVELLE', zh: '有人冒充 STARVELLE' },
     body: [
       {
-        en: 'If someone contacts you in our name and asks for payment through chat, social media or an unexpected email, do not pay. Forward the message to info@cosmosledgerlabs.com and we will tell you whether it came from us.',
-        zh: '如有人以我們的名義聯絡您，並透過聊天、社群媒體或未經預期的電子郵件要求付款，請勿付款。請將訊息轉寄至 info@cosmosledgerlabs.com，我們會告知您是否由我們發出。',
+        en: 'If someone contacts you in our name and asks for payment through chat, social media or an unexpected email, do not pay. Forward the message to info@starvellelabs.com and we will tell you whether it came from us.',
+        zh: '如有人以我們的名義聯絡您，並透過聊天、社群媒體或未經預期的電子郵件要求付款，請勿付款。請將訊息轉寄至 info@starvellelabs.com，我們會告知您是否由我們發出。',
       },
       {
         en: 'In Canada you can also report it to the Canadian Anti-Fraud Centre: online, or toll-free at 1-888-495-8501.',
@@ -266,10 +266,10 @@ export default function Complaints({ updated }) {
     return out
   }
 
-  const title = isZh ? '投訴 — COSMOS Ledger Labs' : 'Complaints — COSMOS Ledger Labs'
+  const title = isZh ? '投訴 — Starvelle Labs' : 'Complaints — Starvelle Labs'
   const desc = isZh
-    ? '如何向 COSMOS Ledger Labs Inc. 提出投訴、處理時間，以及如何舉報冒充我們的人。'
-    : 'How to make a complaint to COSMOS Ledger Labs Inc., how long we take to answer, and how to report someone pretending to be us.'
+    ? '如何向 Starvelle Labs 提出投訴、處理時間，以及如何舉報冒充我們的人。'
+    : 'How to make a complaint to Starvelle Labs, how long we take to answer, and how to report someone pretending to be us.'
 
   return (
     <>
@@ -279,15 +279,15 @@ export default function Complaints({ updated }) {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/complaints" />
+        <link rel="canonical" href="https://starvellelabs.com/complaints" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={desc} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cosmosledgerlabs.com/complaints" />
-        <meta property="og:site_name" content="COSMOS Ledger Labs" />
+        <meta property="og:url" content="https://starvellelabs.com/complaints" />
+        <meta property="og:site_name" content="Starvelle Labs" />
         <meta property="og:locale" content={isZh ? 'zh_TW' : 'en_CA'} />
       </Head>
 

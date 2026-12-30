@@ -9,7 +9,7 @@ import styles from '../styles/Legal.module.css'
 /* A long email address cannot be split, so in a justified paragraph the
    line before it was stretched with big gaps. The address (with its closing
    punctuation) is placed on its own line instead, so no line is stretched. */
-const MAIL_RE = /(info@cosmosledgerlabs\.com[.。，,]?)/
+const MAIL_RE = /(info@starvellelabs\.com[.。，,]?)/
 function withMail(text, inline) {
   if (typeof text !== 'string' || !MAIL_RE.test(text)) return text
   const parts = text.split(MAIL_RE)
@@ -39,8 +39,8 @@ const SECTIONS = [
     h: { en: 'WHO WE ARE', zh: '我們是誰' },
     body: [
       {
-        en: 'This website is operated by COSMOS Ledger Labs Inc., a digital asset technology company based in Toronto, Ontario, Canada. For anything in this policy, contact us at:',
-        zh: '本網站由 COSMOS Ledger Labs Inc. 營運，是一家位於加拿大安大略省多倫多的數位資產技術公司。與本政策相關的任何事項，請聯絡：',
+        en: 'This website is operated by Starvelle Labs (COSMOS Ledger Labs Inc.), a digital asset technology company based in Toronto, Ontario, Canada. For anything in this policy, contact us at:',
+        zh: '本網站由 Starvelle Labs (COSMOS Ledger Labs Inc.) 營運，是一家位於加拿大安大略省多倫多的數位資產技術公司。與本政策相關的任何事項，請聯絡：',
       },
     ],
     contact: true,
@@ -58,8 +58,8 @@ const SECTIONS = [
         zh: '我們部分服務供應商將資料儲存於加拿大境外（如下所述，訂單資料庫位於美國，在線聊天位於歐盟）。儲存於其他國家的資料受該國法律管轄，並可能被該國法院及主管機關取用。',
       },
       {
-        en: 'Our Privacy Officer is responsible for our compliance with this policy and can be reached at info@cosmosledgerlabs.com.',
-        zh: '我們的隱私事務負責人負責本政策的遵循事宜，聯絡方式：info@cosmosledgerlabs.com。',
+        en: 'Our Privacy Officer is responsible for our compliance with this policy and can be reached at info@starvellelabs.com.',
+        zh: '我們的隱私事務負責人負責本政策的遵循事宜，聯絡方式：info@starvellelabs.com。',
         mailInline: ['en', 'zh'],
       },
     ],
@@ -137,12 +137,12 @@ const SECTIONS = [
     h: { en: 'MARKETING EMAILS AND UNSUBSCRIBING (CASL)', zh: '行銷電子郵件與取消訂閱（CASL）' },
     body: [
       {
-        en: 'We comply with Canada\'s Anti-Spam Legislation (CASL). We send commercial electronic messages (such as news about our services) only to people who have given us their consent, or where CASL otherwise permits it. Every such message identifies COSMOS Ledger Labs Inc., includes our contact information, and contains a simple way to unsubscribe.',
-        zh: '我們遵守加拿大《反垃圾郵件法》（CASL）。我們僅向已同意接收的人士，或在 CASL 另行允許的情況下，傳送商業電子訊息（例如我們服務的相關消息）。每一則此類訊息均會表明 COSMOS Ledger Labs Inc. 的身分、附上我們的聯絡資料，並提供簡便的取消訂閱方式。',
+        en: 'We comply with Canada\'s Anti-Spam Legislation (CASL). We send commercial electronic messages (such as news about our services) only to people who have given us their consent, or where CASL otherwise permits it. Every such message identifies Starvelle Labs (COSMOS Ledger Labs Inc.), includes our contact information, and contains a simple way to unsubscribe.',
+        zh: '我們遵守加拿大《反垃圾郵件法》（CASL）。我們僅向已同意接收的人士，或在 CASL 另行允許的情況下，傳送商業電子訊息（例如我們服務的相關消息）。每一則此類訊息均會表明 Starvelle Labs (COSMOS Ledger Labs Inc.) 的身分、附上我們的聯絡資料，並提供簡便的取消訂閱方式。',
       },
       {
-        en: 'You can unsubscribe at any time, free of charge, by using the unsubscribe link in the message, by replying with the word "unsubscribe", or by writing to info@cosmosledgerlabs.com. We act on every unsubscribe request within 10 business days.',
-        zh: '您可隨時免費取消訂閱：點擊訊息中的取消訂閱連結、回覆「取消訂閱」，或寫信至 info@cosmosledgerlabs.com。我們會在 10 個工作天內處理每一項取消訂閱請求。',
+        en: 'You can unsubscribe at any time, free of charge, by using the unsubscribe link in the message, by replying with the word "unsubscribe", or by writing to info@starvellelabs.com. We act on every unsubscribe request within 10 business days.',
+        zh: '您可隨時免費取消訂閱：點擊訊息中的取消訂閱連結、回覆「取消訂閱」，或寫信至 info@starvellelabs.com。我們會在 10 個工作天內處理每一項取消訂閱請求。',
         mailInline: ['en', 'zh'],
       },
       {
@@ -173,8 +173,8 @@ const SECTIONS = [
     h: { en: 'YOUR CHOICES', zh: '您的選擇' },
     body: [
       {
-        en: 'If you have contacted us or generated a payment order and would like to know what information we hold, or would like it deleted where we have no legal or contractual reason to keep it, contact info@cosmosledgerlabs.com.',
-        zh: '若您曾與我們聯絡或產生付款訂單，並希望了解我們保存了哪些資料，或在我們無法律或合約上保存理由的情況下希望刪除該資料，請聯絡 info@cosmosledgerlabs.com。',
+        en: 'If you have contacted us or generated a payment order and would like to know what information we hold, or would like it deleted where we have no legal or contractual reason to keep it, contact info@starvellelabs.com.',
+        zh: '若您曾與我們聯絡或產生付款訂單，並希望了解我們保存了哪些資料，或在我們無法律或合約上保存理由的情況下希望刪除該資料，請聯絡 info@starvellelabs.com。',
         mailInline: ['zh'],
       },
       {
@@ -208,22 +208,22 @@ export default function Privacy({ updated }) {
   return (
     <>
       <Head>
-        <title>{isZh ? '隱私政策 — COSMOS Ledger Labs' : 'Privacy — COSMOS Ledger Labs'}</title>
+        <title>{isZh ? '隱私政策 — Starvelle Labs' : 'Privacy — Starvelle Labs'}</title>
         <meta name="description" content={isZh
-          ? 'COSMOS Ledger Labs Inc. 網站隱私政策：無帳號、無分析工具、無廣告追蹤器。說明我們處理哪些資料及其處理方，以及我們如何遵守 PIPEDA 與 CASL。'
-          : 'Privacy policy for the COSMOS Ledger Labs Inc. website: no accounts, no analytics, no advertising trackers. What is processed, by whom, and how we comply with PIPEDA and CASL.'} />
+          ? 'Starvelle Labs 網站隱私政策：無帳號、無分析工具、無廣告追蹤器。說明我們處理哪些資料及其處理方，以及我們如何遵守 PIPEDA 與 CASL。'
+          : 'Privacy policy for the Starvelle Labs website: no accounts, no analytics, no advertising trackers. What is processed, by whom, and how we comply with PIPEDA and CASL.'} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
         <meta name="theme-color" content="#000005" />
-        <link rel="canonical" href="https://cosmosledgerlabs.com/privacy" />
+        <link rel="canonical" href="https://starvellelabs.com/privacy" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta property="og:title" content={isZh ? '隱私政策 — COSMOS Ledger Labs' : 'Privacy — COSMOS Ledger Labs'} />
-        <meta property="og:description" content={isZh ? 'COSMOS Ledger Labs Inc. 網站隱私政策。' : 'Privacy policy for the COSMOS Ledger Labs Inc. website.'} />
+        <meta property="og:title" content={isZh ? '隱私政策 — Starvelle Labs' : 'Privacy — Starvelle Labs'} />
+        <meta property="og:description" content={isZh ? 'Starvelle Labs 網站隱私政策。' : 'Privacy policy for the Starvelle Labs website.'} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cosmosledgerlabs.com/privacy" />
-        <meta property="og:site_name" content="COSMOS Ledger Labs" />
+        <meta property="og:url" content="https://starvellelabs.com/privacy" />
+        <meta property="og:site_name" content="Starvelle Labs" />
         <meta property="og:locale" content={isZh ? 'zh_TW' : 'en_CA'} />
       </Head>
 
@@ -245,7 +245,7 @@ export default function Privacy({ updated }) {
                 <p key={p.en} className={styles.body}>{withMail(L(p), (p.mailInline || []).includes(isZh ? 'zh' : 'en'))}</p>
               ))}
               {s.contact && (
-                <a className={styles.contactLine} href="mailto:info@cosmosledgerlabs.com">✉ info@cosmosledgerlabs.com</a>
+                <a className={styles.contactLine} href="mailto:info@starvellelabs.com">✉ info@starvellelabs.com</a>
               )}
             </section>
           ))}
