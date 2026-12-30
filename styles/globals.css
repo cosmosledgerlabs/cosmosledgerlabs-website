@@ -96,17 +96,17 @@ body {
 /* Prevent long tokens (emails, URLs) from overflowing their containers */
 p, span, div, a, h1, h2, h3, li { overflow-wrap: break-word; }
 
-/* Cosmos three.js background — MUST stay absolutely positioned & behind content.
+/* Starvelle three.js background — MUST stay absolutely positioned & behind content.
    If removed, the injected canvas falls into normal flow and pushes the hero
    content down (the black-screen bug). Do not delete. */
-#cosmos-bg-container {
+#starvelle-bg-container {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
-#cosmos-bg-container canvas {
+#starvelle-bg-container canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
