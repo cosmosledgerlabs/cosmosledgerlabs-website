@@ -11,17 +11,19 @@ import cs from '../styles/Complaints.module.css'
 /* pages/complaints.js — Complaints page (added 2026-12-29).
    How to make a complaint, what happens next, how to ask for a review,
    and how to report someone pretending to be COSMOS.
-   The form at the top only writes an email for the visitor: nothing is
-   sent to our server. It opens their email app with everything filled in,
-   and offers COPY TEXT for apps that block email links (e.g. WeChat).
-   Complaints that arrive by email are entered by a manager on the
-   Complaints tab of /manage, as before (pages/api/manage/complaints.js).
+   2026-12-30: the form at the top now SENDS the complaint straight from
+   the website (pages/api/complaint.js): it is saved for managers
+   (/manage → COMPLAINTS → FROM THE WEBSITE), emailed to the company inbox,
+   and the visitor gets a reference number on screen. If sending fails,
+   the old way is offered instead: OPEN IN EMAIL (writes the email in their
+   own email app) and COPY TEXT (for apps that block email links, e.g.
+   WeChat).
    Legal-style page: kept in English for every language except Chinese,
    like the Terms and Privacy pages. */
 
 /* Backup date only — the page shows the date of the last GitHub change to
    this file (lib/lastUpdated.js); this one is used if GitHub can't be reached. */
-const UPDATED = '2026-12-29'
+const UPDATED = '2026-12-30'
 
 const MAIL = 'info@cosmosledgerlabs.com'
 
@@ -38,12 +40,12 @@ const SECTIONS = [
     h: { en: 'HOW TO MAKE A COMPLAINT', zh: '如何提出投訴' },
     body: [
       {
-        en: 'Use the form above, or email us directly at info@cosmosledgerlabs.com with the word "Complaint" in the subject line. Please include:',
-        zh: '請使用上方表格，或直接寄電子郵件至 info@cosmosledgerlabs.com，並在主旨中註明「投訴」。請提供：',
+        en: 'Send it with the form above, or email us at info@cosmosledgerlabs.com with the word "Complaint" in the subject line. Please include:',
+        zh: '請使用上方表格直接提交，或寄電子郵件至 info@cosmosledgerlabs.com，並在主旨中註明「投訴」。請提供：',
       },
     ],
     list: [
-      { en: 'your name and, if any, your company;', zh: '您的姓名，以及（如有）您的公司名稱；' },
+      { en: 'your name, an email address we can reply to and, if any, your company;', zh: '您的姓名、可供我們回覆的電子郵件地址，以及（如有）您的公司名稱；' },
       { en: 'your payment order number or invoice number, if the complaint is about one;', zh: '如投訴涉及付款訂單或發票，請提供其編號；' },
       { en: 'what happened, and when;', zh: '事情經過及發生時間；' },
       { en: 'what you would like us to do to put it right;', zh: '您希望我們如何處理或補救；' },
@@ -98,8 +100,8 @@ const SECTIONS = [
     h: { en: 'YOUR INFORMATION', zh: '您的資料' },
     body: [
       {
-        en: 'We use what you send us only to look into and answer your complaint, and keep it as described in our Privacy Policy.',
-        zh: '您提供的資料僅用於調查及回覆您的投訴，並依我們的隱私政策保存。',
+        en: 'When you send a complaint with the form, what you enter (your name, email address, company, order or invoice number and message) is stored in our database in the United States. To stop the form being flooded, we also keep a one-way code made from your internet address; the address itself is never stored. We use all of this only to look into and answer your complaint, and keep it as described in our Privacy Policy.',
+        zh: '當您使用表格提交投訴時，您填寫的內容（姓名、電子郵件地址、公司、訂單或發票編號及訊息）會儲存在我們位於美國的資料庫。為防止表格被大量濫用，我們亦會保存一個由您的網路位址產生的單向代碼，但絕不儲存位址本身。上述資料僅用於調查及回覆您的投訴，並依我們的隱私政策保存。',
         privacy: true,
       },
     ],
@@ -109,10 +111,27 @@ const SECTIONS = [
 const F = {
   formHead: { en: 'WRITE YOUR COMPLAINT', zh: '填寫投訴' },
   formNote: {
-    en: 'This form writes the email for you. Nothing is sent until you press Send in your own email app.',
-    zh: '此表格會為您擬好電子郵件。在您於自己的郵件程式中按下「傳送」之前，不會傳送任何內容。',
+    en: 'Your complaint goes straight to our team, and you get a reference number right away.',
+    zh: '您的投訴會直接送交我們的團隊，並立即取得參考編號。',
   },
   name: { en: 'YOUR NAME', zh: '您的姓名' },
+  email: { en: 'YOUR EMAIL (FOR OUR REPLY)', zh: '您的電子郵件（用於回覆）' },
+  send: { en: 'SEND COMPLAINT →', zh: '提交投訴 →' },
+  sending: { en: 'SENDING…', zh: '傳送中…' },
+  sentHead: { en: 'COMPLAINT SENT', zh: '投訴已送出' },
+  sentRef: { en: 'Your reference number:', zh: '您的參考編號：' },
+  sentBody: {
+    en: 'We will confirm that we received it within 2 business days, by email to ',
+    zh: '我們會在 2 個工作天內以電子郵件確認收到，寄至 ',
+  },
+  sentKeep: { en: 'Please keep the reference number in case you contact us about it.', zh: '如需就此聯絡我們，請保留此參考編號。' },
+  another: { en: 'SEND ANOTHER COMPLAINT', zh: '提交另一宗投訴' },
+  fallback: {
+    en: 'You can still send it by email instead:',
+    zh: '您仍可改用電子郵件寄出：',
+  },
+  needEmail: { en: 'Please enter an email address we can reply to.', zh: '請填寫可供我們回覆的電子郵件地址。' },
+  network: { en: 'Your complaint could not be sent — please check your connection and try again.', zh: '投訴未能送出，請檢查網路連線後再試。' },
   company: { en: 'COMPANY (OPTIONAL)', zh: '公司（選填）' },
   ref: { en: 'ORDER OR INVOICE NUMBER (OPTIONAL)', zh: '訂單或發票編號（選填）' },
   topic: { en: 'WHAT IS IT ABOUT?', zh: '投訴內容類別' },
@@ -127,6 +146,7 @@ const F = {
 /* Plain labels used inside the email itself */
 const E = {
   name: { en: 'Name', zh: '姓名' },
+  email: { en: 'Email', zh: '電子郵件' },
   company: { en: 'Company', zh: '公司' },
   ref: { en: 'Order / invoice number', zh: '訂單／發票編號' },
   topic: { en: 'Topic', zh: '類別' },
@@ -143,9 +163,14 @@ export default function Complaints({ updated }) {
   const lang = isZh ? 'zh' : 'en'
   const L = (obj) => (obj && (obj[lang] || obj.en)) || ''
 
-  const [form, setForm] = useState({ name: '', company: '', ref: '', topic: 'service', what: '', want: '' })
+  const EMPTY = { name: '', email: '', company: '', ref: '', topic: 'service', what: '', want: '', website: '' }
+  const [form, setForm] = useState(EMPTY)
   const [msg, setMsg] = useState('')
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState(null)        // { id, email } after a successful send
+  const [failed, setFailed] = useState(false)   // sending failed → offer email / copy instead
   const set = (k) => (e) => { setForm((f) => ({ ...f, [k]: e.target.value })); setMsg('') }
+  const okEmail = (v) => /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v.trim())
 
   /* The email uses the labels in the language the visitor sees (English or
      Chinese). */
@@ -153,6 +178,7 @@ export default function Complaints({ updated }) {
   const bodyText = () => {
     const topic = TOPICS.find((x) => x.v === form.topic)
     const lines = [`${L(E.name)}: ${form.name.trim()}`]
+    if (form.email.trim()) lines.push(`${L(E.email)}: ${form.email.trim()}`)
     if (form.company.trim()) lines.push(`${L(E.company)}: ${form.company.trim()}`)
     if (form.ref.trim()) lines.push(`${L(E.ref)}: ${form.ref.trim()}`)
     lines.push(`${L(E.topic)}: ${L(topic)}`, '', `${L(E.what)}:`, form.what.trim())
@@ -162,6 +188,30 @@ export default function Complaints({ updated }) {
   const ready = () => {
     if (!form.name.trim() || !form.what.trim()) { setMsg(L(F.need)); return false }
     return true
+  }
+  const send = async () => {
+    if (sending) return
+    if (!form.name.trim() || form.what.trim().length < 10) { setMsg(L(F.need)); return }
+    if (!okEmail(form.email)) { setMsg(L(F.needEmail)); return }
+    setSending(true); setMsg('')
+    try {
+      const r = await fetch('/api/complaint', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, lang }),
+      })
+      const j = await r.json().catch(() => ({}))
+      if (r.ok && j.ok) {
+        setSent({ id: j.id, email: form.email.trim() }); setForm(EMPTY); setFailed(false)
+        if (typeof window !== 'undefined') setTimeout(() => { const el = document.getElementById('complaint-form'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 30)
+      } else {
+        setMsg(j.error || L(F.network)); if (r.status >= 500) setFailed(true)
+      }
+    } catch (e) {
+      setMsg(L(F.network)); setFailed(true)
+    } finally {
+      setSending(false)
+    }
   }
   const openMail = () => {
     if (!ready()) return
@@ -251,8 +301,19 @@ export default function Complaints({ updated }) {
               : 'If you are unhappy with our services, an invoice, a payment, or how we handled a request, please tell us. We look into every complaint fairly and answer in writing.'}
           </p>
 
-          {/* ---- the email-writing form ---- */}
-          <section className={styles.section}>
+          {/* ---- the complaint form (sends straight from the website) ---- */}
+          <section className={styles.section} id="complaint-form">
+            {sent ? (
+              <div className={`${styles.card} ${cs.formCard} ${cs.sentCard}`} role="status">
+                <h2 className={`${styles.h2} ${cs.formHead}`}>✓ {L(F.sentHead)}</h2>
+                <p className={cs.sentRef}>{L(F.sentRef)} <b>{sent.id}</b></p>
+                <p className={styles.body}>{L(F.sentBody)}<b>{sent.email}</b>{isZh ? '。' : '.'}</p>
+                <p className={cs.note}>{L(F.sentKeep)}</p>
+                <div className={cs.btns}>
+                  <button type="button" className={cs.secondary} onClick={() => { setSent(null); setMsg('') }}>{L(F.another)}</button>
+                </div>
+              </div>
+            ) : (
             <div className={`${styles.card} ${cs.formCard}`}>
               <h2 className={`${styles.h2} ${cs.formHead}`}>{L(F.formHead)}</h2>
               <p className={cs.note}>{L(F.formNote)}</p>
@@ -260,30 +321,35 @@ export default function Complaints({ updated }) {
               <div className={cs.row}>
                 <label className={cs.field}>
                   <span className={cs.label}>{L(F.name)}</span>
-                  <input className={cs.input} id="complaint-name" name="name" value={form.name} onChange={set('name')} autoComplete="name" maxLength={120} />
+                  <input className={cs.input} id="complaint-name" name="name" value={form.name} onChange={set('name')} autoComplete="name" maxLength={120} required />
                 </label>
                 <label className={cs.field}>
-                  <span className={cs.label}>{L(F.company)}</span>
-                  <input className={cs.input} id="complaint-company" name="company" value={form.company} onChange={set('company')} autoComplete="organization" maxLength={160} />
+                  <span className={cs.label}>{L(F.email)}</span>
+                  <input className={cs.input} id="complaint-email" name="email" type="email" inputMode="email" value={form.email} onChange={set('email')} autoComplete="email" maxLength={160} required />
                 </label>
               </div>
 
               <div className={cs.row}>
                 <label className={cs.field}>
-                  <span className={cs.label}>{L(F.ref)}</span>
-                  <input className={cs.input} id="complaint-order-number" name="order-number" value={form.ref} onChange={set('ref')} maxLength={60} placeholder="CLL-000000-XXXX" />
+                  <span className={cs.label}>{L(F.company)}</span>
+                  <input className={cs.input} id="complaint-company" name="company" value={form.company} onChange={set('company')} autoComplete="organization" maxLength={160} />
                 </label>
                 <label className={cs.field}>
-                  <span className={cs.label}>{L(F.topic)}</span>
-                  <select className={`${cs.input} ${cs.select}`} id="complaint-topic" name="topic" value={form.topic} onChange={set('topic')}>
-                    {TOPICS.map((x) => <option key={x.v} value={x.v}>{L(x)}</option>)}
-                  </select>
+                  <span className={cs.label}>{L(F.ref)}</span>
+                  <input className={cs.input} id="complaint-order-number" name="order-number" value={form.ref} onChange={set('ref')} maxLength={60} placeholder="CLL-000000-XXXX" />
                 </label>
               </div>
 
               <label className={cs.field}>
+                <span className={cs.label}>{L(F.topic)}</span>
+                <select className={`${cs.input} ${cs.select}`} id="complaint-topic" name="topic" value={form.topic} onChange={set('topic')}>
+                  {TOPICS.map((x) => <option key={x.v} value={x.v}>{L(x)}</option>)}
+                </select>
+              </label>
+
+              <label className={cs.field}>
                 <span className={cs.label}>{L(F.what)}</span>
-                <textarea className={`${cs.input} ${cs.area}`} id="complaint-what-happened" name="what-happened" value={form.what} onChange={set('what')} rows={5} maxLength={4000} />
+                <textarea className={`${cs.input} ${cs.area}`} id="complaint-what-happened" name="what-happened" value={form.what} onChange={set('what')} rows={5} maxLength={4000} required />
               </label>
 
               <label className={cs.field}>
@@ -291,12 +357,28 @@ export default function Complaints({ updated }) {
                 <textarea className={`${cs.input} ${cs.area}`} id="complaint-what-you-want" name="what-you-want" value={form.want} onChange={set('want')} rows={3} maxLength={2000} />
               </label>
 
+              {/* Hidden from people (and from screen readers); programs that
+                  fill in every field fill this in too — see pages/api/complaint.js */}
+              <div className={cs.trap} aria-hidden="true">
+                <label>Website<input tabIndex={-1} autoComplete="off" name="website" value={form.website} onChange={set('website')} /></label>
+              </div>
+
               <div className={cs.btns}>
-                <button type="button" className={cs.primary} onClick={openMail}>{L(F.open)}</button>
-                <button type="button" className={cs.secondary} onClick={copy}>{L(F.copy)}</button>
+                <button type="button" className={cs.primary} onClick={send} disabled={sending}>{sending ? L(F.sending) : L(F.send)}</button>
               </div>
               {msg && <p className={cs.msg} role="status">{msg}</p>}
+
+              {failed && (
+                <div className={cs.fallback}>
+                  <p className={cs.note}>{L(F.fallback)}</p>
+                  <div className={cs.btns}>
+                    <button type="button" className={cs.secondary} onClick={openMail}>{L(F.open)}</button>
+                    <button type="button" className={cs.secondary} onClick={copy}>{L(F.copy)}</button>
+                  </div>
+                </div>
+              )}
             </div>
+            )}
           </section>
 
           {SECTIONS.map((s) => (

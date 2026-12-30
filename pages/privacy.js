@@ -32,7 +32,7 @@ function withMail(text, inline) {
 /* Backup date only. The date shown on the page is filled in automatically
    from GitHub (see lib/lastUpdated.js); this one is used only if GitHub
    cannot be reached when the site is built. */
-const UPDATED = '2026-11-13'
+const UPDATED = '2026-12-30'
 
 const SECTIONS = [
   {
@@ -110,6 +110,16 @@ const SECTIONS = [
       {
         en: 'If you take part in our referral program, we keep your name and contact details, the clients you introduce, and the commission paid to you. Before the first payment we also ask for the identity, payment and tax details needed to pay you and to meet our record-keeping and tax-reporting obligations. We use these details only to run the program.',
         zh: '若您參加我們的推薦計劃，我們會保存您的姓名與聯絡方式、您介紹的客戶，以及支付予您的佣金。首次付款前，我們亦會索取支付佣金及履行紀錄保存與稅務申報義務所需的身分、付款及稅務資料。這些資料僅用於運作本計劃。',
+      },
+    ],
+  },
+  {
+    /* 2026-12-30: the /complaints form now sends complaints directly */
+    h: { en: 'COMPLAINTS', zh: '投訴' },
+    body: [
+      {
+        en: 'If you send a complaint with the form on /complaints, what you enter (your name, email address, company, order or invoice number and message) is stored in our order database and emailed to our company inbox. To stop the form being flooded, we also keep a one-way code made from your internet address; the address itself is never stored. We use this information only to look into and answer your complaint, and to keep a record of how it was handled.',
+        zh: '若您透過 /complaints 頁面的表格提交投訴，您填寫的內容（姓名、電子郵件地址、公司、訂單或發票編號及訊息）會儲存在我們的訂單資料庫，並寄送至公司信箱。為防止表格被大量濫用，我們亦會保存一個由您的網路位址產生的單向代碼，但絕不儲存位址本身。這些資料僅用於調查及回覆您的投訴，並記錄處理過程。',
       },
     ],
   },

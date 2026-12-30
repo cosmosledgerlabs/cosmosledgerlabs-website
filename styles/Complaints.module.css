@@ -141,3 +141,34 @@
   .primary, .secondary { flex: 1 1 100%; }
 }
 .input::placeholder { color: rgba(136, 221, 238, .35); }
+
+/* 2026-12-30: the form now sends directly — success box, hidden trap
+   field and the email/copy fallback shown only if sending fails */
+.sentCard {
+  border-color: rgba(0, 220, 255, .55) !important;
+  box-shadow: 0 0 22px rgba(0, 220, 255, .12);
+}
+.sentRef {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 15px;
+  color: var(--text);
+}
+.sentRef b {
+  color: var(--cyan);
+  font-size: 20px;
+  letter-spacing: .08em;
+  margin-left: 6px;
+}
+.primary:disabled { opacity: .6; cursor: wait; }
+.trap {
+  position: absolute !important;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.fallback {
+  border-top: 1px solid rgba(0, 190, 230, .2);
+  padding-top: 14px;
+  margin-top: 2px;
+}

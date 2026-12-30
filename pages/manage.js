@@ -6,7 +6,10 @@
                the Daily Check result, this month's totals, who is clocked
                in now, latest orders
    ORDERS      any day or search; mark PAID (with the amount received)
-   COMPLAINTS  record a customer complaint, decide it VALID (with a fine for
+   COMPLAINTS  FROM THE WEBSITE (2026-12-30): complaints customers sent on
+               /complaints — reply by email, mark them answered, or turn one
+               into a staff complaint below.
+               record a customer complaint, decide it VALID (with a fine for
                the staff member and/or a voucher for the customer — both
                amounts decided each time) or REJECTED
    VOUCHERS    all vouchers; create one (e.g. goodwill) or cancel an unused one
@@ -35,6 +38,13 @@ const TOKEN_KEY = 'cll_manager_token'
 const OK = '#3ddc84'
 const WARN = '#ffb347'
 const fmt = (n) => '$' + Number(n || 0).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const WEB_TOPICS = {
+  service: 'Services or a project',
+  invoice: 'Invoice or payment',
+  privacy: 'Privacy or personal data',
+  conduct: 'How we communicated',
+  other: 'Something else',
+}
 const KIND_LABELS = {
   'slow-reply': 'Slow / delayed reply',
   'wrong-info': 'Wrong information',
@@ -80,6 +90,9 @@ export default function Manage() {
   const [cFilter, setCFilter] = useState('open')
   const [newC, setNewC] = useState({ orderId: '', staffId: '', customer: '', kind: '', details: '' })
   const [decide, setDecide] = useState({})   // complaint id → { fine, voucher, currency, days, note }
+  const [webC, setWebC] = useState({ list: [], waiting: 0 })   // complaints sent from /complaints
+  const [wFilter, setWFilter] = useState('new')
+  const [wNote, setWNote] = useState({})       // web complaint id → note
   const [vouchers, setVouchers] = useState([])
   const [vFilter, setVFilter] = useState({ status: 'all', q: '' })
   const [newV, setNewV] = useState({ amount: '', currency: 'CAD', days: '90', customer: '', note: '' })
@@ -143,6 +156,7 @@ export default function Manage() {
     const j = await api(url); if (j) setOrders(j.orders || [])
   }
   const loadComplaints = async (st) => { const j = await api('/api/manage/complaints?status=' + (st || cFilter)); if (j) setComplaints(j.complaints || []) }
+  const loadWeb = async (st) => { const j = await api('/api/manage/web-complaints?status=' + (st || wFilter)); if (j) setWebC({ list: j.complaints || [], waiting: j.waiting || 0 }) }
   const loadVouchers = async (f) => {
     const v = f || vFilter
     const j = await api('/api/manage/vouchers?status=' + v.status + '&q=' + encodeURIComponent(v.q)); if (j) setVouchers(j.vouchers || [])
@@ -163,7 +177,7 @@ export default function Manage() {
     try {
       if (t === 'today') await loadDash()
       if (t === 'orders') await loadOrders()
-      if (t === 'complaints') { await loadComplaints(); if (!activeStaff.length) await loadStaff(thisMonth()) }
+      if (t === 'complaints') { await loadWeb(); await loadComplaints(); if (!activeStaff.length) await loadStaff(thisMonth()) }
       if (t === 'vouchers') await loadVouchers()
       if (t === 'staff') await loadStaff()
       if (t === 'activity') await loadLog()
@@ -184,6 +198,25 @@ export default function Manage() {
     const j = await api('/api/manage/orders', { method: 'PATCH', body: JSON.stringify({ id, status, received: status === 'PAID' ? (recv[id] || '') : '' }) })
     if (j) { setRecv({ ...recv, [id]: '' }); setMsg(id + (status === 'PAID' ? ' marked PAID ✓' : ' set back to UNPAID')); await loadOrders() }
   })
+
+  const markWeb = (c, action) => run(async () => {
+    const j = await api('/api/manage/web-complaints', { method: 'PATCH', body: JSON.stringify({ id: c.id, action, note: wNote[c.id] || '' }) })
+    if (j) { setMsg(c.id + (action === 'answered' ? ' marked answered ✓' : ' reopened')); await loadWeb() }
+  })
+  /* Copies a website complaint into RECORD A COMPLAINT, for when it is about
+     a customer service person (fines and vouchers are decided there). */
+  const webToStaff = (c) => {
+    setNewC({
+      orderId: /^CLL-\d{6}-[A-Z0-9]{2,6}$/.test(c.order_ref) ? c.order_ref : '',
+      staffId: '',
+      customer: (c.name + ' <' + c.email + '>').slice(0, 120),
+      kind: '',
+      details: ('[' + c.id + '] ' + c.what).replace(/\s+/g, ' ').slice(0, 1000),
+    })
+    setMsg('Copied ' + c.id + ' into RECORD A COMPLAINT below — choose the person and type, then record it.')
+    if (typeof window !== 'undefined') setTimeout(() => { const el = document.getElementById('record-complaint'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 50)
+  }
+  const replyLink = (c) => 'mailto:' + c.email + '?subject=' + encodeURIComponent((c.lang === 'zh' ? '回覆：您的投訴 ' : 'Re: your complaint ') + c.id)
 
   const addComplaint = () => run(async () => {
     const j = await api('/api/manage/complaints', { method: 'POST', body: JSON.stringify(newC) })
@@ -423,7 +456,49 @@ export default function Manage() {
 
   const complaintsView = () => (
     <>
-      <div className={styles.detailCard}>
+      <div className={styles.detailCard} style={{ borderColor: webC.waiting ? WARN : undefined }}>
+        <p className={styles.itemStrong}>FROM THE WEBSITE — {webC.waiting ? webC.waiting + ' NEW' : 'nothing new'}</p>
+        <p className={styles.item}>Complaints customers sent on /complaints. Confirm receipt to the customer within 2 business days and send a full answer within 15 (the page promises this).</p>
+        <div className={styles.segmented} style={{ marginTop: 8 }}>
+          {[['new', 'NEW'], ['answered', 'ANSWERED'], ['all', 'ALL']].map(([k, l]) => (
+            <button key={k} type="button" className={wFilter === k ? styles.segOn : styles.seg}
+                    onClick={() => { setWFilter(k); run(() => loadWeb(k)) }}>{l}</button>
+          ))}
+        </div>
+        {webC.list.map((c) => (
+          <div key={c.id} className={styles.detailCard} style={{ marginTop: 10, borderColor: c.status === 'new' ? WARN : undefined }}>
+            <p className={styles.itemStrong}>
+              {c.id} — {c.name}{c.company ? ' (' + c.company + ')' : ''} — <span style={{ color: c.status === 'new' ? WARN : OK }}>{c.status.toUpperCase()}</span>
+            </p>
+            <p className={styles.item}>
+              {c.created} · {WEB_TOPICS[c.topic] || c.topic} · {c.lang === 'zh' ? 'Chinese' : 'English'}{c.order_ref ? ' · order/invoice ' + c.order_ref : ''}
+            </p>
+            <p className={styles.item}>Email: <a href={replyLink(c)} style={{ color: 'inherit' }}>{c.email}</a></p>
+            <p className={styles.item} style={{ whiteSpace: 'pre-wrap' }}><b>What happened:</b> {c.what}</p>
+            {c.want ? <p className={styles.item} style={{ whiteSpace: 'pre-wrap' }}><b>Wants:</b> {c.want}</p> : null}
+            {c.status === 'new' ? (
+              <>
+                <label className={styles.label}>Note (optional) — e.g. what you replied</label>
+                <input className={styles.input} maxLength={500} value={wNote[c.id] || ''}
+                       onChange={(e) => setWNote({ ...wNote, [c.id]: e.target.value })} />
+                <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  <a className={styles.btnGhost} href={replyLink(c)} style={{ textDecoration: 'none' }}>REPLY BY EMAIL</a>
+                  <button type="button" className={styles.btnBig} disabled={busy} onClick={() => markWeb(c, 'answered')}>MARK ANSWERED ✓</button>
+                  <button type="button" className={styles.btnGhost} disabled={busy} onClick={() => webToStaff(c)}>ABOUT A STAFF MEMBER →</button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className={styles.item}>Answered {c.answered} by {c.answered_by}{c.note ? ' — ' + c.note : ''}</p>
+                <button type="button" className={styles.btnGhost} disabled={busy} onClick={() => markWeb(c, 'reopen')}>REOPEN</button>
+              </>
+            )}
+          </div>
+        ))}
+        {webC.list.length === 0 ? <div className={styles.hint}>No complaints here.</div> : null}
+      </div>
+
+      <div className={styles.detailCard} id="record-complaint" style={{ marginTop: 16 }}>
         <p className={styles.itemStrong}>RECORD A COMPLAINT</p>
         <div className={styles.row}>
           <div className={styles.field}>
