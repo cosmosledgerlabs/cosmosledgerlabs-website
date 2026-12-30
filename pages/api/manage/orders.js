@@ -12,7 +12,7 @@ import { ensureTables, sql } from '../../../lib/db'
 import { currentManager, logAction } from '../../../lib/managerAuth'
 import { validDay } from '../../../lib/dailyCheckData'
 
-const ID_RE = /^CLL-\d{6}-[A-Z0-9]{2,6}$/
+const ID_RE = /^(?:STV|CLL)-\d{6}-[A-Z0-9]{2,6}$/
 
 export default async function handler(req, res) {
   try {

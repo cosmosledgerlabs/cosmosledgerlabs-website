@@ -19,8 +19,8 @@ const SECTIONS = [
     h: { en: 'DISCLAIMER', zh: '免責聲明' },
     body: [
       {
-        en: 'Starvelle Labs (COSMOS Ledger Labs Inc.) provides technical execution services only. Our services do not constitute financial advice, investment advice, securities offerings, token issuance, capital raising, or financial intermediary services of any kind. Clients are solely responsible for ensuring their own regulatory compliance in their respective jurisdictions.',
-        zh: 'Starvelle Labs (COSMOS Ledger Labs Inc.) 僅提供技術執行服務。我們的服務不構成任何形式的財務建議、投資建議、證券發行、代幣發行、資金募集或金融中介服務。客戶須自行負責確保其在各自所在司法管轄區的法規遵循。',
+        en: 'Starvelle Labs provides technical execution services only. Our services do not constitute financial advice, investment advice, securities offerings, token issuance, capital raising, or financial intermediary services of any kind. Clients are solely responsible for ensuring their own regulatory compliance in their respective jurisdictions.',
+        zh: 'Starvelle Labs 僅提供技術執行服務。我們的服務不構成任何形式的財務建議、投資建議、證券發行、代幣發行、資金募集或金融中介服務。客戶須自行負責確保其在各自所在司法管轄區的法規遵循。',
       },
     ],
   },

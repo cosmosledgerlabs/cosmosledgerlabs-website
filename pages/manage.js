@@ -207,7 +207,7 @@ export default function Manage() {
      a customer service person (fines and vouchers are decided there). */
   const webToStaff = (c) => {
     setNewC({
-      orderId: /^CLL-\d{6}-[A-Z0-9]{2,6}$/.test(c.order_ref) ? c.order_ref : '',
+      orderId: /^(?:STV|CLL)-\d{6}-[A-Z0-9]{2,6}$/.test(c.order_ref) ? c.order_ref : '',
       staffId: '',
       customer: (c.name + ' <' + c.email + '>').slice(0, 120),
       kind: '',
@@ -408,7 +408,7 @@ export default function Manage() {
           </div>
           <div className={styles.field}>
             <label className={styles.label}>…or search (order no., staff name, voucher)</label>
-            <input className={styles.input} value={oq.q} placeholder="e.g. CLL-2611 or Amy" onChange={(e) => setOq({ ...oq, q: e.target.value })}
+            <input className={styles.input} value={oq.q} placeholder="e.g. STV-2611 or Amy" onChange={(e) => setOq({ ...oq, q: e.target.value })}
                    onKeyDown={(e) => { if (e.key === 'Enter') run(() => loadOrders()) }} />
           </div>
           <div className={styles.field}>
@@ -503,7 +503,7 @@ export default function Manage() {
         <div className={styles.row}>
           <div className={styles.field}>
             <label className={styles.label}>Order number (if any)</label>
-            <input className={styles.input} value={newC.orderId} placeholder="CLL-261102-AB12" autoCapitalize="characters"
+            <input className={styles.input} value={newC.orderId} placeholder="STV-261102-AB12" autoCapitalize="characters"
                    onChange={(e) => setNewC({ ...newC, orderId: e.target.value.toUpperCase() })} />
           </div>
           <div className={styles.field}>

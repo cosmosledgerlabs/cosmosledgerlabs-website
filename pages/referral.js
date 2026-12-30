@@ -31,8 +31,8 @@ const SECTIONS = [
     h: { en: 'THE PROGRAM', zh: '計劃內容' },
     body: [
       {
-        en: `Introduce a new client to Starvelle Labs (COSMOS Ledger Labs Inc.) ("Starvelle") and receive a commission of ${RATE}% of the eligible fees that client pays us for our technical services under agreements signed within ${WINDOW_MONTHS} months of your introduction.`,
-        zh: `向 Starvelle Labs (COSMOS Ledger Labs Inc.)（「Starvelle」）介紹新客戶，即可就該客戶在您介紹後 ${WINDOW_MONTHS} 個月內簽訂之協議、為我們的技術服務實際支付的合資格費用，獲得 ${RATE}% 佣金。`,
+        en: `Introduce a new client to Starvelle Labs ("Starvelle") and receive a commission of ${RATE}% of the eligible fees that client pays us for our technical services under agreements signed within ${WINDOW_MONTHS} months of your introduction.`,
+        zh: `向 Starvelle Labs（「Starvelle」）介紹新客戶，即可就該客戶在您介紹後 ${WINDOW_MONTHS} 個月內簽訂之協議、為我們的技術服務實際支付的合資格費用，獲得 ${RATE}% 佣金。`,
       },
       {
         en: 'Eligible fees are the fees for our services actually received and cleared, excluding sales taxes (such as GST/HST), third-party and pass-through costs, and any amount later refunded, credited or reversed.',

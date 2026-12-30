@@ -1,5 +1,5 @@
 /* pages/api/referral-check.js (added 2026-11-13) — public, used by /pay
-   GET ?code=CLR-XXXXXX → { ok: true, code } if it is an active referral
+   GET ?code=STR-XXXXXX → { ok: true, code } if it is an active referral
    code, otherwise { ok: false }. Nothing else about the referrer is
    shown. Codes are random (about a billion possibilities), so they
    cannot be guessed. */

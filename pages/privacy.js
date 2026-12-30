@@ -39,8 +39,8 @@ const SECTIONS = [
     h: { en: 'WHO WE ARE', zh: '我們是誰' },
     body: [
       {
-        en: 'This website is operated by Starvelle Labs (COSMOS Ledger Labs Inc.), a digital asset technology company based in Toronto, Ontario, Canada. For anything in this policy, contact us at:',
-        zh: '本網站由 Starvelle Labs (COSMOS Ledger Labs Inc.) 營運，是一家位於加拿大安大略省多倫多的數位資產技術公司。與本政策相關的任何事項，請聯絡：',
+        en: 'This website is operated by Starvelle Labs, a digital asset technology company based in Toronto, Ontario, Canada. For anything in this policy, contact us at:',
+        zh: '本網站由 Starvelle Labs 營運，是一家位於加拿大安大略省多倫多的數位資產技術公司。與本政策相關的任何事項，請聯絡：',
       },
     ],
     contact: true,
@@ -137,8 +137,8 @@ const SECTIONS = [
     h: { en: 'MARKETING EMAILS AND UNSUBSCRIBING (CASL)', zh: '行銷電子郵件與取消訂閱（CASL）' },
     body: [
       {
-        en: 'We comply with Canada\'s Anti-Spam Legislation (CASL). We send commercial electronic messages (such as news about our services) only to people who have given us their consent, or where CASL otherwise permits it. Every such message identifies Starvelle Labs (COSMOS Ledger Labs Inc.), includes our contact information, and contains a simple way to unsubscribe.',
-        zh: '我們遵守加拿大《反垃圾郵件法》（CASL）。我們僅向已同意接收的人士，或在 CASL 另行允許的情況下，傳送商業電子訊息（例如我們服務的相關消息）。每一則此類訊息均會表明 Starvelle Labs (COSMOS Ledger Labs Inc.) 的身分、附上我們的聯絡資料，並提供簡便的取消訂閱方式。',
+        en: 'We comply with Canada\'s Anti-Spam Legislation (CASL). We send commercial electronic messages (such as news about our services) only to people who have given us their consent, or where CASL otherwise permits it. Every such message identifies Starvelle Labs, includes our contact information, and contains a simple way to unsubscribe.',
+        zh: '我們遵守加拿大《反垃圾郵件法》（CASL）。我們僅向已同意接收的人士，或在 CASL 另行允許的情況下，傳送商業電子訊息（例如我們服務的相關消息）。每一則此類訊息均會表明 Starvelle Labs 的身分、附上我們的聯絡資料，並提供簡便的取消訂閱方式。',
       },
       {
         en: 'You can unsubscribe at any time, free of charge, by using the unsubscribe link in the message, by replying with the word "unsubscribe", or by writing to info@starvellelabs.com. We act on every unsubscribe request within 10 business days.',

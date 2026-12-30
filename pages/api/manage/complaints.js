@@ -20,7 +20,7 @@ import { currentManager, logAction } from '../../../lib/managerAuth'
 import { makeVoucherCode, cleanAmount, DEFAULT_DAYS, MAX_DAYS } from '../../../lib/vouchers'
 
 const KINDS = ['slow-reply', 'wrong-info', 'rude', 'no-follow-up', 'other']
-const ID_RE = /^CLL-\d{6}-[A-Z0-9]{2,6}$/
+const ID_RE = /^(?:STV|CLL)-\d{6}-[A-Z0-9]{2,6}$/
 const clip = (v, n) => String(v === null || v === undefined ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n)
 
 async function list(status) {
@@ -64,7 +64,7 @@ export default async function handler(req, res) {
       if (!kind) return res.status(400).json({ error: 'Choose the type of complaint.' })
       if (!details) return res.status(400).json({ error: 'Describe what happened.' })
       if (orderId) {
-        if (!ID_RE.test(orderId)) return res.status(400).json({ error: 'Order number looks wrong — e.g. CLL-261102-AB12.' })
+        if (!ID_RE.test(orderId)) return res.status(400).json({ error: 'Order number looks wrong — e.g. STV-261102-AB12.' })
         const o = await sql`SELECT rep_id FROM orders WHERE id = ${orderId}`
         if (!o.rows.length) return res.status(400).json({ error: 'Order ' + orderId + ' not found.' })
         if (staffId === null && o.rows[0].rep_id) staffId = Number(o.rows[0].rep_id)

@@ -188,7 +188,7 @@ function makeOrderId() {
   const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
   let tail = ''
   for (let i = 0; i < 4; i++) tail += chars[Math.floor(Math.random() * chars.length)]
-  return 'CLL-' + ymd + '-' + tail
+  return 'STV-' + ymd + '-' + tail
 }
 
 function fmtAmount(amount, currency) {
@@ -397,7 +397,7 @@ export default function Pay() {
   }
   const removeRef = () => { setRefCode(''); setRefInput(''); setRefMsg('') }
 
-  /* A referrer's link — /pay?ref=CLR-XXXXXX — fills in and checks the code. */
+  /* A referrer's link — /pay?ref=STR-XXXXXX — fills in and checks the code. */
   useEffect(() => {
     try {
       const q = (new URLSearchParams(window.location.search).get('ref') || '').trim()
@@ -737,7 +737,7 @@ export default function Pay() {
                     id="pay-referral"
                     name="referral"
                     value={refInput}
-                    placeholder="CLR-XXXXXX"
+                    placeholder="STR-XXXXXX"
                     maxLength={16}
                     autoCapitalize="characters"
                     autoComplete="off"

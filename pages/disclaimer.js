@@ -33,8 +33,8 @@ const SECTIONS = [
     h: { en: 'SCOPE OF SERVICES', zh: '服務範圍' },
     body: [
       {
-        en: 'Starvelle Labs (COSMOS Ledger Labs Inc.) is a software company providing technical delivery services. Other than fees for our own services, we do not receive, hold or custody funds or digital assets for clients or investors. Tools we deliver, including claim pages and token deployment, are operated by the client; we do not sell, distribute or market digital assets on a client\'s behalf, raise capital or introduce investors, provide market-making or liquidity services, or arrange, promise or facilitate exchange listings.',
-        zh: 'Starvelle Labs (COSMOS Ledger Labs Inc.) 是一家提供技術交付服務的軟體公司。除收取我們自身服務的費用外，我們不代客戶或投資人收取、持有或保管任何資金或數位資產。我們交付的工具（包括領取頁面與代幣部署）由客戶自行操作；我們不代客戶銷售、分發或行銷數位資產，不為客戶募集資金或引介投資人，不提供造市或流動性服務，亦不安排、承諾或促成交易所上架。',
+        en: 'Starvelle Labs is a software company providing technical delivery services. Other than fees for our own services, we do not receive, hold or custody funds or digital assets for clients or investors. Tools we deliver, including claim pages and token deployment, are operated by the client; we do not sell, distribute or market digital assets on a client\'s behalf, raise capital or introduce investors, provide market-making or liquidity services, or arrange, promise or facilitate exchange listings.',
+        zh: 'Starvelle Labs 是一家提供技術交付服務的軟體公司。除收取我們自身服務的費用外，我們不代客戶或投資人收取、持有或保管任何資金或數位資產。我們交付的工具（包括領取頁面與代幣部署）由客戶自行操作；我們不代客戶銷售、分發或行銷數位資產，不為客戶募集資金或引介投資人，不提供造市或流動性服務，亦不安排、承諾或促成交易所上架。',
       },
     ],
   },
@@ -60,8 +60,8 @@ const SECTIONS = [
     h: { en: 'LIMITATION OF LIABILITY', zh: '責任限制' },
     body: [
       {
-        en: 'To the maximum extent permitted by law, Starvelle Labs (COSMOS Ledger Labs Inc.) is not liable for any loss or damage arising from the use of, or reliance on, this website or its content. Services we provide to clients are governed by the written agreement for those services, not by this website.',
-        zh: '在法律允許的最大範圍內，Starvelle Labs (COSMOS Ledger Labs Inc.) 對因使用或依賴本網站及其內容而產生的任何損失或損害不承擔責任。我們向客戶提供的服務以該服務的書面協議為準，而非本網站。',
+        en: 'To the maximum extent permitted by law, Starvelle Labs is not liable for any loss or damage arising from the use of, or reliance on, this website or its content. Services we provide to clients are governed by the written agreement for those services, not by this website.',
+        zh: '在法律允許的最大範圍內，Starvelle Labs 對因使用或依賴本網站及其內容而產生的任何損失或損害不承擔責任。我們向客戶提供的服務以該服務的書面協議為準，而非本網站。',
       },
     ],
   },
@@ -69,8 +69,8 @@ const SECTIONS = [
     h: { en: 'GOVERNING JURISDICTION', zh: '管轄聲明' },
     body: [
       {
-        en: 'Starvelle Labs (COSMOS Ledger Labs Inc.) is incorporated in Ontario, Canada. This website is operated from Ontario, Canada. This site and this disclaimer are governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.',
-        zh: 'Starvelle Labs (COSMOS Ledger Labs Inc.) 於加拿大安大略省註冊成立。本網站自加拿大安大略省營運。本網站及本聲明受安大略省法律及其適用之加拿大聯邦法律管轄。',
+        en: 'Starvelle Labs is based in Ontario, Canada. This website is operated from Ontario, Canada. This site and this disclaimer are governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.',
+        zh: 'Starvelle Labs 位於加拿大安大略省。本網站自加拿大安大略省營運。本網站及本聲明受安大略省法律及其適用之加拿大聯邦法律管轄。',
       },
     ],
   },

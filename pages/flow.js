@@ -15,9 +15,9 @@ import styles from '../styles/Flow.module.css'
 const VIDEO_URL = ''
 
 /* Demo video hosted on this website: the video file sits in the repo's
-   public folder as cosmos-demo.mp4 and plays directly on the page.
+   public folder as starvelle-demo.mp4 and plays directly on the page.
    Set to '' to hide the player again. */
-const VIDEO_FILE = '/cosmos-demo.mp4'
+const VIDEO_FILE = '/starvelle-demo.mp4'
 
 /* Date shown under the demo ("Demo updated: ..."). Change it whenever the
    demo's behaviour changes, to the date of that commit. */

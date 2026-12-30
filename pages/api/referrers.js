@@ -31,7 +31,7 @@ function makeCode() {
   const bytes = crypto.randomBytes(6)
   let s = ''
   for (let i = 0; i < 6; i++) s += REFERRAL_ALPHABET[bytes[i] % REFERRAL_ALPHABET.length]
-  return 'CLR-' + s
+  return 'STR-' + s
 }
 
 function csvCell(v) {

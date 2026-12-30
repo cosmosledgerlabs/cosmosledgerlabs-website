@@ -343,7 +343,7 @@ export default function Complaints({ updated }) {
                 </label>
                 <label className={cs.field}>
                   <span className={cs.label}>{L(F.ref)}</span>
-                  <input className={cs.input} id="complaint-order-number" name="order-number" value={form.ref} onChange={set('ref')} maxLength={60} placeholder="CLL-000000-XXXX" />
+                  <input className={cs.input} id="complaint-order-number" name="order-number" value={form.ref} onChange={set('ref')} maxLength={60} placeholder="STV-000000-XXXX" />
                 </label>
               </div>
 

@@ -3,7 +3,7 @@
 
    Reads the Interac notification emails that arrive in the e-Transfer inbox
    (info@starvellelabs.com, Autodeposit), finds the order number
-   (CLL-yymmdd-XXXX) the client typed in the transfer message, and — when
+   (STV-yymmdd-XXXX; older orders CLL-…) the client typed in the transfer message, and — when
    everything matches — marks that order PAID automatically in /admin.
 
    An order is marked PAID automatically only when ALL of these are true:
@@ -52,7 +52,7 @@ import { logAction } from '../../lib/managerAuth'
 
 export const config = { maxDuration: 30 }
 
-const ORDER_RE = /CLL-\d{6}-[A-Z0-9]{2,6}/i
+const ORDER_RE = /(?:STV|CLL)-\d{6}-[A-Z0-9]{2,6}/i
 const LOOKBACK_DAYS = 14
 const MAX_PER_RUN = 40
 

@@ -34,7 +34,7 @@ import { normalizeReferral } from '../../lib/referral'
 
 const OWNER = { role: 'owner', name: 'Owner' }
 
-const ID_RE = /^CLL-\d{6}-[A-Z0-9]{2,6}$/
+const ID_RE = /^(?:STV|CLL)-\d{6}-[A-Z0-9]{2,6}$/ // CLL- = orders made before the rename
 const METHODS = ['wire', 'emt', 'usdt']
 
 export default async function handler(req, res) {
