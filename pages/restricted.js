@@ -13,8 +13,8 @@ import styles from '../styles/Legal.module.css'
 const TEXT = {
   title: { en: 'SERVICE NOT AVAILABLE', zh: '服務暫不提供' },
   body: {
-    en: 'Payments and orders are not available in your country or region. Under the sanctions and other laws that apply to Starvelle Labs (COSMOS Ledger Labs Inc.), we are unable to accept orders or payments from your location.',
-    zh: '您所在的國家或地區無法使用付款與訂單功能。依適用於 Starvelle Labs (COSMOS Ledger Labs Inc.) 的制裁及其他相關法律，我們無法接受來自您所在地的訂單或付款。',
+    en: 'Payments and orders are not available in your country or region. Under the sanctions and other laws that apply to Starvelle Labs, we are unable to accept orders or payments from your location.',
+    zh: '您所在的國家或地區無法使用付款與訂單功能。依適用於 Starvelle Labs 的制裁及其他相關法律，我們無法接受來自您所在地的訂單或付款。',
   },
   contact: {
     en: 'If you believe this is an error, contact info@starvellelabs.com.',

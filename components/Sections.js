@@ -244,7 +244,7 @@ export function AboutIntro({ num = '01' }) {
   const L = L2(lang)
   const facts = [
     { t: { en: 'HEADQUARTERS', zh: '總部' }, d: { en: 'Toronto, Ontario, Canada', zh: '加拿大安大略省多倫多' } },
-    { t: { en: 'COMPANY', zh: '公司' }, d: { en: 'Starvelle Labs (COSMOS Ledger Labs Inc.), an Ontario corporation', zh: 'Starvelle Labs (COSMOS Ledger Labs Inc.)，安大略省註冊公司' } },
+    { t: { en: 'COMPANY', zh: '公司' }, d: { en: 'Starvelle Labs', zh: 'Starvelle Labs' } },
     { t: { en: 'WHAT WE DO', zh: '業務' }, d: { en: 'Technical delivery for digital asset projects', zh: '數位資產專案的技術交付' } },
     { t: { en: 'CLIENTS', zh: '客戶' }, d: { en: 'Digital asset teams and operators, worldwide', zh: '全球數位資產團隊與營運方' } },
   ]

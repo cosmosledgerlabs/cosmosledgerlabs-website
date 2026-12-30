@@ -73,8 +73,8 @@ const SECTIONS = [
     h: { en: 'IF YOU ARE NOT SATISFIED', zh: '如您對處理結果不滿意' },
     body: [
       {
-        en: 'Reply to our answer and ask for a review. A director of Starvelle Labs (COSMOS Ledger Labs Inc.) will look at the complaint again and send you a final written decision within 10 business days.',
-        zh: '請回覆我們的答覆並要求覆核。Starvelle Labs (COSMOS Ledger Labs Inc.) 的一位董事將重新審視投訴，並在 10 個工作天內以書面告知最終決定。',
+        en: 'Reply to our answer and ask for a review. A director of Starvelle Labs will look at the complaint again and send you a final written decision within 10 business days.',
+        zh: '請回覆我們的答覆並要求覆核。Starvelle Labs 的一位董事將重新審視投訴，並在 10 個工作天內以書面告知最終決定。',
       },
       {
         en: 'This process does not limit any rights you have under the law.',

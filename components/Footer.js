@@ -42,7 +42,7 @@ export default function Footer() {
         <a className={styles.footLink} href="mailto:info@starvellelabs.com">{t('footer', 'linkContact', lang)}</a>
       </nav>
 
-      <p className={styles.legal} dir="ltr">© 2026 Starvelle Labs (COSMOS Ledger Labs Inc.)</p>
+      <p className={styles.legal} dir="ltr">© 2026 Starvelle Labs</p>
     </footer>
   )
 }
