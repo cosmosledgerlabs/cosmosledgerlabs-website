@@ -96,7 +96,7 @@ export default async function handler(req, res) {
   }
   if (!c.name) return res.status(400).json({ error: say('Please enter your name.', '請填寫您的姓名。') })
   if (!validEmail(c.email)) return res.status(400).json({ error: say('Please enter an email address we can reply to.', '請填寫可供我們回覆的電子郵件地址。') })
-  if (c.what.length < 10) return res.status(400).json({ error: say('Please tell us what happened (at least a sentence).', '請說明事情經過（至少一句話）。') })
+  if (c.what.length < 3) return res.status(400).json({ error: say('Please tell us what happened.', '請說明事情經過。') })
 
   const visitor = visitorCode(req)
   let id = ''

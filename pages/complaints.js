@@ -131,6 +131,8 @@ const F = {
     zh: '您仍可改用電子郵件寄出：',
   },
   needEmail: { en: 'Please enter an email address we can reply to.', zh: '請填寫可供我們回覆的電子郵件地址。' },
+  needName: { en: 'Please enter your name.', zh: '請填寫您的姓名。' },
+  needWhat: { en: 'Please tell us what happened.', zh: '請說明事情經過。' },
   network: { en: 'Your complaint could not be sent — please check your connection and try again.', zh: '投訴未能送出，請檢查網路連線後再試。' },
   company: { en: 'COMPANY (OPTIONAL)', zh: '公司（選填）' },
   ref: { en: 'ORDER OR INVOICE NUMBER (OPTIONAL)', zh: '訂單或發票編號（選填）' },
@@ -170,6 +172,8 @@ export default function Complaints({ updated }) {
   const [sent, setSent] = useState(null)        // { id, email } after a successful send
   const [failed, setFailed] = useState(false)   // sending failed → offer email / copy instead
   const set = (k) => (e) => { setForm((f) => ({ ...f, [k]: e.target.value })); setMsg('') }
+  const MIN_WHAT = 3   // same as pages/api/complaint.js
+  const focus = (id) => { try { const el = document.getElementById(id); if (el) el.focus() } catch (e) { /* ignore */ } }
   const okEmail = (v) => /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v.trim())
 
   /* The email uses the labels in the language the visitor sees (English or
@@ -191,8 +195,11 @@ export default function Complaints({ updated }) {
   }
   const send = async () => {
     if (sending) return
-    if (!form.name.trim() || form.what.trim().length < 10) { setMsg(L(F.need)); return }
-    if (!okEmail(form.email)) { setMsg(L(F.needEmail)); return }
+    /* 2026-12-30: one clear message per missing field (a short "what
+       happened" used to show the name message by mistake) */
+    if (!form.name.trim()) { setMsg(L(F.needName)); focus('complaint-name'); return }
+    if (!okEmail(form.email)) { setMsg(L(F.needEmail)); focus('complaint-email'); return }
+    if (form.what.trim().length < MIN_WHAT) { setMsg(L(F.needWhat)); focus('complaint-what-happened'); return }
     setSending(true); setMsg('')
     try {
       const r = await fetch('/api/complaint', {
